@@ -35,6 +35,7 @@ export const WONDERLIVET_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '사전 예약 품절 상품은 **현장 구매 불가**',
     '수령 QR 전날 **20:00** YES24 마이페이지',
     '온라인 판매 **11/24–12/14**(남은 재고만)',
+    '아티스트 굿즈 온라인 판매 **11/30 18:00–12/14**',
   ]),
   noticeBlock('lockers', '물품보관소', ['**물품보관소** 2층 9홀 앞 로비', '**09:00–23:00**쯤']),
   noticeBlock('food', '푸드존', [

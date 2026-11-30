@@ -184,7 +184,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     noticeBlocks: WONDERLIVET_2026_NOTICE_BLOCKS,
     lineup: [],
     tickets: WONDERLIVET_2026_TICKETS,
-    updatedAt: '2026-11-26',
+    updatedAt: '2026-12-01',
   },
   {
     id: MISTLETOE_2026_ID,
