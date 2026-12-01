@@ -1,5 +1,6 @@
 import lineup1 from '../../assets/lineups/cdf2026-1.webp'
 import lineup2 from '../../assets/lineups/cdf2026-2.webp'
+import lineup3 from '../../assets/lineups/cdf2026-3.webp'
 import type { Festival } from '../schema'
 import { CDF_2026_ID } from './ids'
 import type { LineupImage } from './lineup'
@@ -10,10 +11,10 @@ import type { NoticeBlock } from './noticeBlock'
 
 /**
  * 카운트다운 판타지 2026-2027 (COUNTDOWN FANTASY 2026-2027, 2026-12-31 13:30 – 2027-01-01 05:00, KINTEX halls 6–9).
- * Source: the official Instagram (@countdownfantasy): the first line-up post (2026-10-06), the second (2026-11-03), the ticket posts
+ * Source: the official Instagram (@countdownfantasy): the first line-up post (2026-10-06), the second (2026-11-03), the final (2026-12-01), the ticket posts
  * (10-12, 10-13), the show-times post (10-21) and the priority-entry ticket post (11-26); the notices on the NOL ticket page (nol.yanolja.com/ticket/products/26014568).
  * One day on the official posts ("12월 31일 단 하루") though it runs past midnight, so it starts and ends on 12-31.
- * The line-up is out but the timetable is not, so there are no stages or performances yet (three stages are announced).
+ * The final line-up is out (2026-12-01; the timetable comes 12-15), so there are no stages or performances yet (three stages are announced).
  * The venue and its map pins belong to the festival, not the year: see series/cdf.ts.
  */
 export { CDF_2026_ID }
@@ -21,7 +22,7 @@ export { CDF_2026_ID }
 /** Admin notices, summarised from the official Instagram posts and the NOL ticket page (2026). */
 export const CDF_2026_NOTICES: readonly string[] = [
   '12월 31일(목) 하루, 13:30부터 다음 날 1월 1일 새벽 5:00까지 이어져요. 무대는 3개예요.',
-  '최종 라인업은 12월 1일(화)에 발표돼요.',
+  '최종 라인업 공개(12/1). 타임테이블은 12월 15일(화) 공개 예정이에요.',
 ]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */
@@ -66,6 +67,17 @@ export const CDF_2026_LINEUP: readonly LineupImage[] = [
       '카운트다운 판타지 2026-2027 2차 라인업 포스터: 극동아시아타이거즈, 까치산, Dragon Pony, Lacuna, LOW HIGH LOW, Redoor, ' +
       'THE SOLUTIONS, 실리카겔, CNBLUE, AxMxP, FTISLAND, OYSTERS, ONEWE, IDIOTAPE, 지소쿠리클럽, KARDI, 캔트비블루, 터치드, ' +
       '포져군단, 혁오 외. 2026년 12월 31일, 킨텍스 7·8홀. 최종 라인업은 12월 1일 발표',
+    width: 700,
+    height: 875,
+  },
+  {
+    src: lineup3,
+    label: '최종 라인업',
+    alt:
+      '카운트다운 판타지 2026-2027 최종 라인업 포스터. STATION STARDUST: 혁오, 실리카겔, 터치드, Lacuna, 극동아시아타이거즈, Dragon Pony, ' +
+      '지소쿠리클럽, 나상현씨밴드, 까치산, Tokai. VIVID PLANET 27: LUCY, CNBLUE, FTISLAND, Redoor, ONEWE, 오월오일, 캔트비블루, AxMxP, ' +
+      '컨파인드 화이트, 58D. WHITEMOON LOUNGE: THE SOLUTIONS, IDIOTAPE, 초록불꽃소년단, KARDI, LOW HIGH LOW, 포져군단, OYSTERS, LIFERADIO, 산보, ' +
+      'FuturePeerClub. DJ Funkin Cat. 2026년 12월 31일, 킨텍스 6·7·8·9·10홀. 타임테이블은 12월 15일 공개',
     width: 700,
     height: 875,
   },
