@@ -23,7 +23,11 @@ export { HERO_ROCK_2026_ID }
  * from the entry guide post (2026-11-28: instagram.com/p/DgReepsmGNQ), the line-up change from instagram.com/p/DgRdCOlJ_xD.
  */
 export const HERO_ROCK_2026_NOTICES: readonly string[] = [
-  '터치드가 멤버 건강 문제로 출연하지 못하게 됐어요. 일요일 1일권 예매자는 11/30(월) 14:00 – 12/2(수) 17:00 사이 멜론티켓 고객센터(1899-0042)로 접수하면 수수료 없이 전액 환불돼요(직접 취소하면 수수료가 붙어요). 최종 라인업·타임테이블은 변경을 반영해 따로 알린대요.',
+  // one notice, one line per point (the user, 2026-12-03)
+  '터치드 출연 취소(멤버 건강 문제)\n' +
+    '일요일 1일권 전액 환불: 11/30(월) 14:00 – 12/2(수) 17:00\n' +
+    '멜론티켓 고객센터(1899-0042) 접수 · 직접 취소 시 수수료 발생\n' +
+    '최종 라인업·타임테이블 추후 공지',
 ]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */

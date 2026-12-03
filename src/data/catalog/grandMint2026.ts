@@ -21,7 +21,9 @@ export { GRAND_MINT_2026_ID }
  * instagram.com/p/Detcyb-h33E).
  */
 export const GRAND_MINT_2026_NOTICES: readonly string[] = [
-  '10월 18일(일) 공연이 취소됐어요. 그날 유효한 티켓(우선입장권 포함)은 관람 여부와 관계없이 전액 환불돼요. 결제 수단별 환불 절차는 공식 인스타의 10/18 환불 안내 카드뉴스를 보세요.',
+  '10월 18일(일) 공연 취소\n' +
+    '그날 유효한 티켓(우선입장권 포함) 관람 여부와 관계없이 전액 환불\n' +
+    '결제 수단별 환불 절차: 공식 인스타 10/18 환불 안내 카드뉴스',
 ]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */

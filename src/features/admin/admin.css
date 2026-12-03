@@ -337,6 +337,7 @@
 }
 
 .admin-notices li {
+  white-space: pre-line;
   position: relative;
   padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + 28px);
   border-radius: var(--radius-ticket);

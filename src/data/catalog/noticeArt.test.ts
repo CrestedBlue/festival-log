@@ -55,4 +55,13 @@ describe('notice blocks', () => {
       }
     }
   })
+
+  test('plain notices end like the blocks, in nouns, one point a line', () => {
+    for (const entry of CATALOG) {
+      for (const line of entry.notices.flatMap((notice) => notice.split('\n'))) {
+        // "터치드 출연 취소", not "출연하지 못하게 됐어요" (the user, 2026-12-03)
+        expect(line, `${entry.key} ends like a sentence`).not.toMatch(/((?<!필|중|주)요|니다)[).\s*]*$/)
+      }
+    }
+  })
 })

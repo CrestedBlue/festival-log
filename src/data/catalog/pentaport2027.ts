@@ -13,8 +13,8 @@ export { PENTAPORT_2027_ID }
 
 /** Admin notices (2027): only the dates are out. */
 export const PENTAPORT_2027_NOTICES: readonly string[] = [
-  '2026 펜타포트 마지막 날(8/2) 현장 화면에서 2027년 7월 30일(금)–8월 1일(일) 개최를 예고했어요. 공식 글은 아직 없어요.',
-  '라인업·티켓·타임테이블·행사장 지도는 아직 발표 전이에요. 나오는 대로 채워요.',
+  '2027년 7월 30일(금)–8월 1일(일) 개최 예고(2026 펜타포트 마지막 날 8/2 현장 화면)\n공식 글 아직 없음',
+  '라인업·티켓·타임테이블·행사장 지도 발표 전\n나오는 대로 반영',
 ]
 
 export function createPentaport2027(): Festival {

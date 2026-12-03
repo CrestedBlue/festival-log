@@ -24,7 +24,9 @@ export { BUSAN_ROCK_2026_ID }
  * lost-and-found post of 2026-10-12.
  */
 export const BUSAN_ROCK_2026_NOTICES: readonly string[] = [
-  '10월 2일(금) 삼락 스테이지 헤드라이너가 MEGADETH로 바뀌었어요(최종 라인업 발표 뒤 변동). 정확한 시작 시간은 현장에서 안내되고, MEGADETH는 10/2·10/3 이틀 모두 공연해요.',
+  '10월 2일(금) 삼락 스테이지 헤드라이너 MEGADETH로 변경(최종 라인업 발표 뒤)\n' +
+    '정확한 시작 시간은 현장 안내\n' +
+    'MEGADETH 10/2·10/3 이틀 모두 공연',
 ]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */

@@ -21,8 +21,8 @@ export { CDF_2026_ID }
 
 /** Admin notices, summarised from the official Instagram posts and the NOL ticket page (2026). */
 export const CDF_2026_NOTICES: readonly string[] = [
-  '12월 31일(목) 하루, 13:30부터 다음 날 1월 1일 새벽 5:00까지 이어져요. 무대는 3개예요.',
-  '최종 라인업 공개(12/1). 타임테이블은 12월 15일(화) 공개 예정이에요.',
+  '12월 31일(목) 13:30 – 1월 1일 새벽 5:00\n무대 3개',
+  '최종 라인업 공개(12/1)\n타임테이블 12월 15일(화) 공개 예정',
 ]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */

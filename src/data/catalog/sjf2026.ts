@@ -20,7 +20,7 @@ export { SJF_2026_ID }
 
 /** Admin notices, summarised from the official site's timetable and festival-map notices (2026). */
 export const SJF_2026_NOTICES: readonly string[] = [
-  '일정은 현장과 아티스트 사정에 따라 바뀔 수 있어요.',
+  '일정은 현장과 아티스트 사정에 따라 변동 가능',
 ]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */

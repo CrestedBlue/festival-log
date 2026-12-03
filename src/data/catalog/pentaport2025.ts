@@ -15,7 +15,9 @@ export { PENTAPORT_2025_ID }
 
 /** Admin notices, from the official site's 2025 posts (7/14 – 7/30). */
 export const PENTAPORT_2025_NOTICES: readonly string[] = [
-  '출연 변경: 8월 2일(토) BEABADOOBEE가 건강 문제로 취소되어 그 시간에 글렌체크가, 8월 3일(일) DEAFHEAVEN이 취소되어 그 시간에 이승윤이 무대에 올라요.',
+  '출연 변경\n' +
+    '8월 2일(토) BEABADOOBEE 건강 문제로 취소 → 같은 시간 글렌체크\n' +
+    '8월 3일(일) DEAFHEAVEN 취소 → 같은 시간 이승윤',
 ]
 
 // Shortened so they fit the two-line stage header: "KB KOOKMIN CARD STARSHOP STAGE" as "KB국민카드", as in 2026

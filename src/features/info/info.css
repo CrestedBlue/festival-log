@@ -100,6 +100,13 @@
   font-size: var(--text-sm);
 }
 
+.notice-list li {
+  /* a notice can run over several lines (\n in the text) */
+  white-space: pre-line;
+  /* a long line wraps between words ("수수" / "료" otherwise) */
+  word-break: keep-all;
+}
+
 .notice-list {
   display: grid;
   gap: var(--space-2);

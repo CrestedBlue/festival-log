@@ -25,7 +25,7 @@ describe('createPentaport2027', () => {
 
   test('says where the dates come from and that the rest is still to come', () => {
     expect(PENTAPORT_2027_NOTICES.join(' ')).toContain('7월 30일(금)–8월 1일(일)')
-    expect(PENTAPORT_2027_NOTICES.join(' ')).toContain('공식 글은 아직 없어요')
+    expect(PENTAPORT_2027_NOTICES.join(' ')).toContain('공식 글 아직 없음')
   })
 
   test('is in the catalog with its timetable and map tabs closed', () => {
