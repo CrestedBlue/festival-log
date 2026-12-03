@@ -51,6 +51,8 @@ describe('notice blocks', () => {
           expect(line.replaceAll('**', '').length, line).toBeLessThanOrEqual(60)
           // short noun endings ("일행 동반입장 불가"), not "~요" sentences (the user, 2026-11-26)
           expect(line, 'ends like a sentence').not.toMatch(/((?<!필|중|주)요|니다)[)\s*]*$/)
+          // bold runs noun to noun: "**모바일 티켓**만", not "**모바일 티켓만**" (the user, 2026-12-03)
+          expect(line, 'bold takes a particle').not.toMatch(/(만|에서|으로|와 함께|과 함께)\*\*/)
         }
       }
     }

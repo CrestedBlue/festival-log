@@ -34,14 +34,14 @@ export const THE_GLOW_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
   ]),
   noticeBlock('stage', '무대', [
     '**무대** STAGE 37 7홀 · STAGE 126 9홀 · STAGE X 10A홀',
-    '1·2층 게이트 모두 이동 가능 · STAGE X는 **1층으로만**',
+    '1·2층 게이트 모두 이동 가능 · STAGE X는 **1층**으로만',
     '**전석 스탠딩**',
   ]),
   noticeBlock('food', '음식', ['**음식** 외부 음식 **불가** · **500ml** 이하 페트병 생수만', '내부 **푸드존** 운영']),
   noticeBlock('lockers', '물품보관소', [
     '**물품보관소** 2층 8홀 앞 로비 **09:00–23:00**',
     '비닐백 **6,000원** · 타포린백 **9,000원** · 큰 짐 **10,000원**',
-    '**카드만**',
+    '**카드**만',
   ]),
   noticeBlock('rules', '금지', [
     '**금지** 공연 **촬영·녹음·스트리밍**',
@@ -60,7 +60,7 @@ export const THE_GLOW_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
   ]),
   noticeBlock('booking', '예매', [
     '**예매** 멜론티켓 · 2일권 **193,000원** · 1일권 **121,000원**',
-    '모바일 티켓은 관람 전날 앱 [예매확인]에',
+    '모바일 티켓: 관람 전날 앱 [예매확인]에서 확인',
   ]),
 ]
 
