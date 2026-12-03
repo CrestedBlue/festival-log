@@ -34,8 +34,8 @@ export const SJF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     'SJF VILLAGE(KSPO DOME 2-1 게이트 앞): 클래스·Meet & Greet',
   ]),
   noticeBlock('booking', '예매', [
-    '**예매** **멜론티켓**에서만',
-    '3일권 정가·5/23·5/24 1일권 **매진** · 취소표만',
+    '**예매** **멜론티켓** 단독',
+    '3일권 정가·5/23·5/24 1일권 **매진** · 취소표만 구매 가능',
     '자세한 관람 안내는 멜론티켓 상세 페이지',
   ]),
 ]

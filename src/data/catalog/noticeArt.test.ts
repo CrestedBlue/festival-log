@@ -53,6 +53,8 @@ describe('notice blocks', () => {
           expect(line, 'ends like a sentence').not.toMatch(/((?<!필|중|주)요|니다)[)\s*]*$/)
           // bold runs noun to noun: "**모바일 티켓**만", not "**모바일 티켓만**" (the user, 2026-12-03)
           expect(line, 'bold takes a particle').not.toMatch(/(만|에서|으로|와 함께|과 함께)\*\*/)
+          // "~만" goes on to what is allowed: "**모바일 티켓**만 입장 가능", not a bare "**모바일 티켓**만" (the user, 2026-12-03)
+          expect(line, 'stops at ~만').not.toMatch(/만(\*\*)?(?=$|[:,)]| ·)/)
         }
       }
     }
