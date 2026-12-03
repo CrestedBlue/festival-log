@@ -15,12 +15,32 @@ export function venueSearchQuery(venueName: string): string {
     .trim()
 }
 
-/** Naver Map and Kakao Map searches for the venue (the user, 2026-12-03: the search result has its own route button). */
+/**
+ * The venues' own place pages on Naver Map and Kakao Map, by the name they are searched by: opened straight on the
+ * place (its photos, address and route button) instead of a list of search results (the user, 2026-12-03). Each id
+ * was read off the services' own search results on 2026-12-03 and opened to check it is the venue.
+ */
+const PLACE_IDS: Readonly<Record<string, { naver: string; kakao: string }>> = {
+  난지한강공원: { naver: '13416975', kakao: '8126938' },
+  문화비축기지: { naver: '701718829', kakao: '27459153' },
+  삼락생태공원: { naver: '31927837', kakao: '7921318' },
+  송도달빛축제공원: { naver: '1960093832', kakao: '25609546' },
+  송도컨벤시아: { naver: '13206038', kakao: '10560387' },
+  올림픽공원: { naver: '12268494', kakao: '8023565' },
+  // the A field, where the main gate is (series/jumf.ts)
+  '전주대학교 인조잔디구장': { naver: '17463924', kakao: '11632238' },
+  '킨텍스 제2전시장': { naver: '19057849', kakao: '19074906' },
+  '201P': { naver: '1207333493', kakao: '1492216772' },
+}
+
+/** Naver Map and Kakao Map for the venue: its place page when known, else a search for its name. */
 export function mapSearchLinks(venueName: string): MapSearchLink[] {
-  const query = encodeURIComponent(venueSearchQuery(venueName))
-  if (!query) return []
+  const name = venueSearchQuery(venueName)
+  if (!name) return []
+  const place = PLACE_IDS[name]
+  const query = encodeURIComponent(name)
   return [
-    { label: '네이버 지도', url: `https://map.naver.com/p/search/${query}` },
-    { label: '카카오맵', url: `https://map.kakao.com/link/search/${query}` },
+    { label: '네이버 지도', url: place ? `https://m.place.naver.com/place/${place.naver}/home` : `https://map.naver.com/p/search/${query}` },
+    { label: '카카오맵', url: place ? `https://place.map.kakao.com/${place.kakao}` : `https://map.kakao.com/link/search/${query}` },
   ]
 }
