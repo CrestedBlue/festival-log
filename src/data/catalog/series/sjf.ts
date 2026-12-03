@@ -64,8 +64,8 @@ export const SJF: FestivalSeries = {
   sources: [
     // The newest 12 posts were read on 2026-10-31: after the festival only "SJF at the theater" concerts (not the festival).
     { method: '인스타', value: '@seouljazzfestival', lastScrapedPostDate: '2026-10-26' },
-    // Every 2026 notice was gone through by title up to the KFAI ranking post of 2026-08-14 (2026-10-28).
-    { method: '공홈', value: 'https://www.seouljazz.co.kr/bbs/board.php?bo_table=notice', lastScrapedPostDate: '2026-08-14' },
+    // Every 2026 notice was gone through by title up to 2026-10-26 (2026-12-04); the old bbs/board.php list now answers 403.
+    { method: '공홈', value: 'https://www.seouljazz.co.kr/notice', lastScrapedPostDate: '2026-10-26' },
   ],
   // From the 2026 site and timetable (2026-10-28): the pink wordmark stacked on a circle of the timetable's warm grey
   // (scripts/art/build-sjf.mjs), the pink darkened for the main color (cream text on it). Stage colors from the
