@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react'
-import { EditIcon } from '../../components/icons'
+import { EditIcon, PinIcon } from '../../components/icons'
 import type { NoticeBlock } from '../../data/catalog/noticeBlock'
 import { sourceHref, sourceLabel } from '../../data/catalog/series/sources'
 import type { CollectionSource } from '../../data/catalog/series/types'
 import type { TicketSeller } from '../../data/catalog/tickets'
 import { updateData } from '../../data/store'
 import { setTicketLink } from '../../data/userData'
+import { mapSearchLinks, venueSearchQuery } from '../../lib/mapSearch'
 import type { ClosableTab } from '../../lib/route'
 import { linkLabel, parseTicketLink } from '../../lib/ticketLink'
 import { NoticeBlocks } from './NoticeBlocks'
@@ -13,6 +14,8 @@ import './info.css'
 
 interface Props {
   festivalId: string
+  /** The festival's venue, with Naver Map and Kakao Map searches for it. */
+  venueName?: string | null
   /** Saved on this device by the user. */
   ticketLink: string | null
   /** Things to know before going, from the festival catalog (admin). */
@@ -113,7 +116,8 @@ function TicketLink({ festivalId, ticketLink }: Pick<Props, 'festivalId' | 'tick
   )
 }
 
-export function InfoView({ festivalId, ticketLink, notices, noticeBlocks = [], sources, tickets, closedTabs = [], readOnly = false }: Props) {
+export function InfoView({ festivalId, venueName = null, ticketLink, notices, noticeBlocks = [], sources, tickets, closedTabs = [], readOnly = false }: Props) {
+  const mapLinks = venueName ? mapSearchLinks(venueName) : []
   const closedNote = CLOSED_NOTE[(['timetable', 'map'] as const).filter((tab) => closedTabs.includes(tab)).join(',')]
   return (
     <div className="info">
@@ -121,6 +125,23 @@ export function InfoView({ festivalId, ticketLink, notices, noticeBlocks = [], s
         <p className="hint info__closed" role="note">
           {closedNote} 올해 공식 발표가 나오면 열려요.
         </p>
+      )}
+      {/* option C of the Codex mockups (the user, 2026-12-03): one thin strip on top, the venue and its map searches */}
+      {venueName && mapLinks.length > 0 && (
+        <section className="venue-strip" aria-label="공연장">
+          <PinIcon />
+          {/* the name it is searched by, so hall numbers do not push it off the strip */}
+          <span className="venue-strip__name">{venueSearchQuery(venueName)}</span>
+          <ul className="venue-strip__links" aria-label="지도에서 찾기">
+            {mapLinks.map((link) => (
+              <li key={link.url}>
+                <a className="venue-link" href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       <section className="panel" aria-labelledby="info-ticket">
         <div className="ticket-head">

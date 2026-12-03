@@ -78,6 +78,7 @@ export default function App() {
       return (
         <InfoView
           festivalId={festival.id}
+          venueName={festival.venue.name}
           ticketLink={data.ticketLinks[festival.id] ?? null}
           notices={resolved?.notices ?? []}
           noticeBlocks={resolved?.noticeBlocks ?? []}
