@@ -22,7 +22,7 @@ describe('createHeroRock2026', () => {
   })
 
   test('has the final timetable: two stages, 16 · 16 · 17 acts within the announced show hours', () => {
-    expect(festival.stages.map((s) => s.name)).toEqual(['CONDITION X HERO STAGE', 'MOONBEAR X HERO STAGE'])
+    expect(festival.stages.map((s) => s.name)).toEqual(['CONDITION', 'MOONBEAR'])
     const day = (d: string) => festival.performances.filter((p) => p.day === d)
     expect([day('2026-12-18'), day('2026-12-19'), day('2026-12-20')].map((d) => d.length)).toEqual([16, 16, 17])
     // the post: 금 11:30–22:20 · 토 10:30–22:30 · 일 10:30–22:00

@@ -98,9 +98,10 @@ export const HERO_ROCK_2026_LINEUP: readonly LineupImage[] = [
   },
 ]
 
+// the sponsor part only: every stage is "… X HERO STAGE", which would only take room (the user, 2026-12-04)
 const STAGES = {
-  condition: 'CONDITION X HERO STAGE',
-  moonbear: 'MOONBEAR X HERO STAGE',
+  condition: 'CONDITION',
+  moonbear: 'MOONBEAR',
 } as const
 
 type StageKey = keyof typeof STAGES
