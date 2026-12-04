@@ -15,13 +15,15 @@ export interface TourStep {
   items: readonly TourItem[]
 }
 
-/** The festival the tour adds: the one starting soonest that has not ended (its dates out); null when none is coming. */
+/**
+ * The festival the tour adds (the user, 2026-12-04): the one starting soonest that has not ended, whatever the year;
+ * when every one has ended, the one that ended last. Festivals without dates are left out; null when there are none.
+ */
 export function tourFestival(festivals: readonly Festival[], today: string): Festival | null {
-  return (
-    [...festivals]
-      .filter((f) => !f.datesTbd && f.endDate >= today)
-      .sort((a, b) => a.startDate.localeCompare(b.startDate))[0] ?? null
-  )
+  const dated = festivals.filter((f) => !f.datesTbd)
+  const coming = dated.filter((f) => f.endDate >= today).sort((a, b) => a.startDate.localeCompare(b.startDate))
+  const past = dated.filter((f) => f.endDate < today).sort((a, b) => b.endDate.localeCompare(a.endDate))
+  return coming[0] ?? past[0] ?? null
 }
 
 interface Options {

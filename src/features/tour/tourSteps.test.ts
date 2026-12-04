@@ -16,8 +16,18 @@ describe('tourFestival', () => {
     expect(tourFestival([later, soon], '2026-12-05')?.id).toBe('soon')
   })
 
-  test('has none when every festival has ended', () => {
-    expect(tourFestival([past], '2026-12-04')).toBeNull()
+  test('looks past the year for the next one', () => {
+    const nextYear = makeFestival({ id: 'next', startDate: '2027-07-30', endDate: '2027-08-01' })
+    expect(tourFestival([past, nextYear], '2026-12-04')?.id).toBe('next')
+  })
+
+  test('takes the one that ended last when every festival has ended', () => {
+    const older = makeFestival({ id: 'older', startDate: '2026-10-02', endDate: '2026-10-04' })
+    expect(tourFestival([older, past, tbd], '2026-12-04')?.id).toBe('past')
+  })
+
+  test('has none without dated festivals', () => {
+    expect(tourFestival([tbd], '2026-12-04')).toBeNull()
   })
 })
 

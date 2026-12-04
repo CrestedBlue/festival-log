@@ -15,7 +15,7 @@ interface TourState {
 
 /**
  * Whenever nothing is on my list, the tour (the user, 2026-12-04: that is the only rule, finishing or skipping it is
- * not remembered). It needs a festival still to come to add; with none it can't start.
+ * not remembered), with the festival tourFestival picks to add.
  */
 function startTour(data: UserData, today: string): TourState | null {
   if (data.myFestivalIds.length > 0) return null
