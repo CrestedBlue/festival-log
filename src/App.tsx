@@ -136,7 +136,6 @@ export default function App() {
             festival={festival}
             favorites={favorites}
             selection={selection}
-            readOnly={readOnly}
             today={today}
             setParams={(params) => route.setParams('timetable', params)}
             edition={resolved?.edition ?? null}

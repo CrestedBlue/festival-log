@@ -5,8 +5,8 @@ const festival = { startDate: '2026-10-17', endDate: '2026-10-18' }
 
 describe('timetableSelection', () => {
   test('shows the day in the address when the festival has it', () => {
-    const selection = timetableSelection(festival, new URLSearchParams('day=2026-10-18&mine=1'), '2026-10-17')
-    expect(selection).toEqual({ days: ['2026-10-17', '2026-10-18'], day: '2026-10-18', showMine: true })
+    const selection = timetableSelection(festival, new URLSearchParams('day=2026-10-18'), '2026-10-17')
+    expect(selection).toEqual({ days: ['2026-10-17', '2026-10-18'], day: '2026-10-18' })
   })
 
   test('falls back to today during the festival, else to the first day', () => {
@@ -17,8 +17,8 @@ describe('timetableSelection', () => {
 
 describe('selectionParams', () => {
   test('changes only what was picked', () => {
-    const current = timetableSelection(festival, new URLSearchParams('day=2026-10-18&mine=1'), '2026-10-17')
-    expect(selectionParams(current, { day: '2026-10-17' })).toEqual({ day: '2026-10-17', mine: '1' })
-    expect(selectionParams(current, { mine: false })).toEqual({ day: '2026-10-18', mine: undefined })
+    const current = timetableSelection(festival, new URLSearchParams('day=2026-10-18'), '2026-10-17')
+    expect(selectionParams(current, { day: '2026-10-17' })).toEqual({ day: '2026-10-17' })
+    expect(selectionParams(current, {})).toEqual({ day: '2026-10-18' })
   })
 })

@@ -70,9 +70,8 @@
   vertical-align: middle;
 }
 
-/* "My plan" filter: a round star switch at the end of the row, with the share button (same look) before it */
-.share-button,
-.mine-toggle {
+/* Share: a round button at the end of the day row */
+.share-button {
   position: relative;
   flex: none;
   display: grid;
@@ -89,39 +88,15 @@
     color var(--duration-fast);
 }
 
-.share-button svg,
-.mine-toggle svg {
+.share-button svg {
   width: 18px;
   height: 18px;
 }
 
-.share-button:active,
-.mine-toggle:active {
+.share-button:active {
   transform: scale(0.9);
 }
 
-.mine-toggle[aria-pressed='true'] {
-  border-color: var(--accent-fill);
-  background: var(--accent-fill);
-  color: var(--accent-on);
-}
-
-.mine-toggle__count {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  display: grid;
-  place-items: center;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  border-radius: var(--radius-chip);
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1;
-}
 
 /* Share sheet: the picture to look over, then share or save it. The dialog itself is the backdrop's tap
    target, so the padding sits on the body. */
@@ -573,76 +548,6 @@
   background: var(--color-accent);
 }
 
-/* My plan list */
-.plan-list {
-  display: grid;
-  align-content: start;
-  gap: var(--space-3);
-  margin: 0;
-  padding: var(--space-2) var(--space-4) var(--space-5);
-  list-style: none;
-  overflow: auto;
-}
-
-.plan-item {
-  display: grid;
-  grid-template-columns: 56px 1fr auto;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-card);
-  border-left: 6px solid var(--stage-color);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-ticket);
-}
-
-.plan-item--past {
-  opacity: 0.5;
-}
-
-.plan-item__time {
-  display: grid;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.15;
-}
-
-.plan-item__time strong {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--text-lg);
-}
-
-.plan-item__time span {
-  font-size: var(--text-xs);
-  color: var(--color-ink-soft);
-}
-
-.plan-item__body {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.plan-item__artist {
-  font-weight: 800;
-}
-
-.plan-item__stage {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  /* Pull toward the text color so dark stage colors stay readable on the night theme. */
-  color: color-mix(in oklab, var(--stage-color) 70%, var(--color-ink));
-}
-
-.plan-item__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.plan-item__badges:empty {
-  display: none;
-}
 
 .badge {
   padding: 1px 8px;
@@ -661,15 +566,6 @@
   color: var(--color-soon-ink);
 }
 
-.plan-item__star {
-  width: var(--tap-min);
-  height: var(--tap-min);
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--color-accent);
-  font-size: 22px;
-}
 
 /* Line-up posters, shown on this tab until the timetable is out */
 .lineup {
