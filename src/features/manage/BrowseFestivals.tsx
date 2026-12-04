@@ -26,7 +26,7 @@ const lineupOf = (festivalId: string): string[] => catalogEntry(festivalId)?.lin
 /** Every registered festival: search (name, place or artist), year chips ("전체" first), then the festivals by month. */
 export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: Props) {
   const all = [...CATALOG.flatMap((entry) => resolveFestival(data, entry.id)?.festival ?? []), ...data.archivedFestivals]
-  const shown = inShownYear(all, year, activeFestival(data)?.festival.startDate.slice(0, 4))
+  const shown = inShownYear(all, year, activeFestival(data)?.festival.startDate.slice(0, 4), today)
   const groups = groupByMonth(
     shown.festivals.filter((f) => matchesQuery(f, query, lineupOf(f.id))),
     { withYear: shown.year === ALL_YEARS },

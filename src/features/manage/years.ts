@@ -28,11 +28,26 @@ export interface ShownYear {
   festivals: Festival[]
 }
 
-/** What a festival list shows for a year chip: the year asked for, else the viewed festival's year, else the newest. */
-export function inShownYear(festivals: readonly Festival[], requested: string | null, activeYear: string | undefined): ShownYear {
+/** The earliest year with a festival that has not ended by today; the newest year when all have ended. */
+function comingYear(groups: readonly YearGroup[], today: string): string {
+  const coming = groups.filter((g) => g.festivals.some((f) => f.endDate >= today))
+  return coming.at(-1)?.year ?? groups[0]?.year ?? ''
+}
+
+/**
+ * What a festival list shows for a year chip: the year asked for, else the viewed festival's year, else the year of
+ * today's festivals (the earliest year with one still to come, the user's call 2026-12-04; not the newest year, which
+ * may hold a single announced edition).
+ */
+export function inShownYear(
+  festivals: readonly Festival[],
+  requested: string | null,
+  activeYear: string | undefined,
+  today: string,
+): ShownYear {
   const groups = groupByYear(festivals)
   const years = groups.map((g) => g.year)
   if (requested === ALL_YEARS) return { year: ALL_YEARS, years, festivals: [...festivals] }
-  const year = [requested, activeYear].find((y) => y && years.includes(y)) ?? years[0] ?? ''
+  const year = [requested, activeYear].find((y) => y && years.includes(y)) ?? comingYear(groups, today)
   return { year, years, festivals: groups.find((g) => g.year === year)?.festivals ?? [] }
 }

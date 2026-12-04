@@ -48,7 +48,7 @@ export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
     updateData((d) => removeMyFestival(d, festival.id))
   }
 
-  const shown = inShownYear(mine, year, activeFestival(data)?.festival.startDate.slice(0, 4))
+  const shown = inShownYear(mine, year, activeFestival(data)?.festival.startDate.slice(0, 4), today)
   const groups = groupByMonth(shown.festivals, { withYear: shown.year === ALL_YEARS })
 
   return (
