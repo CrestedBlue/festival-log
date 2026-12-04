@@ -1,4 +1,4 @@
-// The one pin design of the app: Pentaport's round badges (white circle, thin grey edge, a black drop shadow below),
+// The one pin design of the app: Pentaport's round badges (white circle, thin grey edge; no drop shadow — the user, 2026-12-04),
 // each with a Tabler icon (MIT, vendored in map-src/icons/tabler) in its colour over a dark edge. Every festival map draws
 // its pins this way (the user, 2026-11-04: "핀모양은 펜타포트 디자인으로 싹다 고정"). Pentaport's own types are the
 // official legend's; the others (GMF's legend, the app's pin kinds) are drawn the same way.
@@ -76,11 +76,11 @@ const OTHERS = {
 export const TYPES = { ...PENTAPORT, ...OTHERS }
 export const PENTAPORT_TYPES = Object.fromEntries(Object.keys(PENTAPORT).map((k) => [k, TYPES[k]]))
 
-/** A badge at (0,0): the drop shadow, the circle, the art. */
+/** A badge at (0,0): the circle and the art. */
 export const badge = (type) => {
   const t = TYPES[type]
   if (!t) throw new Error(`no pin design for ${type}`)
   const r = t.r || R
-  return `<circle cx="0" cy="2.6" r="${r}" fill="#111"/><circle cx="0" cy="0" r="${r}" fill="${t.fill || '#ffffff'}" stroke="#7a7a7a" stroke-width="1"/>${t.art()}`
+  return `<circle cx="0" cy="0" r="${r}" fill="${t.fill || '#ffffff'}" stroke="#7a7a7a" stroke-width="1"/>${t.art()}`
 }
 export const radiusOf = (type) => TYPES[type].r || R

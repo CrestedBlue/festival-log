@@ -18,8 +18,8 @@ export const shuttleIcon = (fill = '#f08c00') => busIcon(fill)
 export const ticketIcon = (fill = '#e8455a') => tile(fill, TICKET.replaceAll('currentColor', fill))
 /** A subway exit number, yellow as on Korean street maps. */
 export const exitIcon = (n) => svg('-10 -10 20 20', `<circle r="9" fill="#ffd33d" stroke="#ffffff" stroke-width="1.6"/><text y="3.6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#2b2b2b">${n}</text>`)
-/** A pin badge drawn by the festival's pin design at (0,0), radius r (plus its drop shadow below). */
-export const badgeIcon = (body, r) => svg(`${-r - 1} ${-r - 1} ${2 * r + 2} ${2 * r + 5}`, body)
+/** A pin badge drawn by the festival's pin design at (0,0), radius r: square, the circle in the middle. */
+export const badgeIcon = (body, r) => svg(`${-r - 1} ${-r - 1} ${2 * r + 2} ${2 * r + 2}`, body)
 /** The festival's venue, in its own colour: a music note. */
 export const venueIcon = (fill) => tile(fill, NOTE)
 /** A subway station: a train front, in the colour of its line. */
