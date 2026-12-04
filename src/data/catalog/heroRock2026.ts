@@ -1,5 +1,6 @@
 import lineup1 from '../../assets/lineups/herorock2026-1.webp'
 import lineup2 from '../../assets/lineups/herorock2026-2.webp'
+import lineup3 from '../../assets/lineups/herorock2026-3.webp'
 import type { Festival } from '../schema'
 import { HERO_ROCK_2026_ID } from './ids'
 import type { LineupImage } from './lineup'
@@ -77,6 +78,21 @@ export const HERO_ROCK_2026_LINEUP: readonly LineupImage[] = [
       'MARTY FRIEDMAN, 크라잉넛, GUMX, HANABIE., Sable Hills, 극동아시아타이거즈, 크래쉬, 디아블로, 메써드, ' +
       '브로큰 발렌타인. 12월 20일(일): 국카스텐, 데이브레이크, 로맨틱펀치, 터치드, QWER, 소란, 3호선 버터플라이, ' +
       '서울전자음악단, 해리빅버튼, 갤럭시익스프레스, 아시안체어샷, 아디오스오디오 외. 송도컨벤시아',
+    width: 700,
+    height: 875,
+  },
+  {
+    // the final line-up (Instagram 2026-12-03, instagram.com/p/Dgg5zvpGJgG): its Korean poster, the same names as the post
+    src: lineup3,
+    label: '최종 라인업',
+    alt:
+      '2026 히어로 락 페스티벌 인천 최종 라인업 포스터. 12월 18일(금) CONDITION X HERO: 부활, 노브레인, 솔루션스, 송소희, ' +
+      '크랙샷, 더 픽스, 심아일랜드, 레드씨 / MOONBEAR X HERO: 쏜애플, 카디, 너드커넥션, 캔트비블루, 롤링쿼츠, 레이지본, 루아멜, ' +
+      '퓨처피어클럽. 12월 19일(토) CONDITION X HERO: YB, MARTY FRIEDMAN, GUMX, Sable Hills, 크래쉬, 메써드, 가이즈, 결 / ' +
+      'MOONBEAR X HERO: LACUNA COIL, 크라잉넛, HANABIE., 극동아시아타이거즈, 디아블로, 브로큰 발렌타인, 제로지, 해티스. ' +
+      '12월 20일(일) CONDITION X HERO: 국카스텐, 로맨틱펀치, QWER, 서울전자음악단, 갤럭시익스프레스, 아시안체어샷, 라쿠나, 더베인, ' +
+      '아월 / MOONBEAR X HERO: 데이브레이크, 소란, 3호선 버터플라이, 해리빅버튼, 내귀에도청장치, 아디오스오디오, 드래곤포니, ' +
+      '피싱걸스. 송도컨벤시아',
     width: 700,
     height: 875,
   },

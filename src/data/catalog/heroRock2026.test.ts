@@ -49,13 +49,15 @@ describe('createHeroRock2026', () => {
   })
 
   test('has the line-up posters in announcement order, described for screen readers', () => {
-    expect(HERO_ROCK_2026_LINEUP.map((l) => l.label)).toEqual(['1차 라인업', '2차 라인업'])
-    const [first, second] = HERO_ROCK_2026_LINEUP
+    expect(HERO_ROCK_2026_LINEUP.map((l) => l.label)).toEqual(['1차 라인업', '2차 라인업', '최종 라인업'])
+    const [first, second, final] = HERO_ROCK_2026_LINEUP
     expect(first).toMatchObject({ width: 700, height: 880 })
     expect(first?.alt).toContain('YB')
     expect(first?.alt).toContain('극동아시아타이거즈')
     expect(second).toMatchObject({ width: 700, height: 875 })
     expect(second?.alt).toContain('12월 18일(금): 부활')
     expect(second?.alt).toContain('아디오스오디오')
+    expect(final).toMatchObject({ width: 700, height: 875 })
+    for (const name of ['레이지본', '레드씨', '루아멜', '퓨처피어클럽', '가이즈', '결', '제로지', '해티스', '내귀에도청장치', '라쿠나', '더베인', '아월', '드래곤포니', '피싱걸스']) expect(final?.alt).toContain(name)
   })
 })

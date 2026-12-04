@@ -178,6 +178,18 @@ export const ARTIST_NAMES: readonly (readonly string[])[] = [
   ['해리빅버튼', 'HarryBigButton'],
   ['아시안체어샷', 'ASIAN CHAIRSHOT'],
   ['아디오스오디오', 'Adios Audio'],
+  // 히어로 락 페스티벌 (최종 라인업, 한글·영문 포스터)
+  ['레드씨', 'Red C'],
+  ['루아멜', 'LUAMEL'],
+  ['퓨처피어클럽', 'FuturePeerClub'],
+  ['가이즈', 'GUYZ'],
+  ['결', 'GRAINOF'],
+  ['제로지', 'Zero-G'],
+  ['해티스', 'HETEETH'],
+  ['내귀에도청장치', 'WIRETAP IN MY EAR'],
+  ['더베인', 'THE VANE'],
+  ['아월', 'OurR'],
+  ['피싱걸스', 'FISHINGIRLS'],
   // 카운트다운 판타지 2026-2027 (1차 라인업 포스터의 한글·영문 표기)
   ['로우하이로우', 'LOW HIGH LOW'],
   ['에이엠피', 'AxMxP'],
