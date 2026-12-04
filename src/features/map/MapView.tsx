@@ -14,7 +14,7 @@ import { PinForm } from './PinForm'
 import { festivalStageLooks } from '../../data/resolve'
 import { pinIconUrl } from './pinIcons'
 import { useLeafletMap } from './useLeafletMap'
-import { useMapPick, useMapZoom, useMyLocationLayer, usePinHighlight } from './useMapLayers'
+import { useDraftPin, useMapAim, useMapZoom, useMyLocationLayer, usePinHighlight } from './useMapLayers'
 import { useMapContent } from './useMapContent'
 import { useFloorLayers } from './useFloorLayers'
 import { GROUND_FLOOR, floorLabel, mapFloors, mapOnFloor, pinsOnFloor } from './floors'
@@ -26,6 +26,7 @@ import './map.css'
 const FOCUS_ZOOM = 17
 const PANEL_COLLAPSED_KEY = 'festival-log:pins-collapsed'
 const CARD_CLEARANCE = 24 // px kept between a selected pin and the card about it
+const DEFAULT_PIN_KIND: PinKind = 'meet'
 
 async function isLocationAlreadyGranted(): Promise<boolean> {
   try {
@@ -70,6 +71,7 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
   const { selectedId, activeGroup, highlight } = selection
   const [picking, setPicking] = useState(false)
   const [draft, setDraft] = useState<LatLng | null>(null)
+  const [draftKind, setDraftKind] = useState<PinKind>(DEFAULT_PIN_KIND)
   const [collapsed, setCollapsed] = useStoredFlag(PANEL_COLLAPSED_KEY, true)
   const flyOnNextFix = useRef(false)
   const cardRef = useRef<HTMLDivElement>(null)
@@ -79,10 +81,14 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
   // On an illustrated map a fix outside the image can't be shown, only described.
   const meOffMap = me !== null && festivalMap !== null && !isInsideBounds(me, festivalMap.bounds)
 
-  const onPick = useCallback((at: LatLng) => {
+  // The aim is the map's centre: confirming puts the new pin there.
+  const pickHere = () => {
+    if (!map) return
+    const { lat, lng } = map.getCenter()
     setPicking(false)
-    setDraft(at)
-  }, [])
+    setDraftKind(DEFAULT_PIN_KIND)
+    setDraft({ lat, lng })
+  }
 
   const zoom = useMapZoom(map)
   const activeIds = useMemo(
@@ -102,7 +108,8 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
   const pinSize = useMapContent(map, floorMap, shownPins, zoom, selectedId, selectOnMap, { interactive: !picking, activeIds, userPinIds, stages })
   usePinHighlight(map, highlight, pinSize)
   useMyLocationLayer(map, geo)
-  useMapPick(map, picking, onPick)
+  useMapAim(map, picking)
+  useDraftPin(map, draft, pinIconUrl({ kind: draftKind }), setDraft)
 
   useEffect(() => {
     if (!keepAboveCard.current || !map || !cardRef.current) return
@@ -161,6 +168,7 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
     }
     updateData((d) => addUserPin(d, festival.id, parsed.data))
     setDraft(null)
+    keepAboveCard.current = true // the card about the new pin must not cover it
     setSelection((state) => selectPin(state, parsed.data))
   }
 
@@ -179,12 +187,10 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
 
   const hint = picking ? (
     <p className="map-hint" role="status">
-      핀을 꽂을 곳을 지도에서 탭하세요
-      {me && !meOffMap && (
-        <button type="button" className="btn btn--small btn--accent" onClick={() => onPick(me)}>
-          내 위치에 꽂기
-        </button>
-      )}
+      <span className="map-hint__text">지도를 움직여 가운데에 맞추기</span>
+      <button type="button" className="btn btn--small btn--accent map-hint__action" onClick={pickHere}>
+        여기에 꽂기
+      </button>
     </p>
   ) : geo.status === 'error' ? (
     <p className="map-hint map-hint--error" role="alert">
@@ -230,6 +236,11 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
             </button>
           )}
         </div>
+        {picking && (
+          <span className="map-aim" aria-hidden="true">
+            <img src={pinIconUrl({ kind: DEFAULT_PIN_KIND })} width={40} height={40} alt="" />
+          </span>
+        )}
         {hint}
         {festivalMap && <MapCredits text={festivalMap.attribution} />}
         {selected && collapsed && !draft && (
@@ -257,7 +268,7 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
 
       <div className={`map-panel${collapsed && !draft ? ' is-collapsed' : ''}`}>
         {draft ? (
-          <PinForm onSave={savePin} onCancel={() => setDraft(null)} />
+          <PinForm kind={draftKind} onKindChange={setDraftKind} onSave={savePin} onCancel={() => setDraft(null)} />
         ) : (
           <>
             <button

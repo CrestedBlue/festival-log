@@ -4,12 +4,14 @@ import { PIN_META } from './pinMeta'
 import { pinIconUrl } from './pinIcons'
 
 interface Props {
+  /** The kind picked; the new pin on the map shows it. */
+  kind: PinKind
+  onKindChange: (kind: PinKind) => void
   onSave: (name: string, kind: PinKind) => void
   onCancel: () => void
 }
 
-export function PinForm({ onSave, onCancel }: Props) {
-  const [kind, setKind] = useState<PinKind>('meet')
+export function PinForm({ kind, onKindChange: setKind, onSave, onCancel }: Props) {
   const [name, setName] = useState('')
   const trimmed = name.trim()
 

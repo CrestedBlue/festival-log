@@ -112,6 +112,64 @@
   box-shadow: var(--shadow-float);
 }
 
+.map-hint__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.map-hint__action {
+  flex: none;
+}
+
+/* Adding a pin: it goes where this aim is, the map's centre (the same badge as the pin, with a ring under it). */
+.map-aim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 450;
+  width: 40px;
+  height: 40px;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.map-aim img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
+}
+
+.map-aim::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border: 3px solid var(--accent-fill, var(--color-ink));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent-fill, var(--color-ink)) 15%, transparent);
+  box-shadow: 0 0 0 2px #ffffff;
+  animation: map-aim 1.6s var(--ease-out-expo) infinite;
+}
+
+@keyframes map-aim {
+  from { transform: scale(0.55); opacity: 1; }
+  to { transform: scale(1); opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-aim::before { animation: none; }
+}
+
+/* The pin being added, where it will be saved; it can be dragged. */
+.map-pin--draft {
+  cursor: grab;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45)) drop-shadow(0 0 0 #fff);
+  outline: 3px solid var(--accent-fill, var(--color-ink));
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
 .map-hint--error {
   background: var(--color-warn);
   color: #fff;

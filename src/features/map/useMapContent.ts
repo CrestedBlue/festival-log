@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import type { Pin } from '../../data/schema'
 import { buildAnnotations, iconSize, type StageLooks } from './annotations'
 import type { FestivalMap } from './festivalMaps'
-import { pinSizeForZoom } from './pinSize'
+import { pinSizeForZoom, userPinSizeForZoom } from './pinSize'
 import { useAnnotationLayer } from './useAnnotationLayer'
 import { usePinLayer } from './useMapLayers'
 
@@ -36,11 +36,13 @@ export function useMapContent(
     [festivalMap, pins, userPinIds],
   )
   const look = festivalMap ? pinSizeForZoom(zoom ?? 0) : TILE_MAP_PIN
+  // on an illustrated map the plain pins are the user's own
+  const plainLook = festivalMap ? userPinSizeForZoom(zoom ?? 0) : TILE_MAP_PIN
   const annotations = useMemo(
     () => (festivalMap && zoom !== null ? buildAnnotations(festivalMap, mapPins, zoom, selectedId, activeIds, stages) : []),
     [festivalMap, mapPins, zoom, selectedId, activeIds, stages],
   )
-  usePinLayer(map, plainPins, selectedId, onSelect, look)
+  usePinLayer(map, plainPins, selectedId, onSelect, plainLook)
   useAnnotationLayer(map, annotations, onSelect, interactive)
   return festivalMap ? Math.max(look.size, iconSize(zoom ?? 0)) : look.size
 }

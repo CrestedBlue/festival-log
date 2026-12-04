@@ -7,6 +7,8 @@ import { pinIconUrl } from './pinIcons'
 import type { PinHighlight } from './selection'
 
 const ME_SIZE = 22
+const DRAFT_SIZE = 40
+const KEEP_IN_VIEW_MS = 120 // after the map is measured at its new size
 
 /** Pin markers, in the one pin design (pinIcons.ts). Only enum-derived values and the app's own icon URLs go into the
  *  icon HTML; names use the title attribute. */
@@ -145,19 +147,70 @@ export function useMyLocationLayer(map: L.Map | null, geo: GeoState) {
   )
 }
 
-/** While picking, the next map tap returns its coordinates. */
-export function useMapPick(map: L.Map | null, active: boolean, onPick: (at: LatLng) => void) {
+/** While picking, the place is the map's centre (an aim drawn over it): a tap brings the tapped spot there. */
+export function useMapAim(map: L.Map | null, active: boolean) {
   useEffect(() => {
     if (!map || !active) return
     const container = map.getContainer()
     container.classList.add('is-picking')
-    const handler = (e: L.LeafletMouseEvent) => onPick({ lat: e.latlng.lat, lng: e.latlng.lng })
-    map.once('click', handler)
+    const handler = (e: L.LeafletMouseEvent) => map.panTo(e.latlng)
+    map.on('click', handler)
     return () => {
       container.classList.remove('is-picking')
       map.off('click', handler)
     }
-  }, [map, active, onPick])
+  }, [map, active])
+}
+
+/**
+ * The pin being added, drawn where it will go (its kind's icon), and draggable to fine-tune the place. The map moves to
+ * keep it in view when it is set (the form under the map makes the map shorter).
+ */
+export function useDraftPin(map: L.Map | null, draft: LatLng | null, iconUrl: string, onMove: (at: LatLng) => void) {
+  const markerRef = useRef<L.Marker | null>(null)
+  const onMoveRef = useRef(onMove)
+  useEffect(() => {
+    onMoveRef.current = onMove
+  }, [onMove])
+  const hasDraft = draft !== null
+  useEffect(() => {
+    if (!map || !hasDraft) return
+    const marker = L.marker([0, 0], { draggable: true, autoPan: true, keyboard: false, zIndexOffset: 2000, title: '새 핀' })
+      .on('dragend', () => {
+        const { lat, lng } = marker.getLatLng()
+        onMoveRef.current({ lat, lng })
+      })
+      .addTo(map)
+    markerRef.current = marker
+    return () => {
+      marker.remove()
+      markerRef.current = null
+    }
+  }, [map, hasDraft])
+  useEffect(() => {
+    const marker = markerRef.current
+    if (!marker || !draft) return
+    marker.setLatLng([draft.lat, draft.lng])
+  }, [draft])
+  useEffect(() => {
+    markerRef.current?.setIcon(
+      L.divIcon({
+        className: '',
+        html: `<span class="map-pin map-pin--draft"><img src="${iconUrl}" width="${DRAFT_SIZE}" height="${DRAFT_SIZE}" alt=""></span>`,
+        iconSize: [DRAFT_SIZE, DRAFT_SIZE],
+        iconAnchor: [DRAFT_SIZE / 2, DRAFT_SIZE / 2],
+      }),
+    )
+  }, [iconUrl, hasDraft])
+  // keep the new pin in view once the form has made the map shorter
+  useEffect(() => {
+    if (!map || !hasDraft) return
+    const timer = window.setTimeout(() => {
+      const at = markerRef.current?.getLatLng()
+      if (at && !map.getBounds().pad(-0.15).contains(at)) map.panTo(at)
+    }, KEEP_IN_VIEW_MS)
+    return () => window.clearTimeout(timer)
+  }, [map, hasDraft])
 }
 
 /** Current zoom level, updated after every zoom. */
