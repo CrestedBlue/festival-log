@@ -122,6 +122,13 @@
 }
 
 /* Adding a pin: it goes where this aim is, the map's centre (the same badge as the pin, with a ring under it). */
+.map-aim,
+.map-pin--draft {
+  /* the pin badge's circle inside its 41 × 44 drawing */
+  --badge-size: 88.6%;
+  --badge-centre-y: 46.6%;
+}
+
 .map-aim {
   position: absolute;
   top: 50%;
@@ -144,11 +151,18 @@
 .map-aim::before {
   content: '';
   position: absolute;
-  inset: -14px;
+  /* on the badge's circle, not the box: the badge is 41 × 44 with its shadow below (src/assets/pins/*.svg), so the
+     circle is 89% of the box tall, centred at 46.6% from the top */
+  top: var(--badge-centre-y);
+  left: 50%;
+  width: calc(var(--badge-size) + 28px);
+  height: calc(var(--badge-size) + 28px);
+  box-sizing: border-box;
   border: 3px solid var(--accent-fill, var(--color-ink));
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent-fill, var(--color-ink)) 15%, transparent);
   box-shadow: 0 0 0 2px #ffffff;
+  translate: -50% -50%;
   animation: map-aim 1.6s var(--ease-out-expo) infinite;
 }
 
@@ -163,11 +177,25 @@
 
 /* The pin being added, where it will be saved; it can be dragged. */
 .map-pin--draft {
+  position: relative;
   cursor: grab;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45)) drop-shadow(0 0 0 #fff);
-  outline: 3px solid var(--accent-fill, var(--color-ink));
-  outline-offset: 3px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
+}
+
+/* a ring on the badge's circle (see .map-aim::before) */
+.map-pin--draft::before {
+  content: '';
+  position: absolute;
+  top: var(--badge-centre-y);
+  left: 50%;
+  width: calc(var(--badge-size) + 12px);
+  height: calc(var(--badge-size) + 12px);
+  box-sizing: border-box;
+  border: 3px solid var(--accent-fill, var(--color-ink));
   border-radius: 50%;
+  box-shadow: 0 0 0 2px #ffffff;
+  translate: -50% -50%;
+  pointer-events: none;
 }
 
 .map-hint--error {
