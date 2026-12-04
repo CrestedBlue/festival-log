@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Festival } from '../../data/schema'
 import { festivalMark } from '../../data/resolve'
+import { venueWithoutHalls } from '../../lib/mapSearch'
 import { formatPeriod } from '../../lib/period'
 import { dDay, hasEnded, nameInitial } from './browse'
 
@@ -41,7 +42,7 @@ export function FestivalRow({ festival, today, active, tag, trailing, updated = 
         </span>
         <span className="fest-row__meta">
           {formatPeriod(festival)}
-          {festival.venue.name && ` · ${festival.venue.name}`}
+          {festival.venue.name && ` · ${venueWithoutHalls(festival.venue.name)}`}
         </span>
         {note && <span className="fest-row__note">{note}</span>}
       </span>

@@ -9,10 +9,12 @@ export interface MapSearchLink {
  * 제2전시장") and without a note in brackets ("201P (신촌 201punks)" → "201P").
  */
 export function venueSearchQuery(venueName: string): string {
-  return venueName
-    .replace(/\s*\([^)]*\)\s*$/, '')
-    .replace(/\s+[\d·–A-Z]+홀.*$/, '')
-    .trim()
+  return venueWithoutHalls(venueName.replace(/\s*\([^)]*\)\s*$/, ''))
+}
+
+/** The venue name without its hall numbers ("킨텍스 제2전시장 6·7·8·9홀" → "킨텍스 제2전시장"), as the festival list shows it. */
+export function venueWithoutHalls(venueName: string): string {
+  return venueName.replace(/\s+[\d·–A-Z]+홀.*$/, '').trim()
 }
 
 /**
