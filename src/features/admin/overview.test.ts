@@ -43,7 +43,7 @@ describe('catalogOverview', () => {
   })
 
   test('says what a festival still lacks', () => {
-    expect(row(HERO_ROCK_2026_ID)?.missing).toEqual(['타임테이블'])
+    expect(row(HERO_ROCK_2026_ID)?.missing).toEqual([])
     const [tbd] = catalogOverview([entry({ notices: [], create: () => makeFestival({ datesTbd: true, performances: [] }) })])
     expect(tbd?.missing).toEqual(['날짜', '타임테이블', '주의사항'])
     expect(tbd?.days).toBeNull()

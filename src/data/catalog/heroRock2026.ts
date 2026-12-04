@@ -2,19 +2,20 @@ import lineup1 from '../../assets/lineups/herorock2026-1.webp'
 import lineup2 from '../../assets/lineups/herorock2026-2.webp'
 import lineup3 from '../../assets/lineups/herorock2026-3.webp'
 import type { Festival } from '../schema'
-import { HERO_ROCK_2026_ID } from './ids'
+import { HERO_ROCK_2026_ID, HERO_ROCK_2026_KEY as KEY } from './ids'
 import type { LineupImage } from './lineup'
 import { HERO_ROCK } from './series/heroRock'
+import { stageLook } from './series/theme'
 import { SELLERS, type TicketSeller } from './tickets'
 import { noticeBlock } from './noticeArt'
 import type { NoticeBlock } from './noticeBlock'
 
 /**
  * 2026 히어로 락 페스티벌 - 인천 (2026-12-18/20, Songdo Convensia, Incheon).
- * Source: Melon Ticket product page (ticket.melon.com/performance/index.htm?prodId=214033), and the 2nd line-up post on
- * Instagram (@herorockfestival, 2026-10-26: instagram.com/p/De_DYNHCWuJ).
- * The line-up is out but the timetable is not, so there are no stages or performances yet: the timetable
- * tab shows the line-up posters instead. Fill them in once the official timetable is out.
+ * Source: Melon Ticket product page (ticket.melon.com/performance/index.htm?prodId=214033), the line-up posts on
+ * Instagram (@herorockfestival) and the final timetable post (2026-12-03: instagram.com/p/Dgg6Eq3mFdu — a slide a day
+ * in Korean, then the same in English). 49 acts (16 · 16 · 17, as the final line-up post) on two stages, CONDITION X
+ * HERO and MOONBEAR X HERO, taking turns back to back; the times are as the slides print them.
  * The venue and its map pins belong to the festival, not the year: see series/heroRock.ts.
  */
 export { HERO_ROCK_2026_ID }
@@ -27,8 +28,7 @@ export const HERO_ROCK_2026_NOTICES: readonly string[] = [
   // one notice, one line per point (the user, 2026-12-03)
   '터치드 출연 취소(멤버 건강 문제)\n' +
     '일요일 1일권 전액 환불: 11/30(월) 14:00 – 12/2(수) 17:00\n' +
-    '멜론티켓 고객센터(1899-0042) 접수 · 직접 취소 시 수수료 발생\n' +
-    '최종 라인업·타임테이블 추후 공지',
+    '멜론티켓 고객센터(1899-0042) 접수 · 직접 취소 시 수수료 발생',
 ]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */
@@ -98,6 +98,83 @@ export const HERO_ROCK_2026_LINEUP: readonly LineupImage[] = [
   },
 ]
 
+const STAGES = {
+  condition: 'CONDITION X HERO STAGE',
+  moonbear: 'MOONBEAR X HERO STAGE',
+} as const
+
+type StageKey = keyof typeof STAGES
+type Row = readonly [stage: StageKey, start: string, end: string, artist: string]
+
+// Each stage in time order, names as the Korean slides print them.
+const DAY1: readonly Row[] = [
+  ['moonbear', '11:30', '12:00', '퓨처피어클럽'],
+  ['condition', '12:00', '12:40', '레드씨'],
+  ['moonbear', '12:40', '13:20', '루아멜'],
+  ['condition', '13:20', '14:00', '심아일랜드'],
+  ['moonbear', '14:00', '14:40', '레이지본'],
+  ['condition', '14:40', '15:20', '더 픽스'],
+  ['moonbear', '15:20', '16:00', '롤링쿼츠'],
+  ['condition', '16:00', '16:40', '크랙샷'],
+  ['moonbear', '16:40', '17:20', '캔트비블루'],
+  ['condition', '17:20', '18:00', '송소희'],
+  ['moonbear', '18:00', '18:40', '너드커넥션'],
+  ['condition', '18:40', '19:20', '솔루션스'],
+  ['moonbear', '19:20', '20:00', '카디'],
+  ['condition', '20:00', '20:40', '노브레인'],
+  ['moonbear', '20:40', '21:30', '쏜애플'],
+  ['condition', '21:30', '22:20', '부활'],
+]
+
+const DAY2: readonly Row[] = [
+  ['moonbear', '10:30', '11:00', '해티스'],
+  ['condition', '11:00', '11:40', '결'],
+  ['moonbear', '11:40', '12:20', '제로지'],
+  ['condition', '12:20', '13:00', '가이즈'],
+  ['moonbear', '13:00', '13:40', '브로큰 발렌타인'],
+  ['condition', '13:40', '14:20', '메써드'],
+  ['moonbear', '14:20', '15:00', '디아블로'],
+  ['condition', '15:00', '15:40', '크래쉬'],
+  ['moonbear', '15:40', '16:20', '극동아시아타이거즈'],
+  ['condition', '16:25', '17:10', 'Sable Hills'],
+  ['moonbear', '17:15', '18:00', 'HANABIE.'],
+  ['condition', '18:00', '18:45', 'GUMX'],
+  ['moonbear', '18:45', '19:30', '크라잉넛'],
+  ['condition', '19:35', '20:25', 'MARTY FRIEDMAN'],
+  ['moonbear', '20:30', '21:30', 'LACUNA COIL'],
+  ['condition', '21:30', '22:30', 'YB'],
+]
+
+const DAY3: readonly Row[] = [
+  ['condition', '10:30', '11:00', '아월'],
+  ['moonbear', '11:00', '11:40', '피싱걸스'],
+  ['condition', '11:40', '12:20', '더베인'],
+  ['moonbear', '12:20', '13:00', '드래곤포니'],
+  ['condition', '13:00', '13:40', '라쿠나'],
+  ['moonbear', '13:40', '14:20', '아디오스오디오'],
+  ['condition', '14:20', '15:00', '아시안체어샷'],
+  ['moonbear', '15:00', '15:40', '내귀에도청장치'],
+  ['condition', '15:40', '16:20', '갤럭시익스프레스'],
+  ['moonbear', '16:20', '17:00', '해리빅버튼'],
+  ['condition', '17:00', '17:40', '서울전자음악단'],
+  ['moonbear', '17:40', '18:20', '3호선 버터플라이'],
+  ['condition', '18:20', '19:00', 'QWER'],
+  ['moonbear', '19:00', '19:40', '소란'],
+  ['condition', '19:40', '20:20', '로맨틱펀치'],
+  ['moonbear', '20:20', '21:10', '데이브레이크'],
+  ['condition', '21:10', '22:00', '국카스텐'],
+]
+
+const toPerformances = (day: string, dayKey: string, rows: readonly Row[]) =>
+  rows.map(([stage, start, end, artist], index) => ({
+    id: `${KEY}-${dayKey}-${stage}-${String(index).padStart(2, '0')}`,
+    stageId: `${KEY}-${stage}`,
+    day,
+    artist,
+    start,
+    end,
+  }))
+
 export function createHeroRock2026(): Festival {
   return {
     id: HERO_ROCK_2026_ID,
@@ -105,8 +182,12 @@ export function createHeroRock2026(): Festival {
     startDate: '2026-12-18',
     endDate: '2026-12-20',
     venue: HERO_ROCK.venue,
-    stages: [],
-    performances: [],
+    stages: (Object.keys(STAGES) as StageKey[]).map((key) => ({ id: `${KEY}-${key}`, name: STAGES[key], ...stageLook(HERO_ROCK, key) })),
+    performances: [
+      ...toPerformances('2026-12-18', 'd1', DAY1),
+      ...toPerformances('2026-12-19', 'd2', DAY2),
+      ...toPerformances('2026-12-20', 'd3', DAY3),
+    ],
     pins: HERO_ROCK.pins(),
   }
 }

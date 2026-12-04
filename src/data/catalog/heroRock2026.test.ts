@@ -15,12 +15,28 @@ describe('createHeroRock2026', () => {
     expect(festival.datesTbd).toBeUndefined()
   })
 
-  test('is at Songdo Convensia and has no timetable yet', () => {
+  test('is at Songdo Convensia', () => {
     expect(festival.venue.name).toBe('송도컨벤시아')
     expect(festival.venue.lat).toBeCloseTo(37.3888, 3)
     expect(festival.venue.lng).toBeCloseTo(126.6467, 3)
-    expect(festival.stages).toEqual([])
-    expect(festival.performances).toEqual([])
+  })
+
+  test('has the final timetable: two stages, 16 · 16 · 17 acts within the announced show hours', () => {
+    expect(festival.stages.map((s) => s.name)).toEqual(['CONDITION X HERO STAGE', 'MOONBEAR X HERO STAGE'])
+    const day = (d: string) => festival.performances.filter((p) => p.day === d)
+    expect([day('2026-12-18'), day('2026-12-19'), day('2026-12-20')].map((d) => d.length)).toEqual([16, 16, 17])
+    // the post: 금 11:30–22:20 · 토 10:30–22:30 · 일 10:30–22:00
+    const span = (d: string) => [day(d).map((p) => p.start).sort()[0], day(d).map((p) => p.end).sort().at(-1)]
+    expect(span('2026-12-18')).toEqual(['11:30', '22:20'])
+    expect(span('2026-12-19')).toEqual(['10:30', '22:30'])
+    expect(span('2026-12-20')).toEqual(['10:30', '22:00'])
+    expect(festival.performances.find((p) => p.artist === 'YB')).toMatchObject({ day: '2026-12-19', start: '21:30', end: '22:30', stageId: 'herorock2026-condition' })
+    expect(festival.performances.find((p) => p.artist === '쏜애플')).toMatchObject({ day: '2026-12-18', start: '20:40', end: '21:30', stageId: 'herorock2026-moonbear' })
+  })
+
+  test('has every act of the final line-up poster on the timetable', () => {
+    const final = HERO_ROCK_2026_LINEUP.at(-1)!.alt
+    for (const p of festival.performances) expect(final).toContain(p.artist)
   })
 
   test('pins only what is announced: the venue, and the stations near it as one row, drawn as the map\'s icons', () => {

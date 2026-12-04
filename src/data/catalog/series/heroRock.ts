@@ -28,6 +28,16 @@ export const HERO_ROCK: FestivalSeries = {
   // 2026 data came from Melon Ticket and a poster the user sent. The newest 12 posts were read on 2026-10-27: the 2nd line-up (10/26) and the ticket posts; the rest are artist clips (10/27's too, read 2026-10-29).
   sources: [{ method: '인스타', value: '@herorockfestival', lastScrapedPostDate: '2026-12-03' }],
   // From its Instagram and the 2026 poster (2026-10-21): bronze gold from the logo and dates, the logo on a black
-  // circle as on the profile picture (scripts/art/build-herorock.mjs). Stage icons and colors wait for the timetable.
-  theme: { accent: '#7d5a1c', art: heroRockArt, mark: heroRockMark, stages: {} },
+  // circle as on the profile picture (scripts/art/build-herorock.mjs). Stage colours from the 2026 timetable (blue
+  // CONDITION, pink MOONBEAR, deepened to carry white); icons from the poster's motifs (star; the moon, for MOONBEAR, as
+  // the nearest shape there is) — chosen here, for the user to confirm (TODO, 디자인).
+  theme: {
+    accent: '#7d5a1c',
+    art: heroRockArt,
+    mark: heroRockMark,
+    stages: {
+      condition: { color: '#2f6fb5', icon: 'star' },
+      moonbear: { color: '#c25a78', icon: 'sunset' },
+    },
+  },
 }
