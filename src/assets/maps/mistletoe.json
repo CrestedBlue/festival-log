@@ -1,0 +1,812 @@
+{
+  "attribution": "지도: mistletoe 공연장(201P)을 표시함 · 지형: © OpenStreetMap 기여자",
+  "background": "#f3e9ce",
+  "maxZoom": 19.5,
+  "fillOnOpen": false,
+  "zoomOutFills": true,
+  "bounds": [
+    [
+      37.549958,
+      126.929008
+    ],
+    [
+      37.56523,
+      126.947139
+    ]
+  ],
+  "initialView": [
+    [
+      37.554388,
+      126.933888
+    ],
+    [
+      37.561698,
+      126.937638
+    ]
+  ],
+  "layers": [
+    {
+      "file": "big-layer1.webp",
+      "bounds": [
+        [
+          37.549958,
+          126.929008
+        ],
+        [
+          37.56523,
+          126.947139
+        ]
+      ]
+    }
+  ],
+  "icons": {
+    "venue": "icons/venue.svg",
+    "bus": "icons/bus.svg",
+    "station-sinchon": "icons/station-sinchon.svg",
+    "station-ewha": "icons/station-ewha.svg",
+    "station-sinchonGyeongui": "icons/station-sinchonGyeongui.svg",
+    "exit-1": "icons/exit-1.svg",
+    "exit-2": "icons/exit-2.svg",
+    "exit-3": "icons/exit-3.svg",
+    "exit-4": "icons/exit-4.svg",
+    "exit-5": "icons/exit-5.svg",
+    "exit-6": "icons/exit-6.svg",
+    "exit-7": "icons/exit-7.svg",
+    "exit-8": "icons/exit-8.svg"
+  },
+  "labels": [
+    {
+      "text": "신촌역",
+      "kind": "station",
+      "badges": [
+        {
+          "text": "2",
+          "colour": "#00a84d"
+        }
+      ],
+      "minZoom": 14,
+      "lat": 37.555315,
+      "lng": 126.935899
+    },
+    {
+      "text": "이대역",
+      "kind": "station",
+      "badges": [
+        {
+          "text": "2",
+          "colour": "#00a84d"
+        }
+      ],
+      "minZoom": 14,
+      "lat": 37.556838,
+      "lng": 126.946783
+    },
+    {
+      "text": "신촌역",
+      "kind": "station",
+      "badges": [
+        {
+          "text": "경의중앙",
+          "colour": "#77c4a3"
+        }
+      ],
+      "minZoom": 14,
+      "lat": 37.559759,
+      "lng": 126.943613
+    },
+    {
+      "text": "연세대학교",
+      "kind": "building",
+      "minZoom": 15.5,
+      "lat": 37.562307,
+      "lng": 126.933497
+    },
+    {
+      "text": "이화여자대학교",
+      "kind": "building",
+      "minZoom": 15.5,
+      "lat": 37.56133,
+      "lng": 126.946553
+    },
+    {
+      "text": "세브란스병원",
+      "kind": "building",
+      "minZoom": 15.5,
+      "lat": 37.562405,
+      "lng": 126.940516
+    },
+    {
+      "text": "서강대학교",
+      "kind": "building",
+      "minZoom": 15.5,
+      "lat": 37.552514,
+      "lng": 126.941409
+    },
+    {
+      "text": "신촌로터리",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.553859,
+      "lng": 126.93695
+    },
+    {
+      "text": "신촌로터리",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.553727,
+      "lng": 126.937215
+    },
+    {
+      "text": "신촌로터리",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.554065,
+      "lng": 126.93488
+    },
+    {
+      "text": "대흥교회",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.55418,
+      "lng": 126.94602
+    },
+    {
+      "text": "이대",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.55577,
+      "lng": 126.94599
+    },
+    {
+      "text": "이대후문",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.563021,
+      "lng": 126.943534
+    },
+    {
+      "text": "연세대앞(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.560155,
+      "lng": 126.935555
+    },
+    {
+      "text": "연세로.명물거리",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.558121,
+      "lng": 126.936944
+    },
+    {
+      "text": "서대문우체국앞",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.561869,
+      "lng": 126.932054
+    },
+    {
+      "text": "신촌농협.하나로마트",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556241,
+      "lng": 126.93325
+    },
+    {
+      "text": "신촌기차역입구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556769,
+      "lng": 126.943979
+    },
+    {
+      "text": "세브란스병원",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.559858,
+      "lng": 126.937455
+    },
+    {
+      "text": "이대후문",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.562684,
+      "lng": 126.94326
+    },
+    {
+      "text": "동교동삼거리(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.55785,
+      "lng": 126.929281
+    },
+    {
+      "text": "신촌오거리.2호선신촌역(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.555679,
+      "lng": 126.93857
+    },
+    {
+      "text": "신촌오거리.현대백화점(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556035,
+      "lng": 126.93443
+    },
+    {
+      "text": "연세대앞(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.559964,
+      "lng": 126.935404
+    },
+    {
+      "text": "세브란스병원앞",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.560118,
+      "lng": 126.939024
+    },
+    {
+      "text": "서강대후문.마포아트센터",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.550583,
+      "lng": 126.944025
+    },
+    {
+      "text": "이대",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.55579,
+      "lng": 126.94571
+    },
+    {
+      "text": "이대역(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556864,
+      "lng": 126.946813
+    },
+    {
+      "text": "신촌로터리",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.554058,
+      "lng": 126.935535
+    },
+    {
+      "text": "창전현대홈타운",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.550696,
+      "lng": 126.93261
+    },
+    {
+      "text": "대흥교회",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.55403,
+      "lng": 126.94572
+    },
+    {
+      "text": "세브란스병원",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.560272,
+      "lng": 126.93907
+    },
+    {
+      "text": "서대문우체국",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.563141,
+      "lng": 126.930521
+    },
+    {
+      "text": "산울림소극장",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.554383,
+      "lng": 126.9298
+    },
+    {
+      "text": "연대앞",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.560356,
+      "lng": 126.935159
+    },
+    {
+      "text": "서강대학교",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.551182,
+      "lng": 126.937894
+    },
+    {
+      "text": "이대부중",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.562255,
+      "lng": 126.942888
+    },
+    {
+      "text": "산울림소극장",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.555068,
+      "lng": 126.930255
+    },
+    {
+      "text": "연세로.스타광장",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556421,
+      "lng": 126.936824
+    },
+    {
+      "text": "창서초등학교.현대백화점",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556631,
+      "lng": 126.933105
+    },
+    {
+      "text": "신촌기차역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.558712,
+      "lng": 126.942602
+    },
+    {
+      "text": "서대문우체국앞",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.562502,
+      "lng": 126.93148
+    },
+    {
+      "text": "신촌기차역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.558374,
+      "lng": 126.942897
+    },
+    {
+      "text": "신촌전철역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.555478,
+      "lng": 126.937021
+    },
+    {
+      "text": "이대역(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556669,
+      "lng": 126.944602
+    },
+    {
+      "text": "연세로.문학의거리",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556175,
+      "lng": 126.936946
+    },
+    {
+      "text": "창전현대홈타운",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.550734,
+      "lng": 126.932279
+    },
+    {
+      "text": "신촌오거리.2호선신촌역(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556109,
+      "lng": 126.940185
+    },
+    {
+      "text": "신촌역2호선",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556139,
+      "lng": 126.939601
+    },
+    {
+      "text": "세브란스병원앞",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.560026,
+      "lng": 126.938694
+    },
+    {
+      "text": "창천삼성아파트",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.55161,
+      "lng": 126.932579
+    },
+    {
+      "text": "신촌연세병원.기업은행",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.552329,
+      "lng": 126.933267
+    },
+    {
+      "text": "기업은행.신촌연세병원",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.553145,
+      "lng": 126.933554
+    },
+    {
+      "text": "신촌역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.554779,
+      "lng": 126.9361
+    },
+    {
+      "text": "현대백화점",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556115,
+      "lng": 126.934641
+    },
+    {
+      "text": "이대부중",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.563614,
+      "lng": 126.944159
+    },
+    {
+      "text": "신촌오거리.현대백화점(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.555426,
+      "lng": 126.935915
+    },
+    {
+      "text": "연세대학교앞",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.559823,
+      "lng": 126.935396
+    },
+    {
+      "text": "백양로삼거리(경영관)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.565114,
+      "lng": 126.938644
+    },
+    {
+      "text": "백양로삼거리",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.56506,
+      "lng": 126.938378
+    },
+    {
+      "text": "백양누리 교통광장",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.562496,
+      "lng": 126.937393
+    },
+    {
+      "text": "신촌역8번출구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.555692,
+      "lng": 126.934849
+    },
+    {
+      "text": "이대역4번출구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556968,
+      "lng": 126.946889
+    },
+    {
+      "text": "세브란스 셔틀버스 정류장",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.55545,
+      "lng": 126.936438
+    },
+    {
+      "text": "신촌역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.554586,
+      "lng": 126.935756
+    },
+    {
+      "text": "신촌역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.554261,
+      "lng": 126.935875
+    },
+    {
+      "text": "연대앞.세브란스병원",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.560329,
+      "lng": 126.935534
+    },
+    {
+      "text": "신촌자이엘라",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556783,
+      "lng": 126.942651
+    },
+    {
+      "text": "신촌역2호선",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556408,
+      "lng": 126.940451
+    },
+    {
+      "text": "신촌아트레온",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556478,
+      "lng": 126.940652
+    },
+    {
+      "text": "아트레온",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.556303,
+      "lng": 126.940143
+    },
+    {
+      "text": "CGV신촌아트레온",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.555776,
+      "lng": 126.93849
+    },
+    {
+      "text": "신촌역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.555459,
+      "lng": 126.935504
+    },
+    {
+      "text": "용약국",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.554384,
+      "lng": 126.936863
+    },
+    {
+      "text": "서대문우체국",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.563062,
+      "lng": 126.931096
+    }
+  ],
+  "marks": [
+    {
+      "id": 1,
+      "kind": "venue",
+      "zone": "",
+      "lat": 37.558043,
+      "lng": 126.935763
+    },
+    {
+      "id": 2,
+      "kind": "station-sinchon",
+      "zone": "",
+      "lat": 37.555188,
+      "lng": 126.936838
+    },
+    {
+      "id": 3,
+      "kind": "station-ewha",
+      "zone": "",
+      "lat": 37.556791,
+      "lng": 126.945833
+    },
+    {
+      "id": 4,
+      "kind": "station-sinchonGyeongui",
+      "zone": "",
+      "lat": 37.559732,
+      "lng": 126.942662
+    },
+    {
+      "id": 5,
+      "kind": "exit-1",
+      "zone": "sinchon",
+      "lat": 37.555476,
+      "lng": 126.936446
+    },
+    {
+      "id": 6,
+      "kind": "exit-2",
+      "zone": "sinchon",
+      "lat": 37.555588,
+      "lng": 126.936748
+    },
+    {
+      "id": 7,
+      "kind": "exit-3",
+      "zone": "sinchon",
+      "lat": 37.555588,
+      "lng": 126.937006
+    },
+    {
+      "id": 8,
+      "kind": "exit-4",
+      "zone": "sinchon",
+      "lat": 37.555455,
+      "lng": 126.937286
+    },
+    {
+      "id": 9,
+      "kind": "exit-5",
+      "zone": "sinchon",
+      "lat": 37.555172,
+      "lng": 126.937677
+    },
+    {
+      "id": 10,
+      "kind": "exit-6",
+      "zone": "sinchon",
+      "lat": 37.554857,
+      "lng": 126.937368
+    },
+    {
+      "id": 11,
+      "kind": "exit-7",
+      "zone": "sinchon",
+      "lat": 37.555004,
+      "lng": 126.936309
+    },
+    {
+      "id": 12,
+      "kind": "exit-8",
+      "zone": "sinchon",
+      "lat": 37.555246,
+      "lng": 126.936051
+    },
+    {
+      "id": 13,
+      "kind": "exit-1",
+      "zone": "ewha",
+      "lat": 37.556846,
+      "lng": 126.945614
+    },
+    {
+      "id": 14,
+      "kind": "exit-2",
+      "zone": "ewha",
+      "lat": 37.557011,
+      "lng": 126.945801
+    },
+    {
+      "id": 15,
+      "kind": "exit-3",
+      "zone": "ewha",
+      "lat": 37.55705,
+      "lng": 126.94596
+    },
+    {
+      "id": 16,
+      "kind": "exit-4",
+      "zone": "ewha",
+      "lat": 37.556872,
+      "lng": 126.946192
+    },
+    {
+      "id": 17,
+      "kind": "exit-5",
+      "zone": "ewha",
+      "lat": 37.556362,
+      "lng": 126.945954
+    },
+    {
+      "id": 18,
+      "kind": "exit-6",
+      "zone": "ewha",
+      "lat": 37.556647,
+      "lng": 126.945472
+    },
+    {
+      "id": 19,
+      "kind": "exit-1",
+      "zone": "sinchonGyeongui",
+      "lat": 37.559444,
+      "lng": 126.942672
+    },
+    {
+      "id": 20,
+      "kind": "exit-2",
+      "zone": "sinchonGyeongui",
+      "lat": 37.560136,
+      "lng": 126.942646
+    }
+  ]
+}

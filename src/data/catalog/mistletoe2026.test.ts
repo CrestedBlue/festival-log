@@ -21,9 +21,19 @@ describe('createMistletoe2026', () => {
     ])
   })
 
-  test('pins the club and Sinchon station on the plain map', () => {
-    expect(festivalMapFor(MISTLETOE_2026_ID)).toBeNull()
-    expect(festival.pins.map((p) => p.name)).toEqual(['201P (신촌 201punks)', '신촌역 (2호선)'])
+  test('has its own big area map: the club and the three stations near it as one row, drawn as the map\'s icons', () => {
+    const map = festivalMapFor(MISTLETOE_2026_ID)
+    expect(map?.layers).toHaveLength(1)
+    const near = festival.pins.filter((p) => p.group === '가까운 역' || p.kind === 'stage')
+    expect(near.map((p) => p.name)).toEqual(['201P (신촌 201punks)', '신촌역 (2호선)', '이대역 (2호선)', '신촌역 (경의중앙선)'])
+    expect(near.every((p) => p.mapIcon !== undefined)).toBe(true)
+  })
+
+  test('lists each station\'s numbered exits apart, the two 신촌역 included', () => {
+    const groups = new Set(festival.pins.map((p) => p.group).filter((g) => g?.endsWith('출구')))
+    expect(groups).toEqual(new Set(['신촌역 출구', '이대역 출구', '경의중앙선 신촌역 출구']))
+    const names = festival.pins.map((p) => p.name)
+    expect(new Set(names).size).toBe(names.length)
   })
 
   test('is sold on 201P\'s own page, and is in the catalog under its own code', () => {

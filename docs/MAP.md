@@ -123,7 +123,7 @@
 
 ### 5-1-1. 공식 안내도가 아직 없는 페스티벌 — 큰 지도만
 
-공식 행사장 안내도가 없으면(히어로 락, 원더리벳 2026 지도 공개 전 — 2026-10-27, 사용자 지시: "펜타포트 '큰지도' 처럼 이미지를 만들어달라는거예요. 역이랑 공연장 아이콘이랑 주변 큰건물정도") 큰 지도 하나가 앱의 지도다. 폴더 `scripts/map/layers/<코드>/` 에 `paths`·`frame`(bigFrame 만)·`stations`·`venue`·`big-layer1`·`app`·`build`·`preview`.
+공식 행사장 안내도가 없으면(히어로 락, 원더리벳 2026 지도 공개 전, 클럽 공연 mistletoe(201P, 2026-12-04) — 2026-10-27, 사용자 지시: "펜타포트 '큰지도' 처럼 이미지를 만들어달라는거예요. 역이랑 공연장 아이콘이랑 주변 큰건물정도") 큰 지도 하나가 앱의 지도다. 폴더 `scripts/map/layers/<코드>/` 에 `paths`·`frame`(bigFrame 만)·`stations`·`venue`·`big-layer1`·`app`·`build`·`preview`.
 - 공연장은 작은 지도 자리 대신 그 건물(OSM 길·관계 id)을 페스티벌 색의 블록으로 그린다(`drawBigLayer1` 의 `venue: { osm, roof, wall }`). 작은 지도가 있으면 `venue: { small: 작은 지도 틀 }`.
 - 역 선로가 OSM 에 subway 가 아니라 rail 로 된 노선(GTX-A, 일산선)은 `stations` 에 선로 이름(`track`)을 적는다.
 - 앱 내보내기는 `lib/big-app.mjs`(`writeBigOnlyAppMap`): 공연장·역·역의 번호 있는 출구를 지도 표시(marks: `venue`, `station-<key>`, `exit-<번호>` — 출구는 zone 에 역 key)로 내보내고 카탈로그가 그 자리로 핀을 만든다(`src/data/catalog/series/bigMapPins.ts` — 공연장은 음표 아이콘, 역은 노선 색 기차 아이콘, 출구는 노란 번호이고 목록에 역마다 한 줄). 출구는 OSM 지하철 출구 중 역 근처(`radius`, 기본 120 m)이고 같은 번호가 두 번 있으면 하나만. 역 이름(노선 표시), 큰 건물 이름, 시내버스 정류장은 이름표. 처음 화면은 공연장 가운데, 가장 가까운 역까지 보이게.
