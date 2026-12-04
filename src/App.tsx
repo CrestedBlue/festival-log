@@ -12,6 +12,8 @@ import { ManageView } from './features/manage/ManageView'
 import { timetableSelection } from './features/timetable/selection'
 import { TimetableControls } from './features/timetable/TimetableControls'
 import { TimetableView } from './features/timetable/TimetableView'
+import { Tour } from './features/tour/Tour'
+import { useTour } from './features/tour/useTour'
 import { useHashRoute } from './hooks/useHashRoute'
 import { useNow } from './hooks/useNow'
 import { useOnline } from './hooks/useOnline'
@@ -47,6 +49,7 @@ export default function App() {
   const now = useNow()
   const today = festivalMoment(now).day
   const selection = festival ? timetableSelection(festival, route.params, today) : null
+  const tour = useTour(data, today, route)
   const accent = resolved?.theme?.accent ?? null
   // a festival opened from the catalog but not on my list: view-only (no favorites, pins or ticket link)
   const readOnly = festival !== null && !isMine(data, festival.id)
@@ -117,7 +120,7 @@ export default function App() {
   const showControls = tab === 'timetable' && festival !== null && festival.performances.length > 0
 
   return (
-    // The festival's main color drives the selected day, the selected tab and the "my plan" switch.
+    // The festival's main color drives the selected day, the selected tab and the tour's buttons.
     <div
       className="app-shell"
       data-themed={accent ? '' : undefined}
@@ -157,6 +160,9 @@ export default function App() {
         lockedNote={festival ? '공식 발표가 나오면 열려요' : '페스티벌을 추가하면 열려요'}
         news={{ manage: newContentAnywhere(data) }}
       />
+      {tour && (
+        <Tour step={tour.step} index={tour.index} count={tour.count} primary={tour.primary} onPrimary={tour.next} onSkip={tour.skip} />
+      )}
     </div>
   )
 }

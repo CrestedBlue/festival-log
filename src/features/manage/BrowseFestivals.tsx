@@ -56,7 +56,7 @@ export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: P
               <h3 className="month__label">{group.label}</h3>
               <ul className="fest-list">
                 {group.festivals.map((festival) => (
-                  <li key={festival.id} className="fest-list__browse">
+                  <li key={festival.id} className="fest-list__browse" data-festival-id={festival.id}>
                     <FestivalRow
                       festival={festival}
                       today={today}
