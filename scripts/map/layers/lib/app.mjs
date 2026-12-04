@@ -3,6 +3,9 @@
 // bounds, the opening view, marks (the layer 3 pins), icons, labels, credits.
 import fs from 'node:fs'
 import path from 'node:path'
+import sharp from 'sharp'
+
+const RASTER_QUALITY = 90
 
 const round = ([lat, lng]) => [+lat.toFixed(6), +lng.toFixed(6)]
 /** [[south, west], [north, east]] around the points ([lat, lng]). */
@@ -17,15 +20,18 @@ export const boundsOf = (file) => JSON.parse(fs.readFileSync(file)).bounds
 /**
  * root: repository root; code: festival code; layers: [{ src: SVG path, file: name in the app, bounds, strip? }], bottom
  * first — `strip` lists group ids left out of the app's copy (drawn by the app instead, e.g. layer 2's name labels);
+ * `raster: { width }` bundles the layer as a WebP picture that wide instead of the SVG (`file` ends in .webp): a phone
+ * pans over a picture faster than it redraws a big drawing (the user, 2026-12-04: Android, GMF), at the cost of blur
+ * when zoomed far in;
  * icons: key → SVG text of the markers the app draws (icons/<key>.svg); labels: names the app writes on the map
  * ({ text, kind, lat, lng, minZoom, icon?, colour? }); marks may carry `spot` ({ lat, lng }: where the map shows the
  * pin). The other fields go into the JSON as they are (see src/features/map/festivalMaps.ts).
  */
-export function writeAppMap({ root, code, layers, initialView, marks = [], icons = {}, labels = [], attribution, background, maxZoom, fillOnOpen = true, zoomOutFills = false }) {
+export async function writeAppMap({ root, code, layers, initialView, marks = [], icons = {}, labels = [], attribution, background, maxZoom, fillOnOpen = true, zoomOutFills = false }) {
   const dir = path.join(root, 'src/assets/maps', code)
   fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(dir, { recursive: true })
-  for (const { src, file, strip = [] } of layers) {
+  for (const { src, file, strip = [], raster } of layers) {
     // the image is stretched onto its bounds, so it must not keep its own aspect ratio
     let svg = fs.readFileSync(src, 'utf8').replace(/<svg /, '<svg preserveAspectRatio="none" ')
     for (const id of strip) {
@@ -33,7 +39,18 @@ export function writeAppMap({ root, code, layers, initialView, marks = [], icons
       svg = svg.replace(new RegExp(`<g id="${id}"[^\\n]*\\n`), '')
       if (svg === before) throw new Error(`${file}: no group ${id} to leave out`)
     }
-    fs.writeFileSync(path.join(dir, file), svg)
+    if (!raster) {
+      fs.writeFileSync(path.join(dir, file), svg)
+      continue
+    }
+    if (!file.endsWith('.webp')) throw new Error(`${file}: a raster layer is bundled as .webp`)
+    const [width, height] = /viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(svg).slice(1).map(Number)
+    const size = { width: raster.width, height: Math.round((raster.width * height) / width) }
+    const svgWidth = Number(/<svg[^>]*\swidth="([\d.]+)"/.exec(svg)?.[1] ?? width)
+    await sharp(Buffer.from(svg), { density: (72 * size.width) / svgWidth + 1 })
+      .resize(size.width, size.height, { fit: 'fill' })
+      .webp({ quality: RASTER_QUALITY })
+      .toFile(path.join(dir, file))
   }
   fs.mkdirSync(path.join(dir, 'icons'), { recursive: true })
   for (const [key, svg] of Object.entries(icons)) fs.writeFileSync(path.join(dir, 'icons', `${key}.svg`), svg)

@@ -174,6 +174,11 @@ describe('seriesMapFor', () => {
     return map
   }
 
+  test('bundles the Grand Mint big ground as a picture (faster to pan on a phone), the venue layers as drawings', () => {
+    const map = seriesMapFor('gmf')!
+    expect(map.layers.map((layer) => layer.url.split('.').pop())).toEqual(['webp', 'svg', 'svg'])
+  })
+
   test('returns the layered Grand Mint map, with the stations it is walked to from', () => {
     const map = expectLayered(GRAND_MINT_SERIES)
     const stations = map?.labels.filter((l) => l.kind === 'station')

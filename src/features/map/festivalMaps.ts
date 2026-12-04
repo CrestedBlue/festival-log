@@ -217,14 +217,15 @@ const folder = (prefix: string, files: Record<string, string>) =>
 // venue map's ground and operations; their pins, names and the stations are drawn by the app. A festival with no
 // official site map yet has the big area map alone, its venue and stations drawn by the app.
 // Every bundled map file, by folder ("jumf/layer1.svg") — import.meta.glob takes literal patterns only.
-const MAP_FILES = import.meta.glob<string>('../../assets/maps/*/**/*.svg', { eager: true, query: '?url', import: 'default' })
+const MAP_FILES = import.meta.glob<string>('../../assets/maps/*/**/*.{svg,webp}', { eager: true, query: '?url', import: 'default' })
 const filesOf = (code: string) => folder(`../../assets/maps/${code}/`, Object.fromEntries(Object.entries(MAP_FILES).filter(([path]) => path.startsWith(`../../assets/maps/${code}/`))))
 // KINTEX's second exhibition centre for the festivals there whose own map is still to come: the big area map alone
 // (scripts/map/layers/wonderlivet/app.mjs), each festival naming itself in the credit.
 const KINTEX_MAP = withImages(parseMapMeta(kintexMeta), filesOf('kintex'))
 const kintexFor = (festival: string): FestivalMap => ({ ...KINTEX_MAP, attribution: KINTEX_MAP.attribution.replace('지도: 공연장', `지도: ${festival} 공연장`) })
 const GMF_META = parseMapMeta(gmfMeta)
-const GMF_IMAGES = folder('../../assets/maps/gmf/', import.meta.glob<string>('../../assets/maps/gmf/**/*.svg', { eager: true, query: '?url', import: 'default' }))
+// a layer may be a picture (.webp) instead of a drawing (scripts/map/layers/lib/app.mjs `raster`)
+const GMF_IMAGES = folder('../../assets/maps/gmf/', import.meta.glob<string>('../../assets/maps/gmf/**/*.{svg,webp}', { eager: true, query: '?url', import: 'default' }))
 const MAPS: Record<string, FestivalMap> = {
   [GRAND_MINT_SERIES]: withImages(GMF_META, GMF_IMAGES),
   [PENTAPORT_SERIES]: withImages(
