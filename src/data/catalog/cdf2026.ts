@@ -12,9 +12,10 @@ import type { NoticeBlock } from './noticeBlock'
 /**
  * 카운트다운 판타지 2026-2027 (COUNTDOWN FANTASY 2026-2027, 2026-12-31 13:30 – 2027-01-01 05:00, KINTEX halls 6–9).
  * Source: the official Instagram (@countdownfantasy): the first line-up post (2026-10-06), the second (2026-11-03), the final (2026-12-01), the ticket posts
- * (10-12, 10-13), the show-times post (10-21) and the priority-entry ticket post (11-26); the notices on the NOL ticket page (nol.yanolja.com/ticket/products/26014568).
+ * (10-12, 10-13), the show-times post (10-21), the priority-entry ticket post (11-26) and the on-site contents post (12-03:
+ * instagram.com/p/DghVWWCAc_a, which moves the timetable and map to 12-08); the notices on the NOL ticket page (nol.yanolja.com/ticket/products/26014568).
  * One day on the official posts ("12월 31일 단 하루") though it runs past midnight, so it starts and ends on 12-31.
- * The final line-up is out (2026-12-01; the timetable comes 12-15), so there are no stages or performances yet (three stages are announced).
+ * The final line-up is out (2026-12-01; the timetable and map come 12-08, first announced for 12-15), so there are no stages or performances yet (three stages are announced).
  * The venue and its map pins belong to the festival, not the year: see series/cdf.ts.
  */
 export { CDF_2026_ID }
@@ -22,7 +23,7 @@ export { CDF_2026_ID }
 /** Admin notices, summarised from the official Instagram posts and the NOL ticket page (2026). */
 export const CDF_2026_NOTICES: readonly string[] = [
   '12월 31일(목) 13:30 – 1월 1일 새벽 5:00\n무대 3개',
-  '최종 라인업 공개(12/1)\n타임테이블 12월 15일(화) 공개 예정',
+  '최종 라인업 공개(12/1)\n타임테이블·맵 **12월 8일(화)** 공개 예정',
 ]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */
@@ -34,6 +35,15 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '우선입장은 **별도 티켓부스** · **일행 동반입장 불가**',
     '손목밴드 양도·재판매 **불법**, 적발 시 **즉시 퇴장**',
     '큰 가방·짐이 많으면 **입장 제한** · 작은 가방 권장',
+  ]),
+  noticeBlock('stage', '현장 콘텐츠', [
+    '**현장 콘텐츠** 깔롱 de 카다판 · 새.복.받 · 유희-왕 선발대회',
+    '깔롱 de 카다판 우승자 **내년 CDF 티켓** · 무대 위 소감 발표',
+    '새.복.받 세배 이벤트 · **럭키 민티 복권** · 아티스트 2팀 민티 변신',
+    '유희-왕 선발대회 상품 **홍삼**',
+    '**1인용 트램펄린** 운영 · 이용 시 안전 유의',
+    '**슬립존** 운영',
+    '아티스트·레이블 부스 참여 아티스트·운영 시간 추후 안내',
   ]),
   noticeBlock('booking', '예매', [
     '**예매** 1일권 **121,000원** · 1인 **2매**까지',
