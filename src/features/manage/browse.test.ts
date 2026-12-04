@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { makeFestival } from '../../data/testFixtures'
-import { artistHit, groupByMonth, hasEnded, matchesQuery, nameInitial } from './browse'
+import { artistHit, dDay, groupByMonth, hasEnded, matchesQuery, nameInitial } from './browse'
 
 const hero = makeFestival({
   id: 'hero',
@@ -74,13 +74,28 @@ describe('groupByMonth', () => {
     expect(groupByMonth([gmf, older, hero], { withYear: true }).map((g) => g.label)).toEqual(['2026년 12월', '2026년 10월', '2025년 12월'])
   })
 
-  test('groups by month, latest first, with undecided dates last', () => {
+  test('groups by month, latest month first and earliest date first inside it, with undecided dates last', () => {
     const groups = groupByMonth([gmf, tbd, winter, hero])
     expect(groups.map((g) => [g.label, g.festivals.map((f) => f.id)])).toEqual([
-      ['12월', ['hero', 'winter']],
+      ['12월', ['winter', 'hero']],
       ['10월', ['gmf']],
       ['날짜 미정', ['tbd']],
     ])
+  })
+})
+
+describe('dDay', () => {
+  test('counts down the 30 days before a festival starts', () => {
+    expect(dDay(winter, '2026-12-04')).toBe('D-1')
+    expect(dDay(hero, '2026-12-04')).toBe('D-14')
+    expect(dDay(hero, '2026-11-18')).toBe('D-30')
+    expect(dDay(hero, '2026-12-18')).toBe('D-DAY')
+  })
+
+  test('shows nothing further out, once it has started, or without dates', () => {
+    expect(dDay(hero, '2026-11-17')).toBeNull()
+    expect(dDay(hero, '2026-12-19')).toBeNull()
+    expect(dDay(tbd, '2026-12-30')).toBeNull()
   })
 })
 

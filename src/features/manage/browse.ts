@@ -68,8 +68,9 @@ export interface MonthGroup {
 
 const TBD_LABEL = '날짜 미정'
 
-/** Festivals by start month, latest first (with the year in the label when several years are listed:
- *  `withYear`); festivals whose dates are not out come last. */
+/** Festivals by start month, latest month first (with the year in the label when several years are listed:
+ *  `withYear`), the earliest date first inside a month (the user, 2026-12-04); festivals whose dates are not out
+ *  come last. */
 export function groupByMonth(festivals: readonly Festival[], { withYear = false } = {}): MonthGroup[] {
   const byLatest = [...festivals].sort((a, b) => b.startDate.localeCompare(a.startDate))
   const groups = new Map<string, Festival[]>()
@@ -80,12 +81,24 @@ export function groupByMonth(festivals: readonly Festival[], { withYear = false 
   }
   const tbd = byLatest.filter((f) => f.datesTbd)
   return [
-    ...[...groups.entries()].map(([label, list]) => ({ label, festivals: list })),
+    ...[...groups.entries()].map(([label, list]) => ({ label, festivals: list.reverse() })),
     ...(tbd.length > 0 ? [{ label: TBD_LABEL, festivals: tbd }] : []),
   ]
 }
 
 /** The letter standing in for a festival's mark when it has none: its name's first, past a leading year. */
 export const nameInitial = (name: string): string => name.replace(/^[\d\s.'’-]+/, '').charAt(0).toUpperCase() || '?'
+
+/** How close a festival is shown as coming: within 30 days of its start. */
+const SOON_DAYS = 30
+const DAY_MS = 86_400_000
+
+/** "D-14" for a festival starting within 30 days, "D-DAY" on its first day; null otherwise (or dates not out). */
+export function dDay(festival: Festival, today: string): string | null {
+  if (festival.datesTbd) return null
+  const days = Math.round((Date.parse(festival.startDate) - Date.parse(today)) / DAY_MS)
+  if (days < 0 || days > SOON_DAYS) return null
+  return days === 0 ? 'D-DAY' : `D-${days}`
+}
 
 export const hasEnded = (festival: Festival, today: string): boolean => !festival.datesTbd && festival.endDate < today

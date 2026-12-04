@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { Festival } from '../../data/schema'
 import { festivalMark } from '../../data/resolve'
 import { formatPeriod } from '../../lib/period'
-import { hasEnded, nameInitial } from './browse'
+import { dDay, hasEnded, nameInitial } from './browse'
 
 interface Props {
   festival: Festival
@@ -21,10 +21,11 @@ interface Props {
 
 /**
  * A festival as one row: its mark (the festival's logo; the first letter of its name for festivals saved from older
- * versions; faded once it is over), name, dates and venue.
+ * versions; faded once it is over), name (with a D-day in the 30 days before it starts), dates and venue.
  */
 export function FestivalRow({ festival, today, active, tag, trailing, updated = false, note, onPick }: Props) {
   const mark = festivalMark(festival.id)
+  const soon = dDay(festival, today)
   return (
     <button type="button" className={`fest-row${active ? ' is-active' : ''}`} onClick={onPick}>
       <span className={`fest-mark${hasEnded(festival, today) ? ' fest-mark--ended' : ''}`} aria-hidden="true">
@@ -34,6 +35,7 @@ export function FestivalRow({ festival, today, active, tag, trailing, updated = 
       <span className="fest-row__text">
         <span className="fest-row__name">
           {festival.name}
+          {soon && <span className="fest-row__dday">{soon}</span>}
           {tag && <span className="fest-row__tag">{tag}</span>}
           {updated && <span className="visually-hidden"> (새 소식)</span>}
         </span>
