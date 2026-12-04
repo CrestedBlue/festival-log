@@ -71,7 +71,7 @@ export function tourSteps(festivalId: string, { closedTabs, hasTimetable }: Opti
   const map: TourStep = { tab: 'map', title: '지도', spotlights: mapItems.map((item) => item.target), items: mapItems }
   const infoItems: TourItem[] = [
     { target: '.venue-strip', text: '공연장 장소 화면 바로가기' },
-    { target: '[aria-labelledby="info-ticket"]', text: '공식 예매처 · 연필로 내 예매 링크 저장' },
+    { target: '[aria-labelledby="info-ticket"]', text: '공식 예매처 · 예매 링크 URL 직접 저장' },
     { target: '#info-notices', text: '입장·반입·의료부스 안내' },
   ]
   const info: TourStep = { tab: 'info', title: '정보', spotlights: infoItems.map((item) => item.target), items: infoItems }

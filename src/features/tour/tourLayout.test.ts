@@ -13,6 +13,11 @@ describe('cardTop', () => {
     expect(top + 200 <= 250 || top >= 550).toBe(true)
   })
 
+  test('keeps a gap from a lit box next to it', () => {
+    const top = cardTop([box(250, 100)], 200, 800, 16, 20)
+    expect(top >= 370 || top + 200 <= 230).toBe(true)
+  })
+
   test('stays on screen when everything is lit', () => {
     const top = cardTop([box(0, 800)], 200, 800, 16)
     expect(top).toBeGreaterThanOrEqual(16)

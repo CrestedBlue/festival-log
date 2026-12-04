@@ -9,6 +9,8 @@ const MARK_PX = 20
 const MARK_RISE = 15
 const MARK_IN = 6
 const EDGE = 16
+/** Room between a lit spot's outline and the card, so the card does not sit on it (the user, 2026-12-04). */
+const CARD_GAP = LIT_PAD + 20
 /** Screens fill in after the tab opens (the map loads on its own): keep looking for the spots this long. */
 const LOOK_MS = 2500
 
@@ -88,7 +90,7 @@ export function Tour({ step, index, count, primary, onPrimary, onSkip }: Props) 
 
   useLayoutEffect(() => {
     const height = cardRef.current?.offsetHeight ?? 0
-    setTop(cardTop(spots.lit, height, window.innerHeight, EDGE))
+    setTop(cardTop(spots.lit, height, window.innerHeight, EDGE, CARD_GAP))
   }, [spots])
 
   useEffect(() => primaryRef.current?.focus(), [index])
