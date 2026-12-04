@@ -49,7 +49,7 @@ interface Navigation {
 
 /**
  * The first-visit tour: which screen is up, and its buttons. Each screen opens its tab; the first one's main button
- * adds the festival. Finishing or skipping it marks it done on this device.
+ * adds the festival; the last one's goes back to the catalog. Finishing or skipping it marks it done on this device.
  */
 export function useTour(data: UserData, today: string, { go, setParams }: Navigation) {
   const [tour, setTour] = useState(() => startTour(data, today))
@@ -72,9 +72,14 @@ export function useTour(data: UserData, today: string, { go, setParams }: Naviga
       addFestival(tour.festival)
       dismissNotice() // the next card says it already; the banner would sit over the timetable it explains
     }
-    if (tour.index >= tour.steps.length - 1) finish()
-    else setTour({ ...tour, index: tour.index + 1 })
-  }, [tour, finish])
+    if (tour.index < tour.steps.length - 1) {
+      setTour({ ...tour, index: tour.index + 1 })
+      return
+    }
+    finish()
+    // back where it started, to pick more festivals (the user, 2026-12-04)
+    setParams('manage', { view: 'browse' })
+  }, [tour, finish, setParams])
 
   if (!tour || !step) return null
   const last = tour.index === tour.steps.length - 1
