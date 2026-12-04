@@ -15,9 +15,6 @@ export interface TourStep {
   items: readonly TourItem[]
 }
 
-/** Set once the tour was finished or skipped: it shows on a first visit only. */
-export const TOUR_DONE_KEY = 'festival-log:tour-done'
-
 /** The festival the tour adds: the one starting soonest that has not ended (its dates out); null when none is coming. */
 export function tourFestival(festivals: readonly Festival[], today: string): Festival | null {
   return (
