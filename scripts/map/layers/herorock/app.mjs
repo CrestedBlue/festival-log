@@ -7,7 +7,7 @@ import { VENUE } from './venue.mjs'
 import { OUT, ROOT } from './paths.mjs'
 import { writeBigOnlyAppMap } from '../lib/big-app.mjs'
 
-writeBigOnlyAppMap({ root: ROOT, code: 'herorock', frame: bigFrame, out: OUT, venue: VENUE, stations: STATIONS,
+await writeBigOnlyAppMap({ root: ROOT, code: 'herorock', frame: bigFrame, out: OUT, venue: VENUE, stations: STATIONS,
   landmarks: [ // [name, OSM ways or relations]
     ['송도 센트럴파크', ['8520267']], ['포스코타워-송도', ['312895052']], ['트라이볼', ['313555557']],
     ['경원재 앰배서더 인천', ['1035501454']], ['쉐라톤 인천호텔', ['13253049']], ['송도커낼워크', ['384282250']],

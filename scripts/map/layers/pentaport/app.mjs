@@ -16,7 +16,7 @@ import { badgeIcon, busIcon, exitIcon, ticketIcon, shuttleIcon } from '../lib/ap
 import { stationNameAt } from '../lib/big-layer1.mjs'
 import { STATIONS } from './stations.mjs'
 import { measureTexts } from '../lib/texts.mjs'
-import { writeAppMap, boundsOf, busStopLabels } from '../lib/app.mjs'
+import { writeAppMap, boundsOf, busStopLabels, groundLayer } from '../lib/app.mjs'
 
 const ll = ([lat, lng]) => ({ lat: +lat.toFixed(6), lng: +lng.toFixed(6) })
 
@@ -82,9 +82,9 @@ const labels = [
   })),
 ]
 
-writeAppMap({ root: ROOT, code: 'pentaport',
+await writeAppMap({ root: ROOT, code: 'pentaport',
   layers: [
-    { src: path.join(OUT, 'big-layer1-ground-north-up.svg'), file: 'big-layer1.svg', bounds: boundsOf(path.join(OUT, 'big-north-up-bounds.json')) },
+    groundLayer(path.join(OUT, 'big-layer1-ground-north-up.svg'), boundsOf(path.join(OUT, 'big-north-up-bounds.json'))),
     { src: path.join(OUT, 'layer1-ground-north-up.svg'), file: 'layer1.svg', bounds: small },
     // its name labels and zone flags are written by the app (fixed size); layer 3's pins are drawn by the app as icons
     { src: path.join(OUT, 'layer2-operations-north-up.svg'), file: 'layer2.svg', bounds: small, strip: ['l2-labels', 'l2-flags'] },

@@ -9,7 +9,7 @@ import path from 'node:path'
 import { makeGround } from './ground.mjs'
 import { areaRings, drawBigLayer1, stationCentre, stationNameAt } from './big-layer1.mjs'
 import { findStation } from './station.mjs'
-import { writeAppMap, boundsOf, busStopLabels } from './app.mjs'
+import { writeAppMap, boundsOf, busStopLabels, groundLayer } from './app.mjs'
 import { busIcon, exitIcon, stationIcon } from './app-icons.mjs'
 import { osmCentre } from './big-app.mjs'
 
@@ -124,9 +124,9 @@ export async function buildVenueMap({ root, code, out, cache, frame, bigFrame, v
     ...places.map((p) => ({ text: p.text, kind: 'place', minZoom: 16.5, ...(p.colour ? { colour: p.colour } : {}), ...ll6(p.at) })),
     ...stages.map((s) => ({ text: s.text, kind: 'stage', stage: s.stage, colour: s.colour, minZoom: 15.3, ...ll6(s.at) })),
   ]
-  writeAppMap({ root, code,
+  await writeAppMap({ root, code,
     layers: [
-      { src: path.join(out, 'big-layer1-ground-north-up.svg'), file: 'big-layer1.svg', bounds: big },
+      groundLayer(path.join(out, 'big-layer1-ground-north-up.svg'), big),
       { src: path.join(out, 'layer1-ground-north-up.svg'), file: 'layer1.svg', bounds: small },
     ],
     initialView: openOn ?? small, marks, icons, labels, maxZoom: 19.5,

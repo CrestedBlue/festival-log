@@ -2,7 +2,7 @@
 // layer 1, and what the app draws on it — the venue, the stations and their numbered exits as icons (marks, which the
 // catalog turns into pins), the stations' names with their lines, big landmarks and bus stops (labels).
 import path from 'node:path'
-import { writeAppMap, boundsOf, busStopLabels } from './app.mjs'
+import { writeAppMap, boundsOf, busStopLabels, groundLayer } from './app.mjs'
 import { busIcon, exitIcon, stationIcon, venueIcon } from './app-icons.mjs'
 import { stationCentre, stationNameAt } from './big-layer1.mjs'
 import { findStation } from './station.mjs'
@@ -24,7 +24,7 @@ export function osmCentre(OSM, ids) {
  * `station-<key>`); landmarks: [[name, [OSM ids]]]; openOn: keys of the stations the app opens with the venue in view;
  * attribution.
  */
-export function writeBigOnlyAppMap({ root, code, frame, out, venue, stations, landmarks, openOn, attribution }) {
+export async function writeBigOnlyAppMap({ root, code, frame, out, venue, stations, landmarks, openOn, attribution }) {
   const { OSM } = frame
   const bounds = boundsOf(path.join(out, 'big-north-up-bounds.json'))
   const venueAt = osmCentre(OSM, venue.osm)
@@ -55,8 +55,8 @@ export function writeBigOnlyAppMap({ root, code, frame, out, venue, stations, la
   const PAD_DEG = 0.0008
   const reach = (i) => Math.max(...openOn.map((key) => Math.abs(centreOf[key][i] - venueAt[i]))) + PAD_DEG
   const initialView = [[venueAt[0] - reach(0), venueAt[1] - reach(1)], [venueAt[0] + reach(0), venueAt[1] + reach(1)]].map(([lat, lng]) => [+lat.toFixed(6), +lng.toFixed(6)])
-  writeAppMap({ root, code,
-    layers: [{ src: path.join(out, 'big-layer1-ground-north-up.svg'), file: 'big-layer1.svg', bounds }],
+  await writeAppMap({ root, code,
+    layers: [groundLayer(path.join(out, 'big-layer1-ground-north-up.svg'), bounds)],
     initialView, marks, icons, labels, maxZoom: 19.5,
     background: '#f3e9ce', fillOnOpen: false, // the map's cream ground runs on around it
     zoomOutFills: true, // zoomed right out the map still fills the screen; the rest is a pan away

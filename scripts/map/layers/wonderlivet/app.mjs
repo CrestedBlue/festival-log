@@ -9,7 +9,7 @@ import { LANDMARKS } from './landmarks.mjs'
 import { OUT_KINTEX, ROOT } from './paths.mjs'
 import { writeBigOnlyAppMap } from '../lib/big-app.mjs'
 
-writeBigOnlyAppMap({ root: ROOT, code: 'kintex', frame: bigFrame, out: OUT_KINTEX, venue: VENUE, stations: STATIONS,
+await writeBigOnlyAppMap({ root: ROOT, code: 'kintex', frame: bigFrame, out: OUT_KINTEX, venue: VENUE, stations: STATIONS,
   landmarks: LANDMARKS,
   openOn: ['kintex'],
   attribution: '지도: 공연장(킨텍스 제2전시장)을 표시함 · 지형: © OpenStreetMap 기여자',

@@ -230,11 +230,11 @@ const MAPS: Record<string, FestivalMap> = {
   [GRAND_MINT_SERIES]: withImages(GMF_META, GMF_IMAGES),
   [PENTAPORT_SERIES]: withImages(
     parseMapMeta(pentaportMeta),
-    folder('../../assets/maps/pentaport/', import.meta.glob<string>('../../assets/maps/pentaport/**/*.svg', { eager: true, query: '?url', import: 'default' })),
+    folder('../../assets/maps/pentaport/', import.meta.glob<string>('../../assets/maps/pentaport/**/*.{svg,webp}', { eager: true, query: '?url', import: 'default' })),
   ),
   [HERO_ROCK_SERIES]: withImages(
     parseMapMeta(heroRockMeta),
-    folder('../../assets/maps/herorock/', import.meta.glob<string>('../../assets/maps/herorock/**/*.svg', { eager: true, query: '?url', import: 'default' })),
+    folder('../../assets/maps/herorock/', import.meta.glob<string>('../../assets/maps/herorock/**/*.{svg,webp}', { eager: true, query: '?url', import: 'default' })),
   ),
   // Maps drawn from the official map's zones (scripts/map/layers/lib/venue-map.mjs)
   [JUMF_SERIES]: withImages(parseMapMeta(jumfMeta), filesOf('jumf')),

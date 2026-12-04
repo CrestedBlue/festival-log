@@ -6,6 +6,18 @@ import path from 'node:path'
 import sharp from 'sharp'
 
 const RASTER_QUALITY = 90
+// The big area map's ground (layer 1) as a picture when it is a heavy drawing: phones pan over a picture faster than
+// they redraw tens of thousands of points (the user, 2026-12-04: GMF's 41,646 points slow on Android, its 2,048 px WebP
+// fast; Pentaport's 4,121 points were fine as SVG). A light drawing stays SVG: sharp however far in.
+const RASTER_ABOVE_POINTS = 12000
+const GROUND_RASTER = { width: 2048 }
+const pointsIn = (svg) => (svg.match(/[\d.]+,[\d.]+/g) ?? []).length
+
+/** The big map's ground layer: `big-layer1.webp` (a picture) when its drawing is heavy, else `big-layer1.svg`. */
+export function groundLayer(src, bounds) {
+  const heavy = pointsIn(fs.readFileSync(src, 'utf8')) > RASTER_ABOVE_POINTS
+  return heavy ? { src, file: 'big-layer1.webp', bounds, raster: GROUND_RASTER } : { src, file: 'big-layer1.svg', bounds }
+}
 
 const round = ([lat, lng]) => [+lat.toFixed(6), +lng.toFixed(6)]
 /** [[south, west], [north, east]] around the points ([lat, lng]). */

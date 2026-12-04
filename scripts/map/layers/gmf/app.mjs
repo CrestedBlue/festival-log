@@ -17,7 +17,7 @@ import { STATIONS } from './stations.mjs'
 import { badgeIcon, busIcon, exitIcon, ticketIcon } from '../lib/app-icons.mjs'
 import { stationNameAt } from '../lib/big-layer1.mjs'
 import { measureTexts } from '../lib/texts.mjs'
-import { writeAppMap, boundsOf, busStopLabels } from '../lib/app.mjs'
+import { writeAppMap, boundsOf, busStopLabels, groundLayer } from '../lib/app.mjs'
 
 const ll = ([lat, lng]) => ({ lat: +lat.toFixed(6), lng: +lng.toFixed(6) })
 const near = (a, b) => Math.hypot(...toM([a.lat, a.lng]).map((v, i) => v - toM([b.lat, b.lng])[i]))
@@ -88,8 +88,7 @@ const labels = [
 
 await writeAppMap({ root: ROOT, code: 'gmf',
   layers: [
-    // a picture, not the drawing: faster to pan over on a phone (lib/app.mjs `raster`; for now GMF only, to try on a phone)
-    { src: path.join(OUT, 'big-layer1-ground-north-up.svg'), file: 'big-layer1.webp', bounds: boundsOf(path.join(OUT, 'big-north-up-bounds.json')), raster: { width: 2048 } },
+    groundLayer(path.join(OUT, 'big-layer1-ground-north-up.svg'), boundsOf(path.join(OUT, 'big-north-up-bounds.json'))),
     { src: path.join(OUT, 'layer1-ground-north-up.svg'), file: 'layer1.svg', bounds: small },
     // its name labels and zone flags are written by the app (fixed size); layer 3's pins are drawn by the app as icons
     { src: path.join(OUT, 'layer2-operations-north-up.svg'), file: 'layer2.svg', bounds: small, strip: ['l2-labels', 'l2-flags'] },
