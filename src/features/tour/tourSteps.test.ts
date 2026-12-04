@@ -26,6 +26,7 @@ describe('tourSteps', () => {
     const steps = tourSteps('f1', { closedTabs: [], hasTimetable: true })
     expect(steps.map((s) => s.tab)).toEqual(['manage', 'timetable', 'map', 'info'])
     expect(steps[0]?.spotlights).toEqual(['[data-festival-id="f1"]'])
+    expect(steps[0]?.items.map((i) => i.text)).toEqual(['내 페스티벌에 담기'])
     expect(steps[1]?.items.map((i) => i.text)).toEqual(['날짜 바꾸기', '보고 싶은 공연 찜', '하루 타임테이블 이미지 공유'])
   })
 

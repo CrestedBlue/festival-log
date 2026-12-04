@@ -45,10 +45,7 @@ export function tourSteps(festivalId: string, { closedTabs, hasTimetable }: Opti
     tab: 'manage',
     title: '페스티벌 추가',
     spotlights: [row(festivalId)],
-    items: [
-      { target: `${row(festivalId)} .fest-row__dday`, text: 'D-day · 곧 열리는 페스티벌' },
-      { target: `${row(festivalId)} .fest-row__state`, text: '+ · 내 페스티벌에 담기, 타임테이블·지도·정보 열림' },
-    ],
+    items: [{ target: `${row(festivalId)} .fest-row__state`, text: '내 페스티벌에 담기' }],
   }
   const timetableItems: TourItem[] = hasTimetable
     ? [
