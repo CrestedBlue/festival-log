@@ -22,7 +22,9 @@ export { HERO_ROCK_2026_ID }
 
 /**
  * Admin notices, summarised from the Melon Ticket page and the Instagram posts (2026). The entry and show times come
- * from the entry guide post (2026-11-28: instagram.com/p/DgReepsmGNQ), the line-up change from instagram.com/p/DgRdCOlJ_xD.
+ * from the entry guide post (2026-11-28: instagram.com/p/DgReepsmGNQ), the line-up change from instagram.com/p/DgRdCOlJ_xD;
+ * the food, locker, beer-booth and directions blocks from the 2026-12-08 posts (instagram.com/p/DgrLTshGPWh, DgrL7gXmC9r,
+ * DgrOsLcGKlV, DgrY_d_GB1i).
  */
 export const HERO_ROCK_2026_NOTICES: readonly string[] = [
   // one notice, one line per point (the user, 2026-12-03)
@@ -51,6 +53,31 @@ export const HERO_ROCK_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '2일권은 금토·토일·금일',
     '1인 **4매**까지 · 매진 뒤엔 **취소표**만 구매 가능',
     '관람 당일·취소 마감 뒤 **취소·환불 불가**',
+  ]),
+  noticeBlock('food', '음식', [
+    '**음식** 야외 **포장마차존** · 실내 **F&B존**',
+    '**카드·현금** 결제 모두 가능',
+    '맥주는 **주류부스** 판매 · 행사장 안 **문베어 부스** 운영',
+    '주류 구매는 **성인인증 손목밴드** 착용 시 가능',
+    '성인인증 손목밴드는 **외부 손목밴드 부스**에서 미리 수령',
+  ]),
+  noticeBlock('lockers', '물품보관소', [
+    '**물품보관소** 티켓부스 왼편 **2층**',
+    '금 **10:00–23:00** · 토·일 **9:00–23:00**',
+    '일반짐(약 50×60cm) **7,000원** · 캐리어 등 대형짐 **10,000원**',
+    '**1일 기준** · 다시 맡길 때마다 **3,000원** · 카드·현금 가능',
+    '**보관 번호표** 지참 · 분실 시 본인 확인 후 수령',
+    '현금·귀중품·노트북·유리병·음식물·위험물 **보관 불가**',
+    '운영 시간 뒤 남은 짐은 **분실물** 처리',
+  ]),
+  noticeBlock('directions', '오는 길', [
+    '**오는 길** 인천 1호선 **인천대입구역** 도보 약 **10분**',
+    '송도컨벤시아 정류장 순환41·6·6-1·8·9·303-1·4402',
+    '컨벤시아 정류장 순환43·6-1·9·303-1·1301·4402·M6724',
+    '송도컨벤시아남문 정류장 **16-1**',
+    '더샵퍼스트월드(서문) 순환43·6-1·9·303-1·1301·4402·M6724',
+    '교통 혼잡 예상, **대중교통** 권장',
+    '주차·도로 사정으로 입장이 늦어도 **당일 환불 불가**',
   ]),
 ]
 

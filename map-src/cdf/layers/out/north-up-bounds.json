@@ -1,0 +1,36 @@
+{
+  "size": [
+    1800,
+    1440
+  ],
+  "pxPerMeter": 3,
+  "svgUnits": "1 unit = 1 m, origin at the north-west corner of bounds, y grows southward",
+  "bounds": [
+    [
+      37.662582,
+      126.73892
+    ],
+    [
+      37.666894,
+      126.745728
+    ]
+  ],
+  "colours": {
+    "ground": "#1d1f1e",
+    "lobby": "#2b2e2c",
+    "hall6": "#454846",
+    "hall7a": "#454846",
+    "hall7b": "#454846",
+    "hall8": "#454846",
+    "hall10a": "#454846",
+    "hall9": "#454846",
+    "wristband": "#8e3a30",
+    "luggage": "#24703a",
+    "fnbSide": "#7a5424",
+    "fnbEnd": "#7a5424",
+    "eating": "#7a5424",
+    "stageStation": "#0b7f8c",
+    "stageVivid": "#d6480a",
+    "stageWhitemoon": "#6a6f7d"
+  }
+}

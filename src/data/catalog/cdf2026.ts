@@ -2,9 +2,10 @@ import lineup1 from '../../assets/lineups/cdf2026-1.webp'
 import lineup2 from '../../assets/lineups/cdf2026-2.webp'
 import lineup3 from '../../assets/lineups/cdf2026-3.webp'
 import type { Festival } from '../schema'
-import { CDF_2026_ID } from './ids'
+import { CDF_2026_ID, CDF_2026_KEY as KEY } from './ids'
 import type { LineupImage } from './lineup'
 import { CDF } from './series/cdf'
+import { stageLook } from './series/theme'
 import { SELLERS, type TicketSeller } from './tickets'
 import { noticeBlock } from './noticeArt'
 import type { NoticeBlock } from './noticeBlock'
@@ -12,47 +13,64 @@ import type { NoticeBlock } from './noticeBlock'
 /**
  * 카운트다운 판타지 2026-2027 (COUNTDOWN FANTASY 2026-2027, 2026-12-31 13:30 – 2027-01-01 05:00, KINTEX halls 6–9).
  * Source: the official Instagram (@countdownfantasy): the first line-up post (2026-10-06), the second (2026-11-03), the final (2026-12-01), the ticket posts
- * (10-12, 10-13), the show-times post (10-21), the priority-entry ticket post (11-26) and the on-site contents post (12-03:
- * instagram.com/p/DghVWWCAc_a, which moves the timetable and map to 12-08); the notices on the NOL ticket page (nol.yanolja.com/ticket/products/26014568).
- * One day on the official posts ("12월 31일 단 하루") though it runs past midnight, so it starts and ends on 12-31.
- * The final line-up is out (2026-12-01; the timetable and map come 12-08, first announced for 12-15), so there are no stages or performances yet (three stages are announced).
+ * (10-12, 10-13), the show-times post (10-21), the priority-entry ticket post (11-26), the on-site contents post (12-03), and
+ * the festival map (2026-12-08: instagram.com/p/DgrqPmbEq0Y) and timetable (12-08: instagram.com/p/DgrqyAEErxP) posts; the
+ * notices on the NOL ticket page (nol.yanolja.com/ticket/products/26014568).
+ * One day on the official posts ("12월 31일 단 하루") though it runs past midnight, so it starts and ends on 12-31 and the
+ * times after midnight are as the timetable prints them.
  * The venue and its map pins belong to the festival, not the year: see series/cdf.ts.
  */
 export { CDF_2026_ID }
 
 /** Admin notices, summarised from the official Instagram posts and the NOL ticket page (2026). */
-export const CDF_2026_NOTICES: readonly string[] = [
-  '12월 31일(목) 13:30 – 1월 1일 새벽 5:00\n무대 3개',
-  '최종 라인업 공개(12/1)\n타임테이블·맵 **12월 8일(화)** 공개 예정',
-]
+export const CDF_2026_NOTICES: readonly string[] = ['12월 31일(목) 13:20 – 1월 1일 새벽 5:00\n무대 3개']
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */
 export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
   noticeBlock('entry', '입장', [
-    '**입장** 티켓부스·공연 시간은 타임테이블과 함께 안내',
-    '모바일 티켓 관람 전날 예매처 앱에서',
-    '**캡처·사본 불가** · **본인 신분증 원본**',
+    '**입장** 6홀 티켓부스 **12:30–05:30** · 손목밴드 착용',
+    '**VIVID PLANET 27** 13:20 · 우선 2층 8A, 일반 1층 7B 게이트',
+    '**STATION STARDUST** 14:50 · 우선 2층 9B, 일반 1층 10A 통과',
+    '**WHITEMOON LOUNGE** 17:00 · 1층 7B 게이트',
+    '모바일 티켓 관람 전날 예매처 앱에서 · **캡처·사본 불가**',
+    '**본인 신분증 원본** 지참',
     '우선입장은 **별도 티켓부스** · **일행 동반입장 불가**',
+    '손목밴드 **재발급 불가** · 양도·대여 불가',
     '손목밴드 양도·재판매 **불법**, 적발 시 **즉시 퇴장**',
     '큰 가방·짐이 많으면 **입장 제한** · 작은 가방 권장',
-  ]),
-  noticeBlock('stage', '현장 콘텐츠', [
-    '**현장 콘텐츠** 깔롱 de 카다판 · 새.복.받 · 유희-왕 선발대회',
-    '깔롱 de 카다판 우승자 **내년 CDF 티켓** · 무대 위 소감 발표',
-    '새.복.받 세배 이벤트 · **럭키 민티 복권** · 아티스트 2팀 민티 변신',
-    '유희-왕 선발대회 상품 **홍삼**',
-    '**1인용 트램펄린** 운영 · 이용 시 안전 유의',
-    '**슬립존** 운영',
-    '아티스트·레이블 부스 참여 아티스트·운영 시간 추후 안내',
   ]),
   noticeBlock('booking', '예매', [
     '**예매** 1일권 **121,000원** · 1인 **2매**까지',
     '예매 마감 **12/30(수) 17:00**',
+    '**현장 판매** 13:00부터',
     '우선입장권은 **NOL**에서만 판매 · 1인 **1매**',
     'NOL 공연 티켓 구매자만 구매 가능',
     '우선입장권 구매 시 공연 티켓은 NOL에서 **1매**만 구매 가능',
     '우선입장권 오픈 **12/2(수) 18:00** · **22,000원**',
     '우선입장권 2종 **VIVID PLANET 27**(8홀) · **STATION STARDUST**(9홀)',
+  ]),
+  noticeBlock('stage', '공연·현장 콘텐츠', [
+    '**공연·현장 콘텐츠** 모든 스테이지 **스탠딩존**',
+    '마지막 공연 **15분 뒤** 출입 불가 · 남은 물품 **전량 폐기**',
+    '**콘텐츠존** 7홀 · **13:20–05:00**',
+    '사전 접수 **13:20**부터 선착순 · **대리 신청 불가**',
+    '**소리지르는 네가 챔피언** 15:50–19:50',
+    '깔롱 de 카다판 우승자 **내년 CDF 티켓** · 무대 위 소감 발표',
+    '새.복.받 세배 이벤트 · **럭키 민티 복권** · 아티스트 2팀 민티 변신',
+    '유희-왕 선발대회 상품 **홍삼**',
+    '**1인용 트램펄린** 운영 · 이용 시 안전 유의',
+    '**슬립존** 7홀 · 아티스트 부스 운영 시간은 부스별 상이',
+  ]),
+  noticeBlock('food', '푸드존', [
+    '**푸드존** 10A홀 · **12:30–03:00**',
+    '음식은 **지정 구역**에서만 취식 · **스테이지 반입 불가**',
+  ]),
+  noticeBlock('lockers', '물품보관소', ['**물품보관소** 6홀 · **12:30–05:30**', '운영 시간은 공연 종료 시각에 따라 변동 가능']),
+  noticeBlock('lostfound', '분실물', ['**분실물** 습득·접수는 현장 **인포메이션**']),
+  noticeBlock('rules', '반입·금지', [
+    '**반입·금지** 짐 최소화 · **500ml 이하 PET** 물·음료만 가능',
+    '짐으로 **자리 맡기 금지** · 해당 물품은 이동 조치',
+    '공연 **촬영·녹화·생중계 금지** · 기념 촬영만 가능',
   ]),
 ]
 
@@ -93,15 +111,96 @@ export const CDF_2026_LINEUP: readonly LineupImage[] = [
   },
 ]
 
+// The timetable's columns, left to right: three stages and the contents & events of hall 7.
+const STAGES = {
+  station: 'STATION STARDUST',
+  vivid: 'VIVID PLANET 27',
+  whitemoon: 'WHITEMOON LOUNGE',
+  contents: 'CONTENTS & EVENT',
+} as const
+
+type StageKey = keyof typeof STAGES
+type Row = readonly [start: string, end: string, artist: string]
+
+// Names as the timetable prints them large. LUCY (00:20-) and Lacuna (02:00-) have no end printed: the ends are their
+// halls' closing times on the festival map post (VIVID PLANET 27 01:10, STATION STARDUST 02:40) — 대략.
+const SETS: Record<Exclude<StageKey, 'contents'>, readonly Row[]> = {
+  station: [
+    ['15:30', '16:10', 'Tokai'],
+    ['16:30', '17:10', '까치산'],
+    ['17:30', '18:10', '나상현씨밴드'],
+    ['18:30', '19:10', '지소쿠리클럽'],
+    ['19:30', '20:20', 'Dragon Pony'],
+    ['20:40', '21:30', '극동아시아타이거즈'],
+    ['22:00', '22:50', '터치드'],
+    ['23:20', '00:20', '혁오'],
+    ['00:50', '01:40', '실리카겔'],
+    ['02:00', '02:40', 'Lacuna'],
+  ],
+  vivid: [
+    ['14:00', '14:30', '58D'],
+    ['14:50', '15:30', '컨파인드 화이트'],
+    ['15:50', '16:30', 'AxMxP'],
+    ['16:50', '17:30', '캔트비블루'],
+    ['17:50', '18:40', '오월오일'],
+    ['19:00', '19:50', 'ONEWE'],
+    ['20:20', '21:10', 'Redoor'],
+    ['21:40', '22:30', 'FTISLAND'],
+    ['23:00', '23:50', 'CNBLUE'],
+    ['00:20', '01:10', 'LUCY'],
+  ],
+  whitemoon: [
+    ['17:30', '18:10', 'FuturePeerClub'],
+    ['18:30', '19:10', '산보'],
+    ['19:30', '20:10', 'OYSTERS'],
+    ['20:30', '21:10', '포져군단'],
+    ['21:30', '22:10', 'LOW HIGH LOW'],
+    ['22:30', '23:20', '초록불꽃소년단'],
+    ['23:50', '00:40', 'THE SOLUTIONS'],
+    ['01:00', '01:50', 'KARDI'],
+    ['02:10', '02:50', 'LIFERADIO'],
+    ['03:10', '04:00', 'IDIOTAPE'],
+    ['04:00', '05:00', 'DJ Funkin Cat'],
+  ],
+}
+
+// The CONTENTS & EVENT column. 소리지르는 네가 챔피언 (15:50-19:50, in the all-day box) overlaps these: in the notices.
+const EVENTS: readonly Row[] = [
+  ['14:50', '15:20', '새·복·받'],
+  ['15:50', '16:40', '밴드판 컬링 선수권 대회'],
+  ['17:30', '18:00', '새·복·받'],
+  ['18:30', '19:20', '헌 신 줄게 새 신 다오'],
+  ['19:50', '20:40', '베 개(犬) 싸움 챔피언쉽'],
+  ['21:00', '21:40', '양말의 온도'],
+  ['22:10', '22:40', '새·복·받'],
+  ['01:10', '01:40', '새·복·받'],
+]
+
+const DAY = '2026-12-31'
+const toPerformances = (stage: StageKey, rows: readonly Row[], tag = '') =>
+  rows.map(([start, end, artist], index) => ({
+    id: `${KEY}-d1-${stage}${tag}-${String(index).padStart(2, '0')}`,
+    stageId: `${KEY}-${stage}`,
+    day: DAY,
+    artist,
+    start,
+    end,
+  }))
+
 export function createCdf2026(): Festival {
   return {
     id: CDF_2026_ID,
     name: '카운트다운 판타지 2026-2027',
-    startDate: '2026-12-31',
-    endDate: '2026-12-31',
+    startDate: DAY,
+    endDate: DAY,
     venue: CDF.venue,
-    stages: [],
-    performances: [],
+    stages: (Object.keys(STAGES) as StageKey[]).map((key) => ({ id: `${KEY}-${key}`, name: STAGES[key], ...stageLook(CDF, key) })),
+    performances: [
+      ...toPerformances('station', SETS.station),
+      ...toPerformances('vivid', SETS.vivid),
+      ...toPerformances('whitemoon', SETS.whitemoon),
+      ...toPerformances('contents', EVENTS, '-event'),
+    ],
     pins: CDF.pins(),
   }
 }

@@ -13,6 +13,10 @@ export const ARTIST_NAMES: readonly (readonly string[])[] = [
   // in several festivals under different spellings
   ['쏜애플', 'THORNAPPLE'],
   ['극동아시아타이거즈', '극아타', 'Far East Asian Tigers'],
+  ['58D', '오팔디'],
+  ['산보', 'Sanbo'],
+  ['라이프라디오', 'LIFERADIO'],
+  ['펀킨캣', 'DJ Funkin Cat'],
   ['수민', 'SUMIN'],
   ['리도어', 'Redoor'],
   ['토카이', 'Tokai'],

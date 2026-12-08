@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import { performanceSpan } from '../../lib/schedule'
 import { FestivalSchema } from '../schema'
 import { CDF_2026_LINEUP, CDF_2026_NOTICES, CDF_2026_TICKETS, createCdf2026 } from './cdf2026'
 import { CDF_2026_ID, CDF_2026_KEY, CDF_SERIES } from './ids'
@@ -14,30 +15,35 @@ describe('createCdf2026', () => {
     expect([festival.startDate, festival.endDate]).toEqual(['2026-12-31', '2026-12-31'])
   })
 
-  test('is in halls 6–9 of KINTEX\'s second exhibition centre and has no timetable yet', () => {
+  test('is in halls 6–10 of KINTEX\'s second exhibition centre', () => {
     expect(festival.venue.name).toBe('킨텍스 제2전시장 6·7·8·9·10홀')
     expect(festival.venue.lat).toBeCloseTo(37.6647, 3)
     expect(festival.venue.lng).toBeCloseTo(126.7419, 3)
-    expect(festival.stages).toEqual([])
-    expect(festival.performances).toEqual([])
   })
 
-  test('pins the venue and the stations near it on the KINTEX area map, as the map\'s icons', () => {
-    expect(festival.pins.filter((p) => !p.group?.endsWith(' 출구')).map((p) => [p.name, p.group ?? null])).toEqual([
-      ['킨텍스 제2전시장 6·7·8·9·10홀', null],
-      ['킨텍스역 (GTX-A)', '가까운 역'],
-      ['대화역 (3호선)', '가까운 역'],
-    ])
-    expect(festival.pins.every((p) => p.detail)).toBe(true)
-    const map = festivalMapFor(CDF_2026_ID)
-    expect(map?.attribution).toContain('카운트다운 판타지')
-    expect(festival.pins.every((p) => p.mapIcon && map?.icons[p.mapIcon])).toBe(true)
+  test('has the official timetable: 31 acts on three stages, and the contents and events beside them', () => {
+    expect(festival.stages.map((s) => s.name)).toEqual(['STATION STARDUST', 'VIVID PLANET 27', 'WHITEMOON LOUNGE', 'CONTENTS & EVENT'])
+    const acts = festival.performances.filter((p) => !p.id.includes('-event-'))
+    expect(festival.stages.slice(0, 3).map((s) => acts.filter((p) => p.stageId === s.id).length)).toEqual([10, 10, 11])
+    expect(festival.performances.length - acts.length).toBe(8)
+    expect(acts.find((p) => p.artist === '혁오')).toMatchObject({ start: '23:20', end: '00:20', day: '2026-12-31' })
+    expect(acts.find((p) => p.artist === 'DJ Funkin Cat')).toMatchObject({ start: '04:00', end: '05:00' })
+    for (const stage of festival.stages) {
+      const spans = festival.performances.filter((p) => p.stageId === stage.id).map(performanceSpan)
+      expect(spans.every((span, i) => i === 0 || spans[i - 1]!.end <= span.start)).toBe(true)
+    }
+  })
+
+  test('pins the festival map\'s places and the stations near the venue on its own map', () => {
+    const names = festival.pins.map((p) => p.name)
+    for (const name of ['티켓부스', '인포메이션', '물품보관소', '7B 게이트', '의료부스', '화장실', '킨텍스역 (GTX-A)', '대화역 (3호선)']) expect(names).toContain(name)
     expect(festival.pins.every((p) => p.id.startsWith(`${CDF_SERIES}-`))).toBe(true)
+    expect(festivalMapFor(CDF_2026_ID)?.attribution).toContain('카운트다운 판타지')
   })
 
   test('has notices from the official posts and the NOL ticket page', () => {
     expect(CDF_2026_NOTICES.length).toBeGreaterThan(0)
-    expect(CDF_2026_NOTICES.join(' ')).toContain('13:30')
+    expect(CDF_2026_NOTICES.join(' ')).toContain('13:20')
   })
 
   test('has the line-up posters in announcement order, every act named for screen readers', () => {

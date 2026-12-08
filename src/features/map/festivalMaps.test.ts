@@ -123,7 +123,6 @@ describe('seriesMapFor', () => {
   // festivals with no venue map yet: the big area map alone, with the venue and the stations as the map's own icons
   test.each([
     [HERO_ROCK_SERIES, ['인천대입구역', '센트럴파크역', '지식정보단지역']],
-    [CDF_SERIES, ['킨텍스역', '대화역']],
     [THE_GLOW_SERIES, ['킨텍스역', '대화역']],
   ])('returns the big area map of %s with its venue and stations', (series, stations) => {
     const map = seriesMapFor(series)
@@ -141,11 +140,19 @@ describe('seriesMapFor', () => {
     expect(venue && map && isInsideBounds(venue, map.initialView)).toBe(true)
   })
 
-  test('gives the KINTEX festivals with no map of their own one area map, each naming its own festival', () => {
-    expect(seriesMapFor(CDF_SERIES)?.layers).toEqual(seriesMapFor(THE_GLOW_SERIES)?.layers)
-    expect(seriesMapFor(CDF_SERIES)?.attribution).toContain('카운트다운 판타지')
+  test('gives THE GLOW, with no map of its own, the KINTEX area map naming it', () => {
     expect(seriesMapFor(THE_GLOW_SERIES)?.attribution).toContain('더 글로우')
-    for (const code of [CDF_SERIES, THE_GLOW_SERIES]) expect(seriesMapFor(code)?.attribution).not.toContain('원더리벳')
+    expect(seriesMapFor(THE_GLOW_SERIES)?.attribution).not.toContain('원더리벳')
+  })
+
+  test('gives CDF its halls from its festival map: the venue map over the KINTEX area, its three stages named', () => {
+    const map = expectZoneMap(CDF_SERIES, 2)
+    expect(map?.labels.filter((l) => l.kind === 'station').map((l) => l.text)).toEqual(['킨텍스역', '대화역'])
+    const stages = map?.labels.filter((l) => l.kind === 'stage') ?? []
+    expect(stages.map((l) => [l.text, l.stage])).toEqual([['STATION STARDUST', 'station'], ['VIVID PLANET 27', 'vivid'], ['WHITEMOON LOUNGE', 'whitemoon']])
+    for (const stage of stages) expect(map && isInsideBounds(stage, map.initialView), stage.text).toBe(true)
+    expect(map?.labels.filter((l) => l.kind === 'place').map((l) => l.text)).toEqual(['6홀', '7A홀', '7B홀', '8홀', '10A홀', '9홀'])
+    expect(map?.attribution).toContain('카운트다운 판타지 2026-2027 페스티벌 맵')
   })
 
   test('gives WONDERLIVET its halls from its festival map: the venue map over the KINTEX area, its two stages named', () => {

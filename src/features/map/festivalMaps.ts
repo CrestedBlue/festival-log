@@ -5,6 +5,7 @@ import busanRockMeta from '../../assets/maps/busanrock.json'
 import gmfMeta from '../../assets/maps/gmf.json'
 import heroRockMeta from '../../assets/maps/herorock.json'
 import kintexMeta from '../../assets/maps/kintex.json'
+import cdfMeta from '../../assets/maps/cdf.json'
 import mistletoeMeta from '../../assets/maps/mistletoe.json'
 import jumfMeta from '../../assets/maps/jumf.json'
 import letsRockMeta from '../../assets/maps/letsrock.json'
@@ -221,7 +222,7 @@ const folder = (prefix: string, files: Record<string, string>) =>
 const MAP_FILES = import.meta.glob<string>('../../assets/maps/*/**/*.{svg,webp}', { eager: true, query: '?url', import: 'default' })
 const filesOf = (code: string) => folder(`../../assets/maps/${code}/`, Object.fromEntries(Object.entries(MAP_FILES).filter(([path]) => path.startsWith(`../../assets/maps/${code}/`))))
 // KINTEX's second exhibition centre for the festivals there whose own map is still to come: the big area map alone
-// (scripts/map/layers/wonderlivet/app.mjs), each festival naming itself in the credit.
+// (scripts/map/layers/wonderlivet/app.mjs; today THE GLOW), the festival naming itself in the credit.
 const KINTEX_MAP = withImages(parseMapMeta(kintexMeta), filesOf('kintex'))
 const kintexFor = (festival: string): FestivalMap => ({ ...KINTEX_MAP, attribution: KINTEX_MAP.attribution.replace('지도: 공연장', `지도: ${festival} 공연장`) })
 const GMF_META = parseMapMeta(gmfMeta)
@@ -246,8 +247,8 @@ const MAPS: Record<string, FestivalMap> = {
   [SJF_SERIES]: withImages(parseMapMeta(sjfMeta), filesOf('sjf')),
   // KINTEX's halls 7–10 with WONDERLIVET's stages and booths, from its 2026 festival map (scripts/map/layers/wonderlivet/map.mjs)
   [WONDERLIVET_SERIES]: withImages(parseMapMeta(wonderlivetMeta), filesOf('wonderlivet')),
-  // Halls 6–9 of the same building: the KINTEX area map, naming CDF.
-  [CDF_SERIES]: kintexFor('카운트다운 판타지'),
+  // Halls 6–10A of the same building with CDF's stages and booths, from its 2026-2027 festival map (scripts/map/layers/cdf/map.mjs)
+  [CDF_SERIES]: withImages(parseMapMeta(cdfMeta), filesOf('cdf')),
   // THE GLOW uses halls 7, 8, 9 and 10A of the same building (2026): the KINTEX area map, naming THE GLOW. Its official
   // map (map-src/theglow/official-map-2026.jpg) draws the halls inside, not yet redrawn (TODO, 지난 회차 지도).
   [THE_GLOW_SERIES]: kintexFor('더 글로우'),
