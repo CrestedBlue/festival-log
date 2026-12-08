@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { StarIcon } from '../../components/icons'
 import { StageIcon } from '../../components/StageIcon'
 import type { Performance, Stage } from '../../data/schema'
@@ -10,7 +10,6 @@ import { setStatus } from './setStatus'
 const PX_PER_MIN = 1.6
 const MARK_EVERY_MIN = 30
 const COMPACT_BELOW_PX = 44
-const SCROLL_LEAD_PX = 72
 
 interface Props {
   stages: readonly Stage[]
@@ -22,25 +21,10 @@ interface Props {
 }
 
 export function TimetableGrid({ stages, performances, favorites, moment, onToggle }: Props) {
-  const scrollRef = useRef<HTMLDivElement>(null)
   const range = timelineRange(performances)
   const marks = Array.from({ length: (range.end - range.start) / MARK_EVERY_MIN }, (_, i) => range.start + i * MARK_EVERY_MIN)
   const nowInRange = moment !== null && moment.minutes >= range.start && moment.minutes <= range.end
   const nowTop = moment ? (moment.minutes - range.start) * PX_PER_MIN : 0
-
-  // Land on "now" during the festival, otherwise on the first set you starred.
-  useEffect(() => {
-    const el = scrollRef.current
-    if (!el) return
-    const firstFavorite = performances.find((p) => favorites.has(p.id))
-    const target = nowInRange
-      ? nowTop
-      : firstFavorite
-        ? (performanceSpan(firstFavorite).start - range.start) * PX_PER_MIN
-        : 0
-    el.scrollTop = Math.max(0, target - SCROLL_LEAD_PX)
-    // Only on mount (the grid is keyed by day).
-  }, [])
 
   const weights = stageColumnWeights(stages.length)
   const gridStyle = {
@@ -51,7 +35,7 @@ export function TimetableGrid({ stages, performances, favorites, moment, onToggl
   } as CSSProperties
 
   return (
-    <div className="tt-scroll" ref={scrollRef}>
+    <div className="tt-scroll">
       <div className="tt-grid" style={gridStyle}>
         <div className="tt-corner" aria-hidden="true" />
         {stages.map((stage) => (
