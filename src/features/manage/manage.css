@@ -113,12 +113,6 @@
   list-style: none;
 }
 
-.fest-list__mine {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
 .fest-row {
   display: flex;
   flex: 1;
@@ -252,43 +246,17 @@
   color: var(--color-accent);
 }
 
-.fest-row__pill {
-  flex: none;
-  padding: 3px 9px;
-  border-radius: var(--radius-chip);
-  background: var(--accent-fill, var(--color-ink));
-  color: var(--accent-on, var(--color-paper));
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.fest-remove {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: var(--tap-min);
-  height: var(--tap-min);
-  border: none;
-  border-radius: 50%;
-  background: transparent;
+.fest-row__state--remove {
   color: var(--color-ink-soft);
 }
 
-.fest-remove svg {
-  width: 18px;
-  height: 18px;
-}
-
-.fest-remove:hover {
-  color: var(--color-warn);
-}
-
-/* the browse list: the row opens a festival; a tap on its + (drawn inside the row) adds it to my list */
-.fest-list__browse {
+/* The row opens its festival; a tap on the + (browse) or the bin (my list), drawn inside the row, hits the button over it. */
+.fest-list__browse,
+.fest-list__mine {
   position: relative;
 }
 
-.fest-add-hit {
+.fest-row-hit {
   position: absolute;
   top: 0;
   right: 0;
@@ -340,3 +308,25 @@
   margin: 0;
 }
 
+
+/* By day: a grey page with white blocks, as on the info tab (the user, 2026-12-08). The viewed festival keeps its ink
+   outline. */
+@media (prefers-color-scheme: light) {
+  .manage {
+    padding-top: var(--space-3);
+    background: var(--color-paper-deep);
+  }
+
+  .manage .segmented,
+  .manage .search,
+  .manage .chip:not([aria-pressed='true'], [aria-selected='true']),
+  .manage .fest-row {
+    background: var(--color-paper);
+  }
+
+  .manage .search:not(:focus-within),
+  .manage .chip:not([aria-pressed='true'], [aria-selected='true']),
+  .manage .fest-row:not(.is-active) {
+    border-color: transparent;
+  }
+}

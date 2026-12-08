@@ -1,4 +1,4 @@
-import { CloseIcon } from '../../components/icons'
+import { TrashIcon } from '../../components/icons'
 import { activeFestival, resolveFestival } from '../../data/resolve'
 import type { Festival, UserData } from '../../data/schema'
 import { updateData } from '../../data/store'
@@ -20,7 +20,7 @@ interface Props {
 
 /**
  * The festivals the user added, by year (chips as in browse, "전체" first) and month, latest first: tap to switch (and
- * to see what is new: the red dot goes), ✕ to take one off the list.
+ * to see what is new: the red dot goes), the bin inside its row to take one off the list.
  */
 export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
   const mine = data.myFestivalIds.flatMap((id) => resolveFestival(data, id)?.festival ?? [])
@@ -68,13 +68,15 @@ export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
                       today={today}
                       active={active}
                       tag={archived.has(festival.id) ? '직접 만든 것' : undefined}
-                      trailing={active ? <span className="fest-row__pill">보는 중</span> : null}
+                      trailing={
+                        <span className="fest-row__state fest-row__state--remove" aria-hidden="true">
+                          <TrashIcon />
+                        </span>
+                      }
                       updated={hasNewContent(data, festival.id)}
                       onPick={() => pick(festival)}
                     />
-                    <button type="button" className="fest-remove" aria-label={`'${festival.name}' 목록에서 빼기`} onClick={() => remove(festival)}>
-                      <CloseIcon />
-                    </button>
+                    <button type="button" className="fest-row-hit" aria-label={`'${festival.name}' 목록에서 빼기`} onClick={() => remove(festival)} />
                   </li>
                 )
               })}

@@ -336,6 +336,12 @@
   background: var(--color-paper-deep);
 }
 
+/* The tab's boxes, day and night (the user, 2026-12-08: "둘다 8px"). */
+.info > .panel,
+.info > .venue-strip {
+  border-radius: 8px;
+}
+
 /* By day the tab is a grey page with white boxes, so each block stands apart without a shadow or an outline
    (the user, 2026-12-08). */
 @media (prefers-color-scheme: light) {
@@ -347,7 +353,6 @@
 
   .info > .panel,
   .info > .venue-strip {
-    border-radius: 12px;
     background: var(--color-paper);
     box-shadow: none;
   }

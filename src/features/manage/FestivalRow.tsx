@@ -11,7 +11,7 @@ interface Props {
   active: boolean
   /** e.g. "직접 만든 것" for festivals typed into an older version. */
   tag?: string
-  /** Right edge: check, plus, or "보는 중". */
+  /** Right edge: check, plus, or the bin. */
   trailing: ReactNode
   /** Got new content since I last opened it: a red dot on its mark. */
   updated?: boolean
@@ -28,7 +28,7 @@ export function FestivalRow({ festival, today, active, tag, trailing, updated = 
   const mark = festivalMark(festival.id)
   const soon = dDay(festival, today)
   return (
-    <button type="button" className={`fest-row${active ? ' is-active' : ''}`} onClick={onPick}>
+    <button type="button" className={`fest-row${active ? ' is-active' : ''}`} aria-current={active || undefined} onClick={onPick}>
       <span className={`fest-mark${hasEnded(festival, today) ? ' fest-mark--ended' : ''}`} aria-hidden="true">
         {mark ? <img className="fest-mark__logo" src={mark} alt="" width="44" height="44" /> : <span className="fest-mark__initial">{nameInitial(festival.name)}</span>}
         {updated && <span className="new-dot new-dot--corner" />}

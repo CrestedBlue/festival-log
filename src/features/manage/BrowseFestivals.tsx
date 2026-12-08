@@ -79,7 +79,7 @@ export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: P
                     />
                     {/* the + looks as before, inside the row; only a tap on it adds (the row itself just opens it) */}
                     {!mine.has(festival.id) && (
-                      <button type="button" className="fest-add-hit" aria-label={`'${festival.name}' 내 페스티벌에 추가`} onClick={() => addFestival(festival)} />
+                      <button type="button" className="fest-row-hit" aria-label={`'${festival.name}' 내 페스티벌에 추가`} onClick={() => addFestival(festival)} />
                     )}
                   </li>
                 ))}
