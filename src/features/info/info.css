@@ -336,13 +336,19 @@
   background: var(--color-paper-deep);
 }
 
-/* By day the tab's boxes are drawn like the manage tab's rows: an outline instead of a shadow. Only the box — its title
-   and the speech bubbles inside stay (the user, 2026-12-08). */
+/* By day the tab is a grey page with white boxes, so each block stands apart without a shadow or an outline
+   (the user, 2026-12-08). */
 @media (prefers-color-scheme: light) {
+  .info {
+    gap: 10px;
+    padding-top: var(--space-3);
+    background: var(--color-paper-deep);
+  }
+
   .info > .panel,
   .info > .venue-strip {
-    border: 2px solid var(--color-line);
     border-radius: 12px;
+    background: var(--color-paper);
     box-shadow: none;
   }
 }
