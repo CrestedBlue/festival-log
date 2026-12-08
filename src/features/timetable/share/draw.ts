@@ -17,16 +17,15 @@ import {
 } from './layout'
 
 // The day theme (tokens.css) whatever the phone is set to: a shared picture looks the same to everyone.
-const PAPER = '#fbf6ea'
-const SURFACE = '#fffcf4'
-const INK = '#1b1d1a'
-const INK_SOFT = '#5f625a'
-const LINE = '#e3d9c5'
-const ON_ACCENT = '#fffaf0'
+const PAPER = '#ffffff'
+const SURFACE = '#f7f7f8'
+const INK = '#141416'
+const INK_SOFT = '#5d5d63'
+const LINE = '#e3e3e7'
+const ON_ACCENT = '#ffffff'
 
 const BODY_FONT = "'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif"
 const DISPLAY_FONT = "'Black Han Sans', 'Pretendard Variable', sans-serif"
-const SERIF_FONT = "Georgia, 'Times New Roman', AppleMyungjo, 'Noto Serif KR', serif"
 
 /** Sets you did not star fade back so your own route stands out; with nothing starred nothing fades. */
 const FADED_ALPHA = 0.4
@@ -46,8 +45,6 @@ export interface ShareImageInput {
   festival: Festival
   day: string
   favorites: ReadonlySet<string>
-  /** "GMF 2026" above the title, when the festival has one. */
-  eyebrow: string | null
   /** The festival's main color for the date; ink when it has none. */
   accent: string | null
   /** The festival's picture beside the title. */
@@ -115,23 +112,13 @@ function drawHeader(ctx: CanvasRenderingContext2D, input: ShareImageInput, width
   ctx.textBaseline = 'top'
   ctx.fillStyle = INK
 
-  if (input.eyebrow) {
-    // Letter-spaced by hand: canvas letterSpacing is not in every browser yet.
-    ctx.font = `700 30px ${SERIF_FONT}`
-    let x = PAD_X
-    for (const char of input.eyebrow) {
-      ctx.fillText(char, x, 52)
-      x += ctx.measureText(char).width + 9
-    }
-  }
-
   const title = input.festival.name
   const titleFit = fitLabel(title, { firstLineWidth: textWidth, lineWidth: textWidth, height: 80 }, measureWith(ctx, 400, DISPLAY_FONT), {
     sizes: TITLE_SIZES,
     reserve: 0,
   })
   ctx.font = `400 ${titleFit.size}px ${DISPLAY_FONT}`
-  ctx.fillText(titleFit.lines[0] ?? title, PAD_X, 100 + (64 - titleFit.size) / 2)
+  ctx.fillText(titleFit.lines[0] ?? title, PAD_X, 90 + (64 - titleFit.size) / 2)
 
   const venue = input.festival.venue.name.trim()
   const chipText = venue ? `${formatDayLabel(input.day)} · ${venue}` : formatDayLabel(input.day)
@@ -178,12 +165,12 @@ function drawStageHead(ctx: CanvasRenderingContext2D, stage: StageColumn) {
 
   const textX = x + 36
   const textW = w - 36 - 10
-  const fit = fitLabel(stage.name, { firstLineWidth: textW, lineWidth: textW, height: h - 12 }, measureWith(ctx, 700, SERIF_FONT), {
+  const fit = fitLabel(stage.name, { firstLineWidth: textW, lineWidth: textW, height: h - 12 }, measureWith(ctx, 700, BODY_FONT), {
     sizes: STAGE_NAME_SIZES,
     reserve: 0,
   })
   const lineH = lineHeightOf(fit.size)
-  ctx.font = `700 ${fit.size}px ${SERIF_FONT}`
+  ctx.font = `700 ${fit.size}px ${BODY_FONT}`
   ctx.fillStyle = INK
   ctx.textBaseline = 'top'
   const top = y + (h - fit.lines.length * lineH) / 2 + 2

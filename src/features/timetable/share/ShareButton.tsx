@@ -48,7 +48,6 @@ export function ShareButton({ festival, day, favorites, edition, accent, art }: 
         festival,
         day,
         favorites: new Set(favorites),
-        eyebrow: edition ? `${edition.series.toUpperCase()} ${edition.year}` : null,
         accent,
         art,
       })

@@ -1,13 +1,13 @@
 :root {
   color-scheme: light dark;
 
-  /* Daytime: cream poster paper + ink. Each festival adds its own main color (--festival-accent, shell.css). */
-  --color-paper: #fbf6ea;
-  --color-paper-deep: #efe8d6;
-  --color-surface: #fffcf4;
-  --color-ink: #1b1d1a;
-  --color-ink-soft: #5f625a;
-  --color-line: #e3d9c5;
+  /* Daytime: plain white + ink, so the festival's own color (--festival-accent, shell.css) is the only color of the page. */
+  --color-paper: #ffffff;
+  --color-paper-deep: #f1f1f3;
+  --color-surface: #f7f7f8;
+  --color-ink: #141416;
+  --color-ink-soft: #5d5d63;
+  --color-line: #e3e3e7;
   /* Now: the now line and the "공연 중" badge */
   --color-accent: #dc5534;
   --color-accent-ink: #ffffff;
@@ -23,8 +23,6 @@
   --font-display: 'Black Han Sans', 'Pretendard Variable', sans-serif;
   --font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
     'Noto Sans KR', sans-serif;
-  /* Stage names and the "GMF 2026" line: the system serif, no extra download */
-  --font-serif: Georgia, 'Times New Roman', AppleMyungjo, 'Noto Serif KR', serif;
 
   --text-xs: 0.75rem;
   --text-sm: 0.8125rem;

@@ -10,7 +10,7 @@
 }
 
 .app-shell[data-themed] {
-  --accent-on: #fffaf0;
+  --accent-on: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,18 +32,7 @@
 
 .app-header__text {
   grid-area: 1 / 1;
-  display: grid;
-  gap: 2px;
   min-width: 0;
-}
-
-.app-header__eyebrow {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: var(--text-xs);
-  letter-spacing: 0.32em;
-  color: var(--accent-text);
 }
 
 .app-header__title-row {
