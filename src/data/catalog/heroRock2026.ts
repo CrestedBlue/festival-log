@@ -24,7 +24,8 @@ export { HERO_ROCK_2026_ID }
  * Admin notices, summarised from the Melon Ticket page and the Instagram posts (2026). The entry and show times come
  * from the entry guide post (2026-11-28: instagram.com/p/DgReepsmGNQ), the line-up change from instagram.com/p/DgRdCOlJ_xD;
  * the food, locker, beer-booth and directions blocks from the 2026-12-08 posts (instagram.com/p/DgrLTshGPWh, DgrL7gXmC9r,
- * DgrOsLcGKlV, DgrY_d_GB1i).
+ * DgrOsLcGKlV, DgrY_d_GB1i); the goods block and the F&B zone moving indoors from the 2026-12-10 posts
+ * (instagram.com/p/DgwyTvfGArD, DgwyE3RmKwA, DgwxzN8JlRF).
  */
 export const HERO_ROCK_2026_NOTICES: readonly string[] = [
   // one notice, one line per point (the user, 2026-12-03)
@@ -54,8 +55,24 @@ export const HERO_ROCK_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '1인 **4매**까지 · 매진 뒤엔 **취소표**만 구매 가능',
     '관람 당일·취소 마감 뒤 **취소·환불 불가**',
   ]),
+  noticeBlock('goods', '굿즈', [
+    '**굿즈** 오피셜 MD 부스는 **FOH 뒤편**',
+    '재고는 **일자별** 운영 · 조기 품절·마감 가능',
+    'LACUNA COIL·MARTY FRIEDMAN MD는 **금·토** 판매 예정',
+    '**사전구매** Berriz 앱 · **12/10(목) 18:00 – 12/16(수) 23:59**',
+    '현장 수령 금 **11:00–17:00** · 토·일 **10:00–17:00**',
+    '**선택한 수령일**의 예약 시간에만 수령 가능',
+    '**페스티벌 티켓** 소지자만 수령 가능',
+    '앱에서 직접 **QR코드** 제시 · **캡처본 사용 제한**',
+    '미수령 주문은 다음 날 **자동 취소·전액 환불**',
+    '**단순 변심** 교환·환불 불가',
+    '불량품은 **수령 당일** MD 부스에서만 교환·환불 가능',
+    '불량 교환 시 **구매 내역·언박싱 영상** 지참',
+  ]),
   noticeBlock('food', '음식', [
-    '**음식** 야외 **포장마차존** · 실내 **F&B존**',
+    '**음식** 실내공연장 안 **F&B존**',
+    '야외 **포장마차존**은 행정 방침에 따라 **실내 운영**으로 변경',
+    'F&B 메뉴 일부 조정 가능 · 확정 후 공지',
     '**카드·현금** 결제 모두 가능',
     '맥주는 **주류부스** 판매 · 행사장 안 **문베어 부스** 운영',
     '주류 구매는 **성인인증 손목밴드** 착용 시 가능',
