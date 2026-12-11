@@ -16,4 +16,6 @@ export interface NoticeBlock {
   width: number
   height: number
   lines: readonly string[]
+  /** Booking only: the day sales open, YYYY-MM-DD. Once it has passed (or with none) the block goes to the bottom. */
+  opens?: string
 }

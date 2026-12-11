@@ -30,6 +30,19 @@ describe('notice blocks', () => {
     expect(shuffled[0]?.id).toBe('access')
   })
 
+  test('keeps booking up top until its opening day has passed, then puts it at the very bottom', () => {
+    const blocks = [
+      noticeBlock('access', '배리어프리', ['**배리어프리** x']),
+      noticeBlock('booking', '예매', ['**예매** x'], '2026-10-28'),
+      noticeBlock('food', '음식', ['**음식** x']),
+      noticeBlock('entry', '입장', ['**입장** x']),
+    ]
+    const ids = (today: string) => orderNoticeBlocks(blocks, today).map((b) => b.id)
+
+    expect(ids('2026-10-28')).toEqual(['entry', 'booking', 'food', 'access'])
+    expect(ids('2026-10-29')).toEqual(['entry', 'food', 'access', 'booking'])
+  })
+
   test('every festival with notices has them as blocks, in the format', () => {
     for (const entry of CATALOG) {
       const blocks = resolveFestival(makeUserData(), entry.id)?.noticeBlocks ?? []
@@ -42,8 +55,10 @@ describe('notice blocks', () => {
       const ids = blocks.map((b) => b.id)
       // the topic is the block's key on screen, so one topic a festival
       expect(new Set(ids).size, `${entry.key} repeats a topic`).toBe(ids.length)
-      const tail = ids.filter((id) => ['rules', 'medical', 'access'].includes(id))
-      expect(ids.slice(ids.length - tail.length), entry.key).toEqual(tail)
+      // a booking block past its opening day sits below even these
+      const rest = ids.at(-1) === 'booking' ? ids.slice(0, -1) : ids
+      const tail = rest.filter((id) => ['rules', 'medical', 'access'].includes(id))
+      expect(rest.slice(rest.length - tail.length), entry.key).toEqual(tail)
       for (const block of blocks) {
         expect(block.lines[0]?.startsWith(`**${block.title}**`), `${entry.key} ${block.id}`).toBe(true)
         expect(block.lines.length, `${entry.key} ${block.id}`).toBeLessThanOrEqual(12)

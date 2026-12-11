@@ -42,7 +42,8 @@ export type NoticeTopic = keyof typeof NOTICE_ART
 
 /**
  * The order of the blocks on the info tab, whatever order a festival lists them in (the user, 2026-11-26): entry always
- * first; what is not allowed, the medical booth and barrier-free always last, in that order; the rest in between.
+ * first; what is not allowed, the medical booth and barrier-free last, in that order; the rest in between. Booking
+ * moves below them all once its opening day has passed (the user, 2026-12-11).
  */
 export const NOTICE_TOPIC_ORDER: readonly NoticeTopic[] = [
   'entry',
@@ -60,17 +61,22 @@ export const NOTICE_TOPIC_ORDER: readonly NoticeTopic[] = [
   'access',
 ]
 
-const rank = (block: NoticeBlock) => {
+const rank = (block: NoticeBlock, today: string) => {
+  if (block.id === 'booking' && !(block.opens && block.opens >= today)) return NOTICE_TOPIC_ORDER.length
   const index = NOTICE_TOPIC_ORDER.indexOf(block.id as NoticeTopic)
   return index === -1 ? NOTICE_TOPIC_ORDER.indexOf('lostfound') + 0.5 : index
 }
 
 /** The blocks in NOTICE_TOPIC_ORDER (a new copy; blocks of one topic keep their order). */
-export function orderNoticeBlocks(blocks: readonly NoticeBlock[]): readonly NoticeBlock[] {
-  return [...blocks].sort((a, b) => rank(a) - rank(b))
+export function orderNoticeBlocks(
+  blocks: readonly NoticeBlock[],
+  // the device's own date as YYYY-MM-DD (the Swedish format is that)
+  today: string = new Date().toLocaleDateString('sv'),
+): readonly NoticeBlock[] {
+  return [...blocks].sort((a, b) => rank(a, today) - rank(b, today))
 }
 
 /** A block on a topic: its picture and color are the topic's; the first line opens with the title in bold. */
-export function noticeBlock(topic: NoticeTopic, title: string, lines: readonly string[]): NoticeBlock {
-  return { id: topic, title, ...NOTICE_ART[topic], lines }
+export function noticeBlock(topic: NoticeTopic, title: string, lines: readonly string[], opens?: string): NoticeBlock {
+  return { id: topic, title, ...NOTICE_ART[topic], lines, opens }
 }
