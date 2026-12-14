@@ -25,7 +25,8 @@ export { HERO_ROCK_2026_ID }
  * from the entry guide post (2026-11-28: instagram.com/p/DgReepsmGNQ), the line-up change from instagram.com/p/DgRdCOlJ_xD;
  * the food, locker, beer-booth and directions blocks from the 2026-12-08 posts (instagram.com/p/DgrLTshGPWh, DgrL7gXmC9r,
  * DgrOsLcGKlV, DgrY_d_GB1i); the goods block and the F&B zone moving indoors from the 2026-12-10 posts
- * (instagram.com/p/DgwyTvfGArD, DgwyE3RmKwA, DgwxzN8JlRF).
+ * (instagram.com/p/DgwyTvfGArD, DgwyE3RmKwA, DgwxzN8JlRF); the flag and slam blocks from the 2026-12-14 post
+ * (instagram.com/p/Dg63GYKp5TJ).
  */
 export const HERO_ROCK_2026_NOTICES: readonly string[] = [
   // one notice, one line per point (the user, 2026-12-03)
@@ -50,6 +51,12 @@ export const HERO_ROCK_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '1인 **4매**까지 · 매진 뒤엔 **취소표**만 구매 가능',
     '관람 당일·취소 마감 뒤 **취소·환불 불가**',
   ], '2026-10-28'),
+  noticeBlock('stage', '깃발러 이벤트', [
+    '**깃발러 이벤트** 입장 때 깃발 제시하면 **생수 교환권** 증정',
+    '교환권 수령은 **티켓존 초대권 부스** · 1인 **1매**',
+    '생수 교환은 공연장 안 **워터바**',
+    '**깃발 보관함** FOH 왼편·오른편, 로비 게이트 인근',
+  ]),
   noticeBlock('goods', '굿즈', [
     '**굿즈** 오피셜 MD 부스는 **FOH 뒤편**',
     '재고는 **일자별** 운영 · 조기 품절·마감 가능',
@@ -90,6 +97,16 @@ export const HERO_ROCK_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '더샵퍼스트월드(서문) 순환43·6-1·9·303-1·1301·4402·M6724',
     '교통 혼잡 예상, **대중교통** 권장',
     '주차·도로 사정으로 입장이 늦어도 **당일 환불 불가**',
+  ]),
+  noticeBlock('rules', '깃발·슬램', [
+    '**깃발·슬램** 타인에게 위험하지 않은 크기의 **깃발**만 반입 가능',
+    '깃발은 타인의 **시야**를 가리지 않게 사용',
+    '촬영·연출 방해, 혐오감 주는 그림·문구는 **제재 가능**',
+    '**슬램**은 **스탠딩 구역** 안에서 허용',
+    '과도한 밀치기·뛰어넘기·위험한 행동 **금지**',
+    '어린이·고령자·임산부 등 **보호 대상** 주변은 참여 자제',
+    '공연장 장비·조명·구조물 **손대기 금지**',
+    '개인 소지품 **분실**, 신체 접촉 **부상** 주의',
   ]),
 ]
 
