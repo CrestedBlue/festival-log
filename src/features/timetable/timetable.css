@@ -205,12 +205,6 @@
   font-weight: 700;
 }
 
-.share-sheet__hint {
-  margin: 0;
-  color: var(--color-ink-soft);
-  font-size: var(--text-xs);
-}
-
 .timetable__empty {
   margin: var(--space-5) var(--space-4);
   color: var(--color-ink-soft);

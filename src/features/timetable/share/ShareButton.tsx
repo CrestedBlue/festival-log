@@ -123,11 +123,6 @@ export function ShareButton({ festival, day, favorites, edition, accent, art }: 
                   공유하지 못했어요. 이미지 저장으로 받아 주세요.
                 </p>
               )}
-              <p className="share-sheet__hint">
-                {canShare
-                  ? '카카오톡·인스타그램은 공유하기에서 골라요. 이미지를 길게 눌러 저장할 수도 있어요.'
-                  : '이미지를 저장해서 카카오톡·인스타그램에 올려 주세요. 휴대폰에서는 이미지를 길게 눌러도 저장돼요.'}
-              </p>
             </>
           )}
         </div>
