@@ -122,7 +122,6 @@ describe('seriesMapFor', () => {
 
   // festivals with no venue map yet: the big area map alone, with the venue and the stations as the map's own icons
   test.each([
-    [HERO_ROCK_SERIES, ['인천대입구역', '센트럴파크역', '지식정보단지역']],
     [THE_GLOW_SERIES, ['킨텍스역', '대화역']],
   ])('returns the big area map of %s with its venue and stations', (series, stations) => {
     const map = seriesMapFor(series)
@@ -153,6 +152,15 @@ describe('seriesMapFor', () => {
     for (const stage of stages) expect(map && isInsideBounds(stage, map.initialView), stage.text).toBe(true)
     expect(map?.labels.filter((l) => l.kind === 'place').map((l) => l.text)).toEqual(['6홀', '7A홀', '7B홀', '8홀', '10A홀', '9홀'])
     expect(map?.attribution).toContain('카운트다운 판타지 2026-2027 페스티벌 맵')
+  })
+
+  test('gives Hero Rock its halls from its festival map: the venue map over the Songdo area, its two stages named', () => {
+    const map = expectZoneMap(HERO_ROCK_SERIES, 2)
+    expect(map?.labels.filter((l) => l.kind === 'station').map((l) => l.text)).toEqual(['인천대입구역', '센트럴파크역', '지식정보단지역'])
+    const stages = map?.labels.filter((l) => l.kind === 'stage') ?? []
+    expect(stages.map((l) => [l.text, l.stage])).toEqual([['CONDITION', 'condition'], ['MOONBEAR', 'moonbear']])
+    for (const stage of stages) expect(map && isInsideBounds(stage, map.initialView), stage.text).toBe(true)
+    expect(map?.attribution).toContain('2026 히어로 락 페스티벌 맵')
   })
 
   test('gives WONDERLIVET its halls from its festival map: the venue map over the KINTEX area, its two stages named', () => {

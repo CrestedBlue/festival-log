@@ -1,5 +1,5 @@
 {
-  "attribution": "지도: 2026 히어로 락 페스티벌 공지 장소(송도컨벤시아)를 표시함 · 지형: © OpenStreetMap 기여자",
+  "attribution": "지도: 2026 히어로 락 페스티벌 맵을 송도컨벤시아 전시장에 맞춰 다시 그림 · 지형: © OpenStreetMap 기여자",
   "background": "#f3e9ce",
   "maxZoom": 19.5,
   "fillOnOpen": false,
@@ -16,12 +16,12 @@
   ],
   "initialView": [
     [
-      37.385317,
-      126.63862
+      37.386979,
+      126.644251
     ],
     [
-      37.392793,
-      126.655147
+      37.390573,
+      126.649225
     ]
   ],
   "layers": [
@@ -37,10 +37,22 @@
           126.654652
         ]
       ]
+    },
+    {
+      "file": "layer1.svg",
+      "bounds": [
+        [
+          37.386979,
+          126.644251
+        ],
+        [
+          37.390573,
+          126.649225
+        ]
+      ]
     }
   ],
   "icons": {
-    "venue": "icons/venue.svg",
     "bus": "icons/bus.svg",
     "station-incheonUniv": "icons/station-incheonUniv.svg",
     "station-centralPark": "icons/station-centralPark.svg",
@@ -1132,116 +1144,167 @@
       "minZoom": 16.5,
       "lat": 37.392905,
       "lng": 126.649812
+    },
+    {
+      "text": "로비 휴식공간",
+      "kind": "zone",
+      "colour": "#3a4a80",
+      "minZoom": 16.5,
+      "lat": 37.389329,
+      "lng": 126.647166
+    },
+    {
+      "text": "푸드&휴식공간",
+      "kind": "zone",
+      "colour": "#3a4a80",
+      "minZoom": 16.5,
+      "lat": 37.388991,
+      "lng": 126.646717
+    },
+    {
+      "text": "히어로 휴식공간",
+      "kind": "zone",
+      "colour": "#3a4a80",
+      "minZoom": 16.5,
+      "lat": 37.389614,
+      "lng": 126.64613
+    },
+    {
+      "text": "F&B",
+      "kind": "zone",
+      "colour": "#b98f4e",
+      "minZoom": 16.5,
+      "lat": 37.389077,
+      "lng": 126.646481
+    },
+    {
+      "text": "FOH",
+      "kind": "zone",
+      "colour": "#0d1128",
+      "minZoom": 16.5,
+      "lat": 37.388784,
+      "lng": 126.646964
+    },
+    {
+      "text": "CONDITION",
+      "kind": "stage",
+      "stage": "condition",
+      "colour": "#2f6fb5",
+      "minZoom": 15.3,
+      "lat": 37.38868,
+      "lng": 126.647576
+    },
+    {
+      "text": "MOONBEAR",
+      "kind": "stage",
+      "stage": "moonbear",
+      "colour": "#c25a78",
+      "minZoom": 15.3,
+      "lat": 37.388377,
+      "lng": 126.64729
     }
   ],
   "marks": [
     {
       "id": 1,
-      "kind": "venue",
-      "zone": "",
-      "lat": 37.389055,
-      "lng": 126.646883
-    },
-    {
-      "id": 2,
       "kind": "station-incheonUniv",
       "zone": "",
       "lat": 37.386117,
       "lng": 126.63942
     },
     {
-      "id": 3,
+      "id": 2,
       "kind": "station-centralPark",
       "zone": "",
       "lat": 37.393454,
       "lng": 126.634468
     },
     {
-      "id": 4,
+      "id": 3,
       "kind": "station-knowledgeInfo",
       "zone": "",
       "lat": 37.378291,
       "lng": 126.645438
     },
     {
-      "id": 5,
+      "id": 4,
       "kind": "exit-1",
       "zone": "incheonUniv",
       "lat": 37.385195,
       "lng": 126.639032
     },
     {
-      "id": 6,
+      "id": 5,
       "kind": "exit-2",
       "zone": "incheonUniv",
       "lat": 37.385621,
       "lng": 126.638776
     },
     {
-      "id": 7,
+      "id": 6,
       "kind": "exit-3",
       "zone": "incheonUniv",
       "lat": 37.386424,
       "lng": 126.637028
     },
     {
-      "id": 8,
+      "id": 7,
       "kind": "exit-4",
       "zone": "incheonUniv",
       "lat": 37.386899,
       "lng": 126.639884
     },
     {
-      "id": 9,
+      "id": 8,
       "kind": "exit-5",
       "zone": "incheonUniv",
       "lat": 37.385545,
       "lng": 126.640248
     },
     {
-      "id": 10,
+      "id": 9,
       "kind": "exit-1",
       "zone": "centralPark",
       "lat": 37.393054,
       "lng": 126.634102
     },
     {
-      "id": 11,
+      "id": 10,
       "kind": "exit-2",
       "zone": "centralPark",
       "lat": 37.393445,
       "lng": 126.633481
     },
     {
-      "id": 12,
+      "id": 11,
       "kind": "exit-3",
       "zone": "centralPark",
       "lat": 37.393397,
       "lng": 126.634971
     },
     {
-      "id": 13,
+      "id": 12,
       "kind": "exit-4",
       "zone": "centralPark",
       "lat": 37.3934,
       "lng": 126.634946
     },
     {
-      "id": 14,
+      "id": 13,
       "kind": "exit-2",
       "zone": "knowledgeInfo",
       "lat": 37.378309,
       "lng": 126.644982
     },
     {
-      "id": 15,
+      "id": 14,
       "kind": "exit-3",
       "zone": "knowledgeInfo",
       "lat": 37.378493,
       "lng": 126.645592
     },
     {
-      "id": 16,
+      "id": 15,
       "kind": "exit-4",
       "zone": "knowledgeInfo",
       "lat": 37.378216,

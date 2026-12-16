@@ -5,7 +5,7 @@ import { SJF } from './series/sjf'
 /**
  * 서울재즈페스티벌 2027 (The 19th Seoul Jazz Festival 2027, 2027-05-21 – 05-23, Olympic Park, Seoul).
  * Source: the official Instagram post "제19회 서울재즈페스티벌 2027 개최 확정" of 2026-12-14
- * (instagram.com/seouljazzfestival/p/Dg9A0aFwvve/). Made with the timetable and map tabs closed: no line-up,
+ * (instagram.com/seouljazzfestival/p/Dg9A0aFwvve/); blind tickets from the post of 2026-12-15 (…/p/Dg_m6cvkcCp/). Made with the timetable and map tabs closed: no line-up,
  * timetable or map yet. The venue and its map pins belong to the festival, not the year: see series/sjf.ts.
  */
 export { SJF_2027_ID }
@@ -13,7 +13,8 @@ export { SJF_2027_ID }
 /** Admin notices (2027): only the dates and venue are out. */
 export const SJF_2027_NOTICES: readonly string[] = [
   '2027년 5월 21일(금)–23일(일) 개최 확정\n올림픽공원',
-  '라인업·티켓·타임테이블·행사장 지도 발표 전\n나오는 대로 반영',
+  '블라인드 티켓 **12/23(수) 12:00** 멜론티켓 오픈\n3일권 **390,000원** · 한 ID당 **2매** 제한\n예매 기간 **12/23(수) 12:00 – 12/29(화) 23:59**\n**한정 수량**, 조기 매진 가능',
+  '라인업·타임테이블·행사장 지도 발표 전\n나오는 대로 반영',
 ]
 
 export function createSjf2027(): Festival {

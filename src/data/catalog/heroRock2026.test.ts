@@ -2,7 +2,6 @@ import { describe, expect, test } from 'vitest'
 import { FestivalSchema } from '../schema'
 import { HERO_ROCK_2026_ID, HERO_ROCK_SERIES } from './ids'
 import { HERO_ROCK_2026_LINEUP, HERO_ROCK_2026_NOTICE_BLOCKS, HERO_ROCK_2026_NOTICES, createHeroRock2026 } from './heroRock2026'
-import { festivalMapFor } from './index'
 
 describe('createHeroRock2026', () => {
   const festival = createHeroRock2026()
@@ -39,17 +38,15 @@ describe('createHeroRock2026', () => {
     for (const p of festival.performances) expect(final).toContain(p.artist)
   })
 
-  test('pins only what is announced: the venue, and the stations near it as one row, drawn as the map\'s icons', () => {
-    expect(festival.pins.filter((p) => !p.group?.endsWith(' 출구')).map((p) => [p.name, p.group ?? null])).toEqual([
-      ['송도컨벤시아', null],
-      ['인천대입구역 (인천 1호선)', '가까운 역'],
-      ['센트럴파크역 (인천 1호선)', '가까운 역'],
-      ['지식정보단지역 (인천 1호선)', '가까운 역'],
+  test('pins the places of the official festival map, and the stations near the venue as one row', () => {
+    const names = festival.pins.map((p) => p.name)
+    for (const name of ['티켓존', '입장 게이트', '물품보관소', '의료부스', '워터바']) expect(names).toContain(name)
+    expect(festival.pins.filter((p) => p.group === '가까운 역').map((p) => p.name)).toEqual([
+      '인천대입구역 (인천 1호선)', '센트럴파크역 (인천 1호선)', '지식정보단지역 (인천 1호선)',
     ])
     expect(festival.pins.every((p) => p.detail)).toBe(true)
-    const map = festivalMapFor(HERO_ROCK_2026_ID)
-    expect(festival.pins.every((p) => p.mapIcon && map?.icons[p.mapIcon])).toBe(true)
     expect(festival.pins.every((p) => p.id.startsWith(`${HERO_ROCK_SERIES}-`))).toBe(true)
+    expect(new Set(festival.pins.map((p) => p.id)).size).toBe(festival.pins.length)
   })
 
   test('pins every numbered exit of the stations (OpenStreetMap), one list row per station', () => {

@@ -26,7 +26,8 @@ export { HERO_ROCK_2026_ID }
  * the food, locker, beer-booth and directions blocks from the 2026-12-08 posts (instagram.com/p/DgrLTshGPWh, DgrL7gXmC9r,
  * DgrOsLcGKlV, DgrY_d_GB1i); the goods block and the F&B zone moving indoors from the 2026-12-10 posts
  * (instagram.com/p/DgwyTvfGArD, DgwyE3RmKwA, DgwxzN8JlRF); the flag and slam blocks from the 2026-12-14 post
- * (instagram.com/p/Dg63GYKp5TJ).
+ * (instagram.com/p/Dg63GYKp5TJ); the on-site
+ * sale, the rest areas and the artist zone from the 2026-12-15 posts (instagram.com/p/Dg9ZYvDpvSX, Dg9a-OOpd7f).
  */
 export const HERO_ROCK_2026_NOTICES: readonly string[] = [
   // one notice, one line per point (the user, 2026-12-03)
@@ -50,6 +51,8 @@ export const HERO_ROCK_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '2일권은 금토·토일·금일',
     '1인 **4매**까지 · 매진 뒤엔 **취소표**만 구매 가능',
     '관람 당일·취소 마감 뒤 **취소·환불 불가**',
+    '**현장 판매** 티켓존 현장판매부스 · 티켓 오픈 **30분 뒤**부터',
+    '현장가 3일권 **139,000원** · 2일권 **129,000원** · 1일권 **88,000원**',
   ], '2026-10-28'),
   noticeBlock('stage', '깃발러 이벤트', [
     '**깃발러 이벤트** 입장 때 깃발 제시하면 **생수 교환권** 증정',
@@ -68,8 +71,14 @@ export const HERO_ROCK_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '앱에서 직접 **QR코드** 제시 · **캡처본 사용 제한**',
     '미수령 주문은 다음 날 **자동 취소·전액 환불**',
     '**단순 변심** 교환·환불 불가',
-    '불량품은 **수령 당일** MD 부스에서만 교환·환불 가능',
-    '불량 교환 시 **구매 내역·언박싱 영상** 지참',
+    '**HERO 아티스트존** 아티스트별 MD·프로그램, 운영 여부 상이',
+    '불량품은 **수령 당일** MD 부스 · **구매 내역·언박싱 영상** 지참',
+  ]),
+  noticeBlock('picnic', '휴식 공간', [
+    '**휴식 공간** 로비·히어로 휴식공간, 푸드&휴식공간',
+    '**로비 휴식공간** 음식물 섭취 **불가** · 음료 반입 가능',
+    '**히어로 휴식공간** 스크린으로 공연 관람',
+    '**히어로 휴식공간** 음식물·음료 반입 **불가** · 생수만 반입 가능',
   ]),
   noticeBlock('food', '음식', [
     '**음식** 실내공연장 안 **F&B존**',

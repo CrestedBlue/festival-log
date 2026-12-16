@@ -125,7 +125,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     noticeBlocks: HERO_ROCK_2026_NOTICE_BLOCKS,
     lineup: HERO_ROCK_2026_LINEUP,
     tickets: HERO_ROCK_2026_TICKETS,
-    updatedAt: '2026-12-15',
+    updatedAt: '2026-12-17',
   },
   {
     id: PENTAPORT_2026_ID,
@@ -211,7 +211,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     noticeBlocks: CDF_2026_NOTICE_BLOCKS,
     lineup: CDF_2026_LINEUP,
     tickets: CDF_2026_TICKETS,
-    updatedAt: '2026-12-11',
+    updatedAt: '2026-12-17',
   },
   {
     id: BML_2026_ID,
@@ -236,7 +236,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     tickets: [],
     // only the dates and venue are out (COLLECT.md: a new edition opens these when the line-up / this year's map come in)
     closedTabs: ['timetable', 'map'],
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-17',
   },
   {
     id: SJF_2026_ID,
