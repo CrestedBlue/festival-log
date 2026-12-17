@@ -105,7 +105,7 @@ export function TimetableGrid({ stages, performances, favorites, moment, onToggl
         {nowInRange && moment && (
           <div className="tt-now" style={{ top: nowTop }} aria-label={`현재 시각 ${formatClock(moment.minutes)}`}>
             <span className="tt-now__label">
-              <strong>{formatClock(moment.minutes)}</strong>지금
+              <strong>{formatClock(moment.minutes)}</strong>
             </span>
           </div>
         )}

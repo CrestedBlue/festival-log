@@ -477,7 +477,7 @@
   float: none;
 }
 
-/* Now: a line across the stages with a dot at each end, the time and "지금" in the hours gutter. */
+/* Now: a line across the stages with a dot at each end, the time in the hours gutter. */
 .tt-now {
   position: absolute;
   left: 0;
