@@ -1,4 +1,4 @@
-import { BML_SERIES, BUSAN_ROCK_SERIES, CDF_SERIES, GRAND_MINT_SERIES, HERO_ROCK_SERIES, JUMF_SERIES, LETS_ROCK_SERIES, MISTLETOE_SERIES, PENTAPORT_SERIES, SJF_SERIES, THE_GLOW_SERIES, WONDERLIVET_SERIES } from '../../data/catalog/ids'
+import { BML_SERIES, BUSAN_ROCK_SERIES, CDF_SERIES, GRAND_MINT_SERIES, HERO_ROCK_SERIES, JUMF_SERIES, LETS_ROCK_SERIES, MISTLETOE_SERIES, OUF_SERIES, PENTAPORT_SERIES, SJF_SERIES, THE_GLOW_SERIES, WONDERLIVET_SERIES } from '../../data/catalog/ids'
 import { isInsideBounds, type LatLng, type LatLngBounds } from '../../lib/geo'
 import bmlMeta from '../../assets/maps/bml.json'
 import busanRockMeta from '../../assets/maps/busanrock.json'
@@ -7,6 +7,7 @@ import heroRockMeta from '../../assets/maps/herorock.json'
 import kintexMeta from '../../assets/maps/kintex.json'
 import cdfMeta from '../../assets/maps/cdf.json'
 import mistletoeMeta from '../../assets/maps/mistletoe.json'
+import oufMeta from '../../assets/maps/ouf.json'
 import jumfMeta from '../../assets/maps/jumf.json'
 import letsRockMeta from '../../assets/maps/letsrock.json'
 import pentaportMeta from '../../assets/maps/pentaport.json'
@@ -254,6 +255,8 @@ const MAPS: Record<string, FestivalMap> = {
   [THE_GLOW_SERIES]: kintexFor('더 글로우'),
   // 201P in Sinchon: the big area map alone (scripts/map/layers/mistletoe/), a club gig having no site map.
   [MISTLETOE_SERIES]: withImages(parseMapMeta(mistletoeMeta), filesOf('mistletoe')),
+  // Paradise City on Yeongjong island: the big area map alone (scripts/map/layers/ouf/), one stage and no site map.
+  [OUF_SERIES]: withImages(parseMapMeta(oufMeta), filesOf('ouf')),
 }
 
 /** The map of a festival code; use festivalMapFor (data/catalog) to go from a festival id. */

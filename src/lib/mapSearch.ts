@@ -23,6 +23,8 @@ export function venueWithoutHalls(venueName: string): string {
  * was read off the services' own search results on 2026-12-03 and opened to check it is the venue.
  */
 const PLACE_IDS: Readonly<Record<string, { naver: string; kakao: string }>> = {
+  // the resort's own page (Naver files it under accommodation, Kakao as 파라다이스시티호텔 at the same address)
+  파라다이스시티: { naver: '304210835', kakao: '527592042' },
   난지한강공원: { naver: '13416975', kakao: '8126938' },
   문화비축기지: { naver: '701718829', kakao: '27459153' },
   삼락생태공원: { naver: '31927837', kakao: '7921318' },

@@ -12,6 +12,7 @@ import { HERO_ROCK_2026_LINEUP, HERO_ROCK_2026_NOTICE_BLOCKS, HERO_ROCK_2026_NOT
 import { JUMF_2026_NOTICE_BLOCKS, JUMF_2026_NOTICES, JUMF_2026_TICKETS, createJumf2026 } from './jumf2026'
 import { LETS_ROCK_2026_NOTICE_BLOCKS, LETS_ROCK_2026_NOTICES, LETS_ROCK_2026_TICKETS, createLetsRock2026 } from './letsRock2026'
 import { MISTLETOE_2026_NOTICE_BLOCKS, MISTLETOE_2026_NOTICES, MISTLETOE_2026_TICKETS, createMistletoe2026 } from './mistletoe2026'
+import { OUF_2026_NOTICE_BLOCKS, OUF_2026_NOTICES, OUF_2026_TICKETS, createOuf2026 } from './ouf2026'
 import { PENTAPORT_2025_NOTICES, createPentaport2025 } from './pentaport2025'
 import { PENTAPORT_2025_NOTICE_BLOCKS } from './pentaportNoticeBlocks'
 import { PENTAPORT_2026_NOTICE_BLOCKS, PENTAPORT_2026_NOTICES, createPentaport2026 } from './pentaport2026'
@@ -50,6 +51,9 @@ import {
   MISTLETOE_2026_ID,
   MISTLETOE_2026_KEY,
   MISTLETOE_SERIES,
+  OUF_2026_ID,
+  OUF_2026_KEY,
+  OUF_SERIES,
   PENTAPORT_2026_ID,
   PENTAPORT_2026_KEY,
   PENTAPORT_2025_ID,
@@ -200,6 +204,18 @@ export const CATALOG: readonly CatalogEntry[] = [
     lineup: [],
     tickets: MISTLETOE_2026_TICKETS,
     updatedAt: '2026-11-27',
+  },
+  {
+    id: OUF_2026_ID,
+    legacyIds: [],
+    series: OUF_SERIES,
+    key: OUF_2026_KEY,
+    create: createOuf2026,
+    notices: OUF_2026_NOTICES,
+    noticeBlocks: OUF_2026_NOTICE_BLOCKS,
+    lineup: [],
+    tickets: OUF_2026_TICKETS,
+    updatedAt: '2026-12-18',
   },
   {
     id: CDF_2026_ID,

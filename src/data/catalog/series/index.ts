@@ -6,6 +6,7 @@ import { HERO_ROCK } from './heroRock'
 import { JUMF } from './jumf'
 import { LETS_ROCK } from './letsRock'
 import { MISTLETOE } from './mistletoe'
+import { OUF } from './ouf'
 import { PENTAPORT } from './pentaport'
 import { SJF } from './sjf'
 import { THE_GLOW } from './theGlow'
@@ -28,4 +29,5 @@ export const SERIES: Readonly<Record<string, FestivalSeries>> = {
   [BUSAN_ROCK.code]: BUSAN_ROCK,
   [THE_GLOW.code]: THE_GLOW,
   [MISTLETOE.code]: MISTLETOE,
+  [OUF.code]: OUF,
 }

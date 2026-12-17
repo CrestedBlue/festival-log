@@ -10,15 +10,6 @@
 - [ ] 여백 값을 8·16·24 로 모을지 — 지금 6·10·14·5·7px 가 약 50곳, 토큰은 4·12·36 도 있다. 화면 모양이 바뀌니 이미지로 먼저 보고 정한다
 - [ ] 지도 확대·축소 버튼(30px)을 44~48px 로 키울지
 
-### 원유니버스페스티벌(OUF) 2026 추가 — 진행 중 (사용자 요청 2026-12-17, 12/18 06:00 재개 예약)
-
-- [ ] **이어서 만들 것**: 시리즈 `ouf` + 회차 `ouf2026`(id `7957bba2-ac5b-4779-b303-98036ab6eb92`, 키 `ouf2026`)을 `ids.ts`·`series/ouf.ts`·`series/index.ts`·`ouf2026.ts`(+테스트)·`index.ts` `CATALOG`·`src/features/map/festivalMaps.ts` 에 등록. 되어 있는 것: 제목 그림 `src/assets/art/ouf.webp`, 마크 `src/assets/mark/ouf.webp`(`scripts/art/build-ouf.mjs`, `build-marks.mjs` 에 `ouf` 추가), 원본 로고 `art-src/ouf/logo-site.png`, OSM `map-src/ouf/osm.json`(영종도 126.440–126.470E, 37.428–37.455N)
-- [ ] **지도**: `scripts/map/layers/mistletoe/` 를 본떠 `scripts/map/layers/ouf/`(큰 지도만). 행사장 = OSM 리조트 `491925563`(파라다이스시티, 가운데 약 37.4373N 126.4560E), 역 = 파라다이스시티역(자기부상철도, 출구 1·2, 약 37.4373N 126.4596E, 선로 이름 `인천공항 자기부상철도` — `lib/station.mjs` 의 `TRACKS` 에 `monorail` 추가 필요)·인천공항1터미널역(공항철도, 출구 1·2·3, 약 37.447N 126.453E, 선로 `인천국제공항선`). 건물 이름표 후보: 인천국제공항 제1여객터미널(relation 3917466)·그랜드 하얏트 인천(447703436). `PLACE_IDS`(`src/lib/mapSearch.ts`)에 네이버·카카오 장소 번호 추가(테스트가 잡음)
-- [ ] **타임테이블**(공식 인스타 2026-07-18 글 instagram.com/p/Da9WXOKgUO6, 무대 하나 `ONE UNIVERSE STAGE`, 입장 부스 11:00·게이트 12:00): 7/25(토) ANNOYINGBOX 12:15-12:45 · RESCENE 12:45-13:15 · DAYANGSUNG 13:15-13:45 · LATENCY 13:45-14:15 · BYE BYE BADMAN 14:15-14:45 · CHA CHA & THE COUSINS 14:45-15:15 · YOUNG DAN(回春丹) 15:15-15:45 · HYPNOSIS THERAPY 15:45-16:15 · EFFIE 16:15-16:45 · IDIOTAPE 16:50-17:30 · WE DEM BOYZ(Peaches Time, 시각 미표기 → 17:30-17:50 대략, id 에 `-event-`) · THE ROSE(adidas Time) 17:50-18:30 · PENDULUM LIVE 18:35-19:35 · ¥ØU$UK€ ¥UK1MAT$U 19:40-20:40 · my bloody valentine 20:45-22:00. 7/26(일) WAH WAH WAH 12:15-12:45 · 87DANCE 12:45-13:15 · GONGWON 13:15-13:45 · SNAKE CHICKEN SOUP 13:45-14:15 · 1300 14:15-14:45 · MOYO 14:45-15:30 · CAR, THE GARDEN 15:30-16:10 · JAGWAR TWIN 16:15-16:55 · CRYING NUT 17:00-17:45 · JOEY VALENCE & BRAE 17:55-18:40 · AKMU(adidas Time) 18:45-19:35 · TURNSTILE 19:40-20:40 · THE XX 20:45-22:00
-- [ ] **스스로 정한 것(HISTORY 에 남길 것)**: 장소는 6월 포스터의 서울 문화비축기지가 아니라 7/18 타임테이블 글의 파라다이스시티(+페스티벌라이프 "장소 파라다이스시티, 가격 인하"). 지난 회차라 `closedTabs` 없음. 색: 메인 `#2647bb`(포스터 파랑), 무대 하나. 예매처: 멜론티켓 prodId 213229, NOL 티켓 26006872(공식 티켓 페이지 소스에서). 안내 블록: 공식 티켓 페이지 안내 이미지(입장 팔찌·신분증·대리수령 가족만·15세 이상(2011-12-31생까지)·스탠딩 선착순·1인 4매·성인인증 팔찌·반입금지: 500ml 이하 미개봉 생수 외 음식물·장우산·전문 촬영장비·캔/유리병) — 이 페이지는 6월 기준이라 "스테이지 2개"·장소 문구는 쓰지 않음. 공식 인스타 `@oneuniversefestival` 을 `sources` 에(프로필 바이오 "See you Next year!", 2027 날짜 아직 없음). `artists.ts` 에 확실한 다른 이름만
-- [ ] **마무리**: `npm test && npm run build`, 화면(390px) 확인, 한글 커밋, push, `bash scripts/check-deploy.sh`, HISTORY 기록
-- [ ] **커밋 안 된 것**: 타임테이블 현재 시각 선의 "지금" 글자 삭제(`TimetableGrid.tsx`·`timetable.css`, 테스트·빌드·화면 확인 끝, 사용자 배포 확인 대기) — OUF 와 별도 커밋으로
-
 ### 권한 표기 (사용자 정의)
 
 - **(관리자)**: 관리자만 수정할 수 있다. 관리자용 UI 는 festival-log/manage 경로에 존재한다.
@@ -50,6 +41,7 @@
 
 > 행사가 끝나 급하지 않다. 다음 회차 공식 지도가 나오면 이 원본과 배치를 비교해서, 같으면 이 원본으로, 다르면 새 지도로 그린다.
 
+- [ ] 원유니버스페스티벌 (2026-07-25/26, 파라다이스시티): 큰 지도만(`scripts/map/layers/ouf/`). 공식 행사장 안내도·무대 위치를 못 찾아 공연장 핀은 리조트 가운데 — 다음 회차에 공식 지도가 나오면 작은 지도를 더한다
 - [ ] 서울재즈페스티벌 (2026 원본 `map-src/sjf/official-map-2026.png`): 구역 지도(`scripts/map/layers/sjf/`) — MAY FOREST(잔디마당, 무대는 북서쪽으로 대략)·SPARKLING DOME·PINK AVENUE·SPRING GARDEN 과 핀 28개. 다음 회차 공식 지도로 무대 자리를 다시 본다
 - [ ] 뷰티풀 민트 라이프 (2026 원본 `map-src/bml/official-map-2026.jpg`): 구역 지도(`scripts/map/layers/bml/`) — 문화마당 무대·스탠딩존·레저존, T1·T2·T6, 월드컵경기장역
 - [ ] 렛츠락 (2026 원본 `map-src/letsrock/official-site-map-2026.png`): 구역 지도는 젊음의광장 잔디만. 사이트맵에 방향이 없어 무대·부스는 못 옮겼다(정보 탭에 사이트맵 이미지). 다음 회차 때 공식 안내나 현장 사진으로 무대 방향을 확인한다

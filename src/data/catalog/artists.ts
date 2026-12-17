@@ -38,6 +38,8 @@ export const ARTIST_NAMES: readonly (readonly string[])[] = [
   ['페퍼톤스', 'Peppertones'],
   ['하이파이유니콘', 'Hi-Fi Un!corn'],
   ['이승윤', 'Lee Seung Yoon'],
+  ['더 로즈', 'THE ROSE'],
+  ['리센느', 'RESCENE'],
   ['드래곤포니', 'Dragon Pony'],
   ['라쿠나', 'LACUNA'],
   // 그랜드 민트 페스티벌

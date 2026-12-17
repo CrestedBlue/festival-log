@@ -1,0 +1,367 @@
+{
+  "attribution": "지도: 원유니버스페스티벌 공연장(파라다이스시티)을 표시함 · 지형: © OpenStreetMap 기여자",
+  "background": "#f3e9ce",
+  "maxZoom": 19.5,
+  "fillOnOpen": false,
+  "zoomOutFills": true,
+  "bounds": [
+    [
+      37.430114,
+      126.448081
+    ],
+    [
+      37.452571,
+      126.466182
+    ]
+  ],
+  "initialView": [
+    [
+      37.436585,
+      126.452906
+    ],
+    [
+      37.438834,
+      126.460418
+    ]
+  ],
+  "layers": [
+    {
+      "file": "big-layer1.webp",
+      "bounds": [
+        [
+          37.430114,
+          126.448081
+        ],
+        [
+          37.452571,
+          126.466182
+        ]
+      ]
+    }
+  ],
+  "icons": {
+    "venue": "icons/venue.svg",
+    "bus": "icons/bus.svg",
+    "station-paradiseCity": "icons/station-paradiseCity.svg",
+    "station-airportT1": "icons/station-airportT1.svg",
+    "exit-1": "icons/exit-1.svg",
+    "exit-2": "icons/exit-2.svg",
+    "exit-3": "icons/exit-3.svg"
+  },
+  "labels": [
+    {
+      "text": "파라다이스시티역",
+      "kind": "station",
+      "badges": [
+        {
+          "text": "자기부상",
+          "colour": "#e0861a"
+        }
+      ],
+      "minZoom": 14,
+      "lat": 37.438007,
+      "lng": 126.45908
+    },
+    {
+      "text": "인천공항1터미널역",
+      "kind": "station",
+      "badges": [
+        {
+          "text": "공항철도",
+          "colour": "#0065b3"
+        }
+      ],
+      "minZoom": 14,
+      "lat": 37.447621,
+      "lng": 126.453546
+    },
+    {
+      "text": "인천국제공항 제1여객터미널",
+      "kind": "building",
+      "minZoom": 15.5,
+      "lat": 37.449231,
+      "lng": 126.450719
+    },
+    {
+      "text": "그랜드 하얏트 인천",
+      "kind": "building",
+      "minZoom": 15.5,
+      "lat": 37.440679,
+      "lng": 126.457287
+    },
+    {
+      "text": "인천공항4B",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.449345,
+      "lng": 126.45325
+    },
+    {
+      "text": "하얏트리젠시호텔",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.441034,
+      "lng": 126.457095
+    },
+    {
+      "text": "인천공항11A",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.447778,
+      "lng": 126.450242
+    },
+    {
+      "text": "여객터미널(동측)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.449115,
+      "lng": 126.453605
+    },
+    {
+      "text": "하얏트호텔",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.440968,
+      "lng": 126.456909
+    },
+    {
+      "text": "하얏트호텔",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.441196,
+      "lng": 126.457029
+    },
+    {
+      "text": "파라다이스시티역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.438923,
+      "lng": 126.459535
+    },
+    {
+      "text": "인하국제의료센터",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.43934,
+      "lng": 126.463571
+    },
+    {
+      "text": "인천국제공항",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.448517,
+      "lng": 126.451275
+    },
+    {
+      "text": "인천공항T1-3층",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.448536,
+      "lng": 126.450987
+    },
+    {
+      "text": "인천공항T1(3층7번)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.448976,
+      "lng": 126.451788
+    },
+    {
+      "text": "인천공항T1(3층6번)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.449099,
+      "lng": 126.452215
+    },
+    {
+      "text": "인천공항T1(3층2번)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.449392,
+      "lng": 126.45377
+    },
+    {
+      "text": "인천공항T1(3층14번)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.446828,
+      "lng": 126.449643
+    },
+    {
+      "text": "인천공항T1(3층13번)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.447065,
+      "lng": 126.449714
+    },
+    {
+      "text": "인천공항T1(1층2B)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.449379,
+      "lng": 126.453657
+    },
+    {
+      "text": "인천공항T1(1층2A)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.449383,
+      "lng": 126.45387
+    },
+    {
+      "text": "인천공항T1(1층13B)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.447151,
+      "lng": 126.449864
+    },
+    {
+      "text": "국제업무단지(공항청사)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.439312,
+      "lng": 126.461574
+    },
+    {
+      "text": "국립인천공항검역소",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.438229,
+      "lng": 126.449257
+    },
+    {
+      "text": "국립인천공항검역소",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.438295,
+      "lng": 126.44906
+    },
+    {
+      "text": "인천공항3층출국장(T1)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.44916,
+      "lng": 126.452361
+    },
+    {
+      "text": "인천공항T1-3층",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.449043,
+      "lng": 126.451978
+    },
+    {
+      "text": "인천공항3층8번",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.448615,
+      "lng": 126.451157
+    },
+    {
+      "text": "인천공항9B",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.448253,
+      "lng": 126.450661
+    },
+    {
+      "text": "인천공항10C",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.448144,
+      "lng": 126.450572
+    },
+    {
+      "text": "여객터미널(서측)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.446367,
+      "lng": 126.448685
+    }
+  ],
+  "marks": [
+    {
+      "id": 1,
+      "kind": "venue",
+      "zone": "",
+      "lat": 37.43771,
+      "lng": 126.456662
+    },
+    {
+      "id": 2,
+      "kind": "station-paradiseCity",
+      "zone": "",
+      "lat": 37.437385,
+      "lng": 126.459618
+    },
+    {
+      "id": 3,
+      "kind": "station-airportT1",
+      "zone": "",
+      "lat": 37.447181,
+      "lng": 126.452774
+    },
+    {
+      "id": 4,
+      "kind": "exit-1",
+      "zone": "paradiseCity",
+      "lat": 37.437651,
+      "lng": 126.459573
+    },
+    {
+      "id": 5,
+      "kind": "exit-2",
+      "zone": "paradiseCity",
+      "lat": 37.437078,
+      "lng": 126.459586
+    },
+    {
+      "id": 6,
+      "kind": "exit-1",
+      "zone": "airportT1",
+      "lat": 37.447328,
+      "lng": 126.453064
+    },
+    {
+      "id": 7,
+      "kind": "exit-2",
+      "zone": "airportT1",
+      "lat": 37.44682,
+      "lng": 126.453181
+    },
+    {
+      "id": 8,
+      "kind": "exit-3",
+      "zone": "airportT1",
+      "lat": 37.44697,
+      "lng": 126.452462
+    }
+  ]
+}

@@ -4,8 +4,8 @@
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]]
 const len = (v) => Math.hypot(v[0], v[1])
 
-// Railway values a line's track may have in OpenStreetMap (GTX-A and 일산선 are tagged rail, not subway).
-const TRACKS = new Set(['subway', 'rail', 'light_rail'])
+// Railway values a line's track may have in OpenStreetMap (GTX-A and 일산선 are tagged rail, not subway; the Incheon airport maglev, monorail).
+const TRACKS = new Set(['subway', 'rail', 'light_rail', 'monorail'])
 
 /**
  * frame: lib/frame.mjs; near: [e, n] metres around the station; radius: how far its exits may be; track: the OSM name

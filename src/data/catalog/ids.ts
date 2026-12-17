@@ -60,3 +60,8 @@ export const THE_GLOW_2026_KEY = `${THE_GLOW_SERIES}2026`
 export const MISTLETOE_SERIES = 'mistletoe'
 export const MISTLETOE_2026_ID = 'de1afb08-e50e-43e7-b6d4-22e2a72e8829'
 export const MISTLETOE_2026_KEY = `${MISTLETOE_SERIES}2026`
+
+/** OUF (One Universe Festival): one stage at Paradise City, Yeongjong (2026-07-25/26, the user asked for it, 2026-12-17). */
+export const OUF_SERIES = 'ouf'
+export const OUF_2026_ID = '7957bba2-ac5b-4779-b303-98036ab6eb92'
+export const OUF_2026_KEY = `${OUF_SERIES}2026`
