@@ -63,7 +63,7 @@ export const SJF: FestivalSeries = {
   pins: () => [...PINS, ...olympicParkExitPins(CODE)],
   sources: [
     // The newest 12 posts were read on 2026-10-31: after the festival only "SJF at the theater" concerts (not the festival).
-    { method: '인스타', value: '@seouljazzfestival', lastScrapedPostDate: '2026-12-16' },
+    { method: '인스타', value: '@seouljazzfestival', lastScrapedPostDate: '2026-12-17' },
     // Every 2026 notice was gone through by title up to 2026-10-26 (2026-12-04); the old bbs/board.php list now answers 403.
     { method: '공홈', value: 'https://www.seouljazz.co.kr/notice', lastScrapedPostDate: '2026-12-16' },
   ],
