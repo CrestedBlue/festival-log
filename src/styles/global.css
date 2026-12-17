@@ -153,6 +153,9 @@ button {
   gap: var(--space-2);
   overflow-x: auto;
   scrollbar-width: none;
+  /* a scrolling row clips its chips' press areas: room for the 48px reach (see the touch targets block at the end) */
+  padding-block: 9px;
+  margin-block: -9px;
 }
 
 .chip {
@@ -213,4 +216,49 @@ button {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-ink-soft);
+}
+
+/*
+ * Touch targets of at least 48px (the user, 2026-12-17, from a UI/UX tip): the small controls keep their look and only
+ * their invisible edge grows. Rows of chips, links and tabs grow up and down only, so a neighbour in the row (8px apart)
+ * keeps its own press area. The day tickets (masked) stay 38px for now — see TODO.
+ */
+.chip--compact,
+.venue-link,
+.share-button,
+.map-credits__toggle,
+.segmented button {
+  position: relative;
+}
+
+.chip--compact::after,
+.venue-link::after,
+.share-button::after,
+.map-credits__toggle::after,
+.segmented button::after {
+  content: '';
+  position: absolute;
+  inset: var(--hit-y, 0px) var(--hit-x, 0px);
+}
+
+.chip--compact {
+  --hit-y: -9px; /* 30px tall → 48px */
+}
+
+.venue-link {
+  --hit-y: -8px; /* 32px → 48px */
+}
+
+.share-button {
+  --hit-y: -5px; /* 38px → 48px */
+  --hit-x: -5px;
+}
+
+.map-credits__toggle {
+  --hit-y: -10px; /* 28px → 48px */
+  --hit-x: -10px;
+}
+
+.segmented button {
+  --hit-y: -5px; /* 38px → 48px, up and down only: the two halves meet in the middle */
 }
