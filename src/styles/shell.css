@@ -98,61 +98,6 @@
   overflow: hidden;
 }
 
-/* Now strip: the wristband */
-.now-strip {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0 var(--space-4) var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-card);
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-size: var(--text-sm);
-  overflow: hidden;
-}
-
-.now-strip__tag {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: var(--radius-chip);
-  background: var(--color-now);
-  color: var(--color-now-ink);
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-}
-
-.now-strip__tag--next {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-}
-
-.now-strip__body {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.now-strip__line {
-  display: flex;
-  gap: var(--space-2);
-  align-items: baseline;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.now-strip__line strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.now-strip__dim {
-  opacity: 0.65;
-  font-size: var(--text-xs);
-}
-
 /* Bottom nav */
 .bottom-nav {
   display: grid;

@@ -3,7 +3,6 @@ import { AddFestivalBar } from './components/AddFestivalBar'
 import { AppHeader } from './components/AppHeader'
 import { BottomNav } from './components/BottomNav'
 import { NoticeBanner } from './components/NoticeBanner'
-import { NowStrip } from './components/NowStrip'
 import { dismissNotice, selectActiveFestival, updateData, useAppState } from './data/store'
 import { isMine, showSavedFestival } from './data/userData'
 import { newContentAnywhere } from './data/updates'
@@ -148,7 +147,6 @@ export default function App() {
         </div>
       )}
       {/* The timetable shows what is on in its own sets; the strip covers the other tabs. */}
-      {festival && tab !== 'timetable' && <NowStrip festival={festival} favorites={favorites} now={now} />}
       <main className="app-main">
         {notice && <NoticeBanner key={notice.id} notice={notice} onDismiss={dismissNotice} />}
         {renderView()}
