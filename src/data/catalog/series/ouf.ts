@@ -28,7 +28,7 @@ export const OUF: FestivalSeries = {
   venue: VENUE,
   pins: () => bigMapPins(CODE, RESORT, STATIONS),
   // The official Instagram (read 2026-12-17: the 7/18 timetable post; the profile says "See you Next year!", no 2027 date yet).
-  sources: [{ method: '인스타', value: '@oneuniversefestival', lastScrapedPostDate: '2026-07-18' }],
+  sources: [{ method: '인스타', value: '@oneuniversefestival', lastScrapedPostDate: '2026-12-16' }],
   // The poster's blue (scripts/art/build-ouf.mjs); one stage.
   theme: {
     accent: '#2647bb',
