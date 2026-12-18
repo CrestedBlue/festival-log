@@ -5,7 +5,6 @@ import type { Performance, Stage } from '../../data/schema'
 import { performanceSpan, timelineRange } from '../../lib/schedule'
 import { formatClock, type FestivalMoment } from '../../lib/time'
 import { stageColumnWeights } from './columns'
-import { setStatus } from './setStatus'
 
 const PX_PER_MIN = 1.6
 const MARK_EVERY_MIN = 30
@@ -63,14 +62,11 @@ export function TimetableGrid({ stages, performances, favorites, moment, onToggl
                 const span = performanceSpan(p)
                 const height = (span.end - span.start) * PX_PER_MIN
                 const isFavorite = favorites.has(p.id)
-                // Every set looks the same whether it is on, over or still to come (the user's call); only badges tell.
-                const status = setStatus(span, moment?.minutes ?? null)
-                const badge = status && (status.kind === 'live' ? '공연 중' : `${status.minutes}분 후`)
                 const classes = ['tt-set', isFavorite && 'tt-set--fav', height < COMPACT_BELOW_PX && 'tt-set--compact']
                 const setProps = {
                   className: classes.filter(Boolean).join(' '),
                   style: { top: (span.start - range.start) * PX_PER_MIN, height: height - 3, '--stage-color': stage.color } as CSSProperties,
-                  'aria-label': `${p.artist}, ${p.start}부터 ${p.end}까지${badge ? `, ${badge}` : ''}${isFavorite ? ', 찜함' : ''}`,
+                  'aria-label': `${p.artist}, ${p.start}부터 ${p.end}까지${isFavorite ? ', 찜함' : ''}`,
                 }
                 // The star comes first so it floats beside the name's first line only.
                 const body = (
@@ -81,10 +77,9 @@ export function TimetableGrid({ stages, performances, favorites, moment, onToggl
                       </span>
                     )}
                     <span className="tt-set__artist">{p.artist}</span>
-                    <span className={status ? 'tt-set__time tt-set__time--yields' : 'tt-set__time'}>
+                    <span className="tt-set__time">
                       {p.start} - {p.end}
                     </span>
-                    {status && <span className={`badge badge--${status.kind}`}>{badge}</span>}
                   </>
                 )
                 return (

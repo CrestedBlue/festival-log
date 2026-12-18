@@ -336,13 +336,13 @@
     var(--edge-color) var(--notch),
     var(--edge-color) calc(var(--notch) + var(--edge) + 0.5px),
     #0000 calc(var(--notch) + var(--edge) + 1px);
-  /* A size container (its size is set from outside), so a short set can drop its time for a badge (below). */
+  /* A size container (its size is set from outside). */
   container-type: size;
   position: absolute;
   left: 3px;
   right: 3px;
   display: block;
-  /* Tight enough that a 40-minute set (61px) still shows its name, time and a badge. */
+  /* Tight enough that a 40-minute set (61px) still shows its name and time. */
   padding: 6px 7px 6px 9px;
   border: var(--edge) solid var(--edge-color);
   background:
@@ -389,37 +389,6 @@
   color: var(--color-ink-soft);
 }
 
-.tt-set .badge {
-  display: inline-block;
-  margin-top: 2px;
-  padding-block: 0;
-  line-height: 15px;
-}
-
-/* Under 72px (sets shorter than about 45 minutes) there is no room for both: the "공연 중" or "N분 후" badge takes
-   the time's line, and the time stays readable on the hours axis. */
-@container (max-height: 71px) {
-  .tt-set__time--yields {
-    display: none;
-  }
-
-  /* A long name gives way too, so the badge still shows: two lines here, one in a 30-minute set. */
-  .tt-set__artist:has(~ .tt-set__time--yields) {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-  }
-}
-
-@container (max-height: 57px) {
-  .tt-set__artist:has(~ .tt-set__time--yields) {
-    -webkit-line-clamp: 1;
-    line-clamp: 1;
-  }
-}
-
 /* Floats at the top right, so only the name's first line makes room for it. */
 .tt-set__star {
   float: right;
@@ -461,8 +430,7 @@
   mask: none;
 }
 
-.tt-set--compact .tt-set__time,
-.tt-set--compact .badge {
+.tt-set--compact .tt-set__time {
   display: none;
 }
 
@@ -538,24 +506,6 @@
   height: 8px;
   border-radius: 50%;
   background: var(--color-accent);
-}
-
-
-.badge {
-  padding: 1px 8px;
-  border-radius: var(--radius-chip);
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.badge--live {
-  background: var(--color-accent);
-  color: #fff;
-}
-
-.badge--soon {
-  background: var(--color-soon);
-  color: var(--color-soon-ink);
 }
 
 
