@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { CheckIcon, PlusIcon, SearchIcon } from '../../components/icons'
 import { CATALOG, catalogEntry } from '../../data/catalog'
 import { activeFestival, resolveFestival } from '../../data/resolve'
@@ -32,6 +33,8 @@ export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: P
     { withYear: shown.year === ALL_YEARS },
   )
   const mine = new Set(data.myFestivalIds)
+  // the row whose + was just tapped: its check pops once (rows already added on opening stay still)
+  const [justAdded, setJustAdded] = useState<string | null>(null)
   const archived = new Set(data.archivedFestivals.map((f) => f.id))
 
   // a row opens the festival; one not on my list only to look at (the user, 2026-11-27: only + adds it)
@@ -64,7 +67,7 @@ export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: P
                       tag={archived.has(festival.id) ? '직접 만든 것' : undefined}
                       trailing={
                         mine.has(festival.id) ? (
-                          <span className="fest-row__state is-added" aria-label="추가됨">
+                          <span className={`fest-row__state is-added${justAdded === festival.id ? ' is-just-added' : ''}`} aria-label="추가됨">
                             <CheckIcon />
                           </span>
                         ) : (
@@ -79,7 +82,11 @@ export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: P
                     />
                     {/* the + looks as before, inside the row; only a tap on it adds (the row itself just opens it) */}
                     {!mine.has(festival.id) && (
-                      <button type="button" className="fest-row-hit" aria-label={`'${festival.name}' 내 페스티벌에 추가`} onClick={() => addFestival(festival)} />
+                      <button type="button" className="fest-row-hit" aria-label={`'${festival.name}' 내 페스티벌에 추가`} onClick={() => {
+                          setJustAdded(festival.id)
+                          addFestival(festival)
+                        }}
+                      />
                     )}
                   </li>
                 ))}

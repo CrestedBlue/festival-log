@@ -4,6 +4,7 @@ import {
   addMyFestival,
   addUserPin,
   removeMyFestival,
+  restoreMyFestival,
   removeUserPin,
   setActiveFestival,
   viewFestival,
@@ -41,6 +42,28 @@ describe('my festival list', () => {
     const next = removeMyFestival(data, 'old')
     expect(next.archivedFestivals).toEqual([])
     expect(next.activeFestivalId).toBeNull()
+  })
+
+  test('restoreMyFestival puts back the spot, pins, ticket link and active pointer', () => {
+    const before = makeUserData({
+      myFestivalIds: ['a', 'b'],
+      activeFestivalId: 'a',
+      userPins: { a: [makePin()] },
+      ticketLinks: { a: 'https://example.com' },
+    })
+    const removed = removeMyFestival(before, 'a')
+    const back = restoreMyFestival(removed, before, 'a')
+    expect(back).toEqual(before)
+  })
+
+  test('restoreMyFestival keeps what changed since and does nothing twice', () => {
+    const before = makeUserData({ myFestivalIds: ['a'], activeFestivalId: 'a', archivedFestivals: [{ id: 'a' } as never] })
+    const later = addMyFestival(removeMyFestival(before, 'a'), 'c')
+    const back = restoreMyFestival(later, before, 'a')
+    expect(back.myFestivalIds).toEqual(['a', 'c'])
+    expect(back.activeFestivalId).toBe('a')
+    expect(back.archivedFestivals).toHaveLength(1)
+    expect(restoreMyFestival(back, before, 'a')).toBe(back)
   })
 
   test('setActiveFestival only switches to a festival in my list', () => {

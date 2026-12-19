@@ -50,6 +50,18 @@ export function NoticeBanner({ notice, onDismiss }: { notice: Notice; onDismiss:
       {...handlers}
     >
       <p>{notice.message}</p>
+      {notice.action && (
+        <button
+          type="button"
+          className="notice__action"
+          onClick={() => {
+            notice.action?.run()
+            onDismiss()
+          }}
+        >
+          {notice.action.label}
+        </button>
+      )}
       <button type="button" className="notice__close" onClick={onDismiss} aria-label="알림 닫기">
         <CloseIcon />
       </button>

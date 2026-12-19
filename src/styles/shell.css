@@ -100,6 +100,7 @@
 
 /* Bottom nav */
 .bottom-nav {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-2);
@@ -108,7 +109,22 @@
   background: var(--color-surface);
 }
 
+/* The open tab's highlight: one shape that slides to the tab picked (the tab itself only changes its text colour). */
+.bottom-nav::before {
+  content: '';
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-3);
+  width: calc((100% - 2 * var(--space-3) - 3 * var(--space-2)) / 4);
+  height: 52px;
+  border-radius: 12px;
+  background: var(--accent-fill);
+  transform: translateX(calc(var(--tab-index, 0) * (100% + var(--space-2))));
+  transition: transform var(--duration-normal) var(--ease-out-expo);
+}
+
 .bottom-nav__item {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 2px;
@@ -131,17 +147,18 @@
 }
 
 .bottom-nav__item[aria-current='page'] {
-  border-radius: 12px;
-  background: var(--accent-fill);
   color: var(--accent-on);
 }
 
 /* At night the filled tab looked muddy: only its outline takes the main colour, the icon and label stay white
    (the user, 2026-12-08). */
 @media (prefers-color-scheme: dark) {
-  .bottom-nav__item[aria-current='page'] {
+  .bottom-nav::before {
     background: transparent;
     box-shadow: inset 0 0 0 2px var(--accent-fill);
+  }
+
+  .bottom-nav__item[aria-current='page'] {
     color: var(--color-ink);
   }
 }
@@ -253,6 +270,20 @@
 .notice p {
   flex: 1;
   margin: 0;
+}
+
+.notice__action {
+  flex: none;
+  align-self: center;
+  min-height: 32px;
+  margin: -6px 0;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-chip);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 800;
+  font-size: var(--text-sm);
 }
 
 .notice__close {

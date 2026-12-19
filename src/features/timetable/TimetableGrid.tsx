@@ -1,10 +1,11 @@
-import type { CSSProperties } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { StarIcon } from '../../components/icons'
 import { StageIcon } from '../../components/StageIcon'
 import type { Performance, Stage } from '../../data/schema'
 import { performanceSpan, timelineRange } from '../../lib/schedule'
 import { formatClock, type FestivalMoment } from '../../lib/time'
 import { stageColumnWeights } from './columns'
+import { liveScrollStart } from './liveScroll'
 
 const PX_PER_MIN = 1.6
 const MARK_EVERY_MIN = 30
@@ -15,15 +16,34 @@ interface Props {
   performances: readonly Performance[]
   favorites: ReadonlySet<string>
   moment: FestivalMoment | null
+  /** Which side the page slides in from after a day was picked (null: no slide). */
+  enterFrom?: 'next' | 'prev' | null
   /** Without it the sets are shown read-only (the admin page). */
   onToggle?: (id: string) => void
 }
 
-export function TimetableGrid({ stages, performances, favorites, moment, onToggle }: Props) {
+export function TimetableGrid({ stages, performances, favorites, moment, enterFrom = null, onToggle }: Props) {
   const range = timelineRange(performances)
   const marks = Array.from({ length: (range.end - range.start) / MARK_EVERY_MIN }, (_, i) => range.start + i * MARK_EVERY_MIN)
   const nowInRange = moment !== null && moment.minutes >= range.start && moment.minutes <= range.end
   const nowTop = moment ? (moment.minutes - range.start) * PX_PER_MIN : 0
+
+  // Opening today's page, start a little above the set playing now (the sticky stage row sits above the body, so the
+  // body's pixel offset is the scroll position).
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const startAt = liveScrollStart(performances.map(performanceSpan), moment?.minutes ?? null)
+  useLayoutEffect(() => {
+    if (startAt !== null && scrollRef.current) scrollRef.current.scrollTop = Math.max(0, (startAt - range.start) * PX_PER_MIN - 4)
+    // only when the page opens: the live set moving on must not pull the view around
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // The star that was just filled by a tap pops once (not every star on opening the page).
+  const [popped, setPopped] = useState<string | null>(null)
+  const toggle = onToggle && ((id: string) => {
+    setPopped(favorites.has(id) ? null : id)
+    onToggle(id)
+  })
 
   const weights = stageColumnWeights(stages.length)
   const gridStyle = {
@@ -34,8 +54,8 @@ export function TimetableGrid({ stages, performances, favorites, moment, onToggl
   } as CSSProperties
 
   return (
-    <div className="tt-scroll">
-      <div className="tt-grid" style={gridStyle}>
+    <div className="tt-scroll" ref={scrollRef}>
+      <div className={enterFrom ? `tt-grid tt-grid--from-${enterFrom}` : 'tt-grid'} style={gridStyle}>
         <div className="tt-corner" aria-hidden="true" />
         {stages.map((stage) => (
           <div key={stage.id} className="tt-stage-head" style={{ '--stage-color': stage.color } as CSSProperties}>
@@ -72,7 +92,7 @@ export function TimetableGrid({ stages, performances, favorites, moment, onToggl
                 const body = (
                   <>
                     {onToggle && (
-                      <span className="tt-set__star">
+                      <span className={popped === p.id && isFavorite ? 'tt-set__star tt-set__star--pop' : 'tt-set__star'}>
                         <StarIcon filled={isFavorite} />
                       </span>
                     )}
@@ -84,8 +104,8 @@ export function TimetableGrid({ stages, performances, favorites, moment, onToggl
                 )
                 return (
                   <div role="listitem" key={p.id}>
-                    {onToggle ? (
-                      <button type="button" {...setProps} aria-pressed={isFavorite} onClick={() => onToggle(p.id)}>
+                    {toggle ? (
+                      <button type="button" {...setProps} aria-pressed={isFavorite} onClick={() => toggle(p.id)}>
                         {body}
                       </button>
                     ) : (

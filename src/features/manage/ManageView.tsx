@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import offlineArt from '../../assets/notice/offline.webp'
 import type { UserData } from '../../data/schema'
 import { BrowseFestivals } from './BrowseFestivals'
@@ -30,7 +31,12 @@ export function ManageView({ data, params, setParams, today, online }: Props) {
 
   return (
     <div className="manage">
-      <div className="segmented" role="group" aria-label="페스티벌 목록">
+      <div
+        className="segmented"
+        role="group"
+        aria-label="페스티벌 목록"
+        style={{ '--segment-index': section === 'mine' ? 0 : 1 } as CSSProperties}
+      >
         <button type="button" aria-pressed={section === 'mine'} onClick={() => update({ view: 'mine' })}>
           내 페스티벌
         </button>

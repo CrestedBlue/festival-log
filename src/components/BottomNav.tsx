@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { Tab } from '../lib/route'
 import { InfoIcon, ManageIcon, MapIcon, TimetableIcon } from './icons'
 
@@ -22,7 +22,8 @@ interface Props {
 
 export function BottomNav({ active, onSelect, locked = [], lockedNote = '페스티벌을 추가하면 열려요', news = {} }: Props) {
   return (
-    <nav className="bottom-nav" aria-label="주요 화면">
+    // --tab-index places the sliding highlight behind the open tab (CSS animates the move)
+    <nav className="bottom-nav" aria-label="주요 화면" style={{ '--tab-index': Math.max(0, ITEMS.findIndex((i) => i.tab === active)) } as CSSProperties}>
       {ITEMS.map((item) => (
         <button
           key={item.tab}

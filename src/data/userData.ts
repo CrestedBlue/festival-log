@@ -22,6 +22,25 @@ export function removeMyFestival(data: UserData, festivalId: string): UserData {
   }
 }
 
+/**
+ * Puts back what removeMyFestival took off, from the data as it was before (the undo of a removal): the list spot,
+ * the pins, the ticket link and an archived festival. Changes made since are kept; already back on the list: no-op.
+ */
+export function restoreMyFestival(current: UserData, before: UserData, festivalId: string): UserData {
+  if (current.myFestivalIds.includes(festivalId) || !before.myFestivalIds.includes(festivalId)) return current
+  const myFestivalIds = [...current.myFestivalIds]
+  myFestivalIds.splice(Math.min(before.myFestivalIds.indexOf(festivalId), myFestivalIds.length), 0, festivalId)
+  const archived = before.archivedFestivals.find((f) => f.id === festivalId)
+  return {
+    ...current,
+    myFestivalIds,
+    activeFestivalId: before.activeFestivalId === festivalId ? festivalId : current.activeFestivalId,
+    userPins: before.userPins[festivalId] ? { ...current.userPins, [festivalId]: before.userPins[festivalId] } : current.userPins,
+    ticketLinks: before.ticketLinks[festivalId] ? { ...current.ticketLinks, [festivalId]: before.ticketLinks[festivalId] } : current.ticketLinks,
+    archivedFestivals: archived ? [...current.archivedFestivals, archived] : current.archivedFestivals,
+  }
+}
+
 export const setActiveFestival = (data: UserData, festivalId: string): UserData =>
   data.myFestivalIds.includes(festivalId) ? { ...data, activeFestivalId: festivalId } : data
 

@@ -7,6 +7,8 @@ export interface Notice {
   id: number
   kind: 'error' | 'info'
   message: string
+  /** One button on the notice (undo): runs, then the notice closes. */
+  action?: { label: string; run: () => void }
 }
 
 interface StoreState {
@@ -37,7 +39,7 @@ const resolved = resolveStorage()
 let storage = resolved.storage
 const persistent = resolved.persistent
 let noticeSeq = 0
-const makeNotice = (kind: Notice['kind'], message: string): Notice => ({ id: ++noticeSeq, kind, message })
+const makeNotice = (kind: Notice['kind'], message: string, action?: Notice['action']): Notice => ({ id: ++noticeSeq, kind, message, ...(action && { action }) })
 
 function initialState(): StoreState {
   const loaded = loadUserData(storage)
@@ -90,8 +92,8 @@ export function updateData(recipe: (data: UserData) => UserData): void {
   emit()
 }
 
-export function showNotice(kind: Notice['kind'], message: string): void {
-  state = { ...state, notice: makeNotice(kind, message) }
+export function showNotice(kind: Notice['kind'], message: string, action?: Notice['action']): void {
+  state = { ...state, notice: makeNotice(kind, message, action) }
   emit()
 }
 
@@ -103,3 +105,6 @@ export function dismissNotice(): void {
 export const useAppState = () => useSyncExternalStore(subscribe, getSnapshot)
 
 export const selectActiveFestival = (data: UserData): ResolvedFestival | null => activeFestival(data)
+
+/** The data right now, for an undo that has to remember how things were. */
+export const getUserData = (): UserData => state.data

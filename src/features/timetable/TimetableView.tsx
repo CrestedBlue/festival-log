@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import type { LineupImage } from '../../data/catalog/lineup'
 import type { Festival } from '../../data/schema'
 import { updateData } from '../../data/store'
@@ -22,6 +23,14 @@ interface Props {
 
 export function TimetableView({ festival, lineup, favorites, now, selection, readOnly = false }: Props) {
   const moment = festivalMoment(now)
+  // Going to a later day slides the page in from the right, an earlier one from the left (only when a day is picked
+  // here, not when the tab opens).
+  const shownDay = useRef(selection.day)
+  const enterFrom = useRef<'next' | 'prev' | null>(null)
+  if (shownDay.current !== selection.day) {
+    enterFrom.current = selection.day > shownDay.current ? 'next' : 'prev'
+    shownDay.current = selection.day
+  }
   const favoriteSet = new Set(favorites)
   const dayPerformances = festival.performances.filter((p) => p.day === selection.day)
   const liveMoment = selection.day === moment.day ? moment : null
@@ -45,6 +54,7 @@ export function TimetableView({ festival, lineup, favorites, now, selection, rea
       ) : (
         <TimetableGrid
           key={selection.day}
+          enterFrom={enterFrom.current}
           stages={festival.stages}
           performances={dayPerformances}
           favorites={favoriteSet}

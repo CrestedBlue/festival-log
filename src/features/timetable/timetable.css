@@ -218,6 +218,28 @@
   overscroll-behavior: contain;
 }
 
+.tt-grid--from-next {
+  animation: tt-slide-next var(--duration-normal) var(--ease-out-expo);
+}
+
+.tt-grid--from-prev {
+  animation: tt-slide-prev var(--duration-normal) var(--ease-out-expo);
+}
+
+@keyframes tt-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@keyframes tt-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
 .tt-grid {
   position: relative;
   display: grid;
@@ -395,6 +417,10 @@
   display: grid;
   margin: 0 -1px 0 3px;
   color: color-mix(in oklab, var(--stage-color) 55%, var(--color-ink));
+}
+
+.tt-set__star--pop svg {
+  animation: pop var(--duration-normal) var(--ease-out-expo);
 }
 
 .tt-set__star svg {

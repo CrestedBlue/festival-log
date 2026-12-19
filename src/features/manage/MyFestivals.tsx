@@ -1,9 +1,9 @@
 import { TrashIcon } from '../../components/icons'
 import { activeFestival, resolveFestival } from '../../data/resolve'
 import type { Festival, UserData } from '../../data/schema'
-import { updateData } from '../../data/store'
+import { getUserData, showNotice, updateData } from '../../data/store'
 import { hasNewContent, markSeen } from '../../data/updates'
-import { removeMyFestival, setActiveFestival } from '../../data/userData'
+import { removeMyFestival, restoreMyFestival, setActiveFestival } from '../../data/userData'
 import { groupByMonth } from './browse'
 import { FestivalRow } from './FestivalRow'
 import { YearChips } from './YearChips'
@@ -44,8 +44,13 @@ export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
     updateData((d) => markSeen(setActiveFestival(d, festival.id), festival.id))
   }
   const remove = (festival: Festival) => {
-    if (!window.confirm(`'${festival.name}'를 내 목록에서 뺄까요? 이 페스티벌에 남긴 핀과 티켓 링크도 지워져요.`)) return
+    // No question first: the notice's undo puts it all back (pins and ticket link too).
+    const before = getUserData()
     updateData((d) => removeMyFestival(d, festival.id))
+    showNotice('info', `'${festival.name}'를 내 목록에서 뺐어요.`, {
+      label: '되돌리기',
+      run: () => updateData((d) => restoreMyFestival(d, before, festival.id)),
+    })
   }
 
   const shown = inShownYear(mine, year, activeFestival(data)?.festival.startDate.slice(0, 4), today)

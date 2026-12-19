@@ -31,13 +31,27 @@
 
 /* 내 페스티벌 | 둘러보기 */
 .segmented {
+  position: relative;
   display: flex;
   padding: 3px;
   border-radius: var(--radius-chip);
   background: var(--color-paper-deep);
 }
 
+/* The picked side's fill slides to the other one. */
+.segmented::before {
+  content: '';
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc((100% - 6px) / 2);
+  border-radius: var(--radius-chip);
+  background: var(--accent-fill, var(--color-ink));
+  transform: translateX(calc(var(--segment-index, 0) * 100%));
+  transition: transform var(--duration-normal) var(--ease-out-expo);
+}
+
 .segmented button {
+  position: relative;
   flex: 1;
   min-height: 38px;
   border: none;
@@ -52,7 +66,6 @@
 }
 
 .segmented button[aria-pressed='true'] {
-  background: var(--accent-fill, var(--color-ink));
   color: var(--accent-on, var(--color-paper));
 }
 
@@ -244,6 +257,10 @@
 
 .fest-row__state.is-added {
   color: var(--color-accent);
+}
+
+.fest-row__state.is-just-added svg {
+  animation: pop var(--duration-normal) var(--ease-out-expo);
 }
 
 .fest-row__state--remove {
