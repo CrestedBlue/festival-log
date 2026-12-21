@@ -64,6 +64,9 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '컬링은 **팀전** · 베개싸움은 **남녀 부문** 분리',
     '**1인용 트램펄린**(안전 유의) · **DIY 깃발 만들기** 운영',
     '**슬립존** 7홀 · 아티스트 부스 운영 시간은 부스별 상이',
+    '**컬처부스** 창작자 **7팀** 참여 · 작품·제품 전시',
+    'Record Lounge · Lab CHASM · 엘피닷컴 · 여름하',
+    'onerest · KEEP YOUR BLUE MIND · 페스티벌 라이프',
   ]),
   noticeBlock('food', '푸드존', [
     '**푸드존** 10A홀 · **12:30–03:00**',
@@ -73,6 +76,7 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
   noticeBlock('lostfound', '분실물', ['**분실물** 습득·접수는 현장 **인포메이션**']),
   noticeBlock('directions', '오는 길', [
     '**오는 길** 귀가행 **무료 셔틀버스** · 편도',
+    '**유료 카카오 셔틀**과 **무료 셔틀버스**는 정차 위치 상이',
     '제2전시장 **10홀 앞** → **합정역 인근**',
     '**1월 1일(금) 00:30–05:30** 순환 운행 · 총 25대',
     '차량별 정원이 차면 **바로 출발**',
