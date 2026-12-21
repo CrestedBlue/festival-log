@@ -3,6 +3,7 @@ import { BUSAN_ROCK } from './busanRock'
 import { CDF } from './cdf'
 import { GRAND_MINT } from './grandMint'
 import { HERO_ROCK } from './heroRock'
+import { HERO_ROCK_SEOUL } from './heroRockSeoul'
 import { JUMF } from './jumf'
 import { LETS_ROCK } from './letsRock'
 import { MISTLETOE } from './mistletoe'
@@ -19,6 +20,7 @@ export type { FestivalSeries }
 export const SERIES: Readonly<Record<string, FestivalSeries>> = {
   [GRAND_MINT.code]: GRAND_MINT,
   [HERO_ROCK.code]: HERO_ROCK,
+  [HERO_ROCK_SEOUL.code]: HERO_ROCK_SEOUL,
   [PENTAPORT.code]: PENTAPORT,
   [JUMF.code]: JUMF,
   [WONDERLIVET.code]: WONDERLIVET,

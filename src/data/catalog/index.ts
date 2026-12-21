@@ -9,6 +9,7 @@ import { BUSAN_ROCK_2026_NOTICE_BLOCKS, BUSAN_ROCK_2026_NOTICES, BUSAN_ROCK_2026
 import { CDF_2026_LINEUP, CDF_2026_NOTICE_BLOCKS, CDF_2026_NOTICES, CDF_2026_TICKETS, createCdf2026 } from './cdf2026'
 import { GRAND_MINT_2026_NOTICE_BLOCKS, GRAND_MINT_2026_NOTICES, GRAND_MINT_2026_TICKETS, createGrandMint2026 } from './grandMint2026'
 import { HERO_ROCK_2026_LINEUP, HERO_ROCK_2026_NOTICE_BLOCKS, HERO_ROCK_2026_NOTICES, HERO_ROCK_2026_TICKETS, createHeroRock2026 } from './heroRock2026'
+import { HERO_ROCK_SEOUL_2026_NOTICE_BLOCKS, HERO_ROCK_SEOUL_2026_NOTICES, createHeroRockSeoul2026 } from './heroRockSeoul2026'
 import { JUMF_2026_NOTICE_BLOCKS, JUMF_2026_NOTICES, JUMF_2026_TICKETS, createJumf2026 } from './jumf2026'
 import { LETS_ROCK_2026_NOTICE_BLOCKS, LETS_ROCK_2026_NOTICES, LETS_ROCK_2026_TICKETS, createLetsRock2026 } from './letsRock2026'
 import { MISTLETOE_2026_NOTICE_BLOCKS, MISTLETOE_2026_NOTICES, MISTLETOE_2026_TICKETS, createMistletoe2026 } from './mistletoe2026'
@@ -42,6 +43,9 @@ import {
   HERO_ROCK_2026_ID,
   HERO_ROCK_2026_KEY,
   HERO_ROCK_SERIES,
+  HERO_ROCK_SEOUL_2026_ID,
+  HERO_ROCK_SEOUL_2026_KEY,
+  HERO_ROCK_SEOUL_SERIES,
   JUMF_2026_ID,
   JUMF_2026_KEY,
   JUMF_SERIES,
@@ -130,6 +134,19 @@ export const CATALOG: readonly CatalogEntry[] = [
     lineup: HERO_ROCK_2026_LINEUP,
     tickets: HERO_ROCK_2026_TICKETS,
     updatedAt: '2026-12-17',
+  },
+  {
+    id: HERO_ROCK_SEOUL_2026_ID,
+    legacyIds: [],
+    series: HERO_ROCK_SEOUL_SERIES,
+    key: HERO_ROCK_SEOUL_2026_KEY,
+    create: createHeroRockSeoul2026,
+    notices: HERO_ROCK_SEOUL_2026_NOTICES,
+    noticeBlocks: HERO_ROCK_SEOUL_2026_NOTICE_BLOCKS,
+    lineup: [],
+    // past edition: ticket page not confirmed
+    tickets: [],
+    updatedAt: '2026-12-21',
   },
   {
     id: PENTAPORT_2026_ID,

@@ -1,0 +1,509 @@
+{
+  "attribution": "지도: 히어로 락 페스티벌 공연장(문화비축기지)을 표시함 · 지형: © OpenStreetMap 기여자",
+  "background": "#f3e9ce",
+  "maxZoom": 19.5,
+  "fillOnOpen": false,
+  "zoomOutFills": true,
+  "bounds": [
+    [
+      37.561719,
+      126.886566
+    ],
+    [
+      37.577888,
+      126.9047
+    ]
+  ],
+  "initialView": [
+    [
+      37.568718,
+      126.88819
+    ],
+    [
+      37.57301,
+      126.900127
+    ]
+  ],
+  "layers": [
+    {
+      "file": "big-layer1.webp",
+      "bounds": [
+        [
+          37.561719,
+          126.886566
+        ],
+        [
+          37.577888,
+          126.9047
+        ]
+      ]
+    }
+  ],
+  "icons": {
+    "venue": "icons/venue.svg",
+    "bus": "icons/bus.svg",
+    "station-worldCup": "icons/station-worldCup.svg",
+    "exit-1": "icons/exit-1.svg",
+    "exit-2": "icons/exit-2.svg",
+    "exit-3": "icons/exit-3.svg"
+  },
+  "labels": [
+    {
+      "text": "월드컵경기장역",
+      "kind": "station",
+      "badges": [
+        {
+          "text": "6호선",
+          "colour": "#cd7c2f"
+        }
+      ],
+      "minZoom": 14,
+      "lat": 37.570272,
+      "lng": 126.899288
+    },
+    {
+      "text": "서울월드컵경기장",
+      "kind": "building",
+      "minZoom": 15.5,
+      "lat": 37.56817,
+      "lng": 126.897236
+    },
+    {
+      "text": "마포구청역6번출구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.562536,
+      "lng": 126.902796
+    },
+    {
+      "text": "성산아파트",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.571527,
+      "lng": 126.901663
+    },
+    {
+      "text": "월드컵파크2단지.에스플렉스센터",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.575212,
+      "lng": 126.890286
+    },
+    {
+      "text": "성산아파트",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.571418,
+      "lng": 126.901486
+    },
+    {
+      "text": "DMC상암센트럴파크",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.57509,
+      "lng": 126.89608
+    },
+    {
+      "text": "성산119안전센터",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.56989,
+      "lng": 126.903758
+    },
+    {
+      "text": "월드컵파크2단지.에스플렉스센터",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.575228,
+      "lng": 126.890562
+    },
+    {
+      "text": "월드컵파크3단지.난지천공원",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.573344,
+      "lng": 126.887859
+    },
+    {
+      "text": "마포구청역7번출구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.562786,
+      "lng": 126.902824
+    },
+    {
+      "text": "마포구청성산자동차검사소",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.56487,
+      "lng": 126.90236
+    },
+    {
+      "text": "월드컵파크3단지후문",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.571177,
+      "lng": 126.889702
+    },
+    {
+      "text": "월드컵공원입구.문화비축기지입구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.568424,
+      "lng": 126.892727
+    },
+    {
+      "text": "마포구청,마포장애인복지관",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.56488,
+      "lng": 126.90179
+    },
+    {
+      "text": "DMC상암센트럴파크",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.575224,
+      "lng": 126.895359
+    },
+    {
+      "text": "성산119안전센터",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.569855,
+      "lng": 126.903663
+    },
+    {
+      "text": "월드컵파크3단지정문",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.573776,
+      "lng": 126.889055
+    },
+    {
+      "text": "상암DMC홍보관.YTN",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.577835,
+      "lng": 126.89148
+    },
+    {
+      "text": "상암DMC홍보관, YTN",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.577536,
+      "lng": 126.891372
+    },
+    {
+      "text": "상암사거리.월드컵경기장북측",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.573891,
+      "lng": 126.898172
+    },
+    {
+      "text": "북가좌동삼거리(중)",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.5756,
+      "lng": 126.904484
+    },
+    {
+      "text": "마포농수산물시장.월드컵공원",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.566146,
+      "lng": 126.89747
+    },
+    {
+      "text": "디지털미디어시티역2번출구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.57514,
+      "lng": 126.89973
+    },
+    {
+      "text": "월드컵경기장북측",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.572926,
+      "lng": 126.899382
+    },
+    {
+      "text": "월드컵경기장서측.문화비축기지",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.569243,
+      "lng": 126.894824
+    },
+    {
+      "text": "월드컵파크3단지.난지천공원",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.572514,
+      "lng": 126.888454
+    },
+    {
+      "text": "월드컵경기장입구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.562598,
+      "lng": 126.903026
+    },
+    {
+      "text": "월드컵경기장남측.월드컵공원",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.566615,
+      "lng": 126.896002
+    },
+    {
+      "text": "월드컵경기장서측.문화비축기지",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.569084,
+      "lng": 126.895192
+    },
+    {
+      "text": "마포구청",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.562829,
+      "lng": 126.902964
+    },
+    {
+      "text": "월드컵파크3단지",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.572686,
+      "lng": 126.888319
+    },
+    {
+      "text": "월드컵경기장역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.569657,
+      "lng": 126.900207
+    },
+    {
+      "text": "월드컵경기장역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.569533,
+      "lng": 126.900313
+    },
+    {
+      "text": "마포구청.농수산물시장;마포구청.마포구청역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.566243,
+      "lng": 126.899622
+    },
+    {
+      "text": "마포농수산물시장.월드컵경기장",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.566163,
+      "lng": 126.897291
+    },
+    {
+      "text": "공항철도디지털미디어시티역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.577014,
+      "lng": 126.898122
+    },
+    {
+      "text": "공항철도디지털미디어시티역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.576707,
+      "lng": 126.898876
+    },
+    {
+      "text": "디지털미디어시티역3번출구A",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.575353,
+      "lng": 126.900476
+    },
+    {
+      "text": "디지털미디어시티역3번출구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.575646,
+      "lng": 126.900522
+    },
+    {
+      "text": "디지털미디어시티역",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.574931,
+      "lng": 126.900504
+    },
+    {
+      "text": "상암동입구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.573793,
+      "lng": 126.899397
+    },
+    {
+      "text": "상암사거리.월드컵경기장북측",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.573723,
+      "lng": 126.897943
+    },
+    {
+      "text": "상암초등학교",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.576608,
+      "lng": 126.893432
+    },
+    {
+      "text": "상암초등학교",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.576446,
+      "lng": 126.893308
+    },
+    {
+      "text": "월드컵파크4단지후문.JTBC",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.577673,
+      "lng": 126.889939
+    },
+    {
+      "text": "월드컵파크4단지후문.JTBC",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.577354,
+      "lng": 126.889877
+    },
+    {
+      "text": "KBS미디어센터",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.576329,
+      "lng": 126.891404
+    },
+    {
+      "text": "월드컵공원입구.문화비축기지입구",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.568267,
+      "lng": 126.892619
+    },
+    {
+      "text": "월드컵파크6단지",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.57776,
+      "lng": 126.887631
+    },
+    {
+      "text": "청구아파트.참누리아파트",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.573905,
+      "lng": 126.90312
+    },
+    {
+      "text": "청구아파트.참누리아파트",
+      "kind": "bus",
+      "icon": "bus",
+      "minZoom": 16.5,
+      "lat": 37.574293,
+      "lng": 126.90271
+    }
+  ],
+  "marks": [
+    {
+      "id": 1,
+      "kind": "venue",
+      "zone": "",
+      "lat": 37.570864,
+      "lng": 126.894158
+    },
+    {
+      "id": 2,
+      "kind": "station-worldCup",
+      "zone": "",
+      "lat": 37.569518,
+      "lng": 126.899327
+    },
+    {
+      "id": 3,
+      "kind": "exit-1",
+      "zone": "worldCup",
+      "lat": 37.5682,
+      "lng": 126.899072
+    },
+    {
+      "id": 4,
+      "kind": "exit-2",
+      "zone": "worldCup",
+      "lat": 37.569708,
+      "lng": 126.899019
+    },
+    {
+      "id": 5,
+      "kind": "exit-3",
+      "zone": "worldCup",
+      "lat": 37.570616,
+      "lng": 126.898967
+    }
+  ]
+}

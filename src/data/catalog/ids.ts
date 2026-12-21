@@ -11,6 +11,11 @@ export const HERO_ROCK_SERIES = 'herorock'
 export const HERO_ROCK_2026_ID = 'c108bb49-35c1-4607-ab5f-c52869eb1dfa'
 export const HERO_ROCK_2026_KEY = `${HERO_ROCK_SERIES}2026`
 
+/** The Seoul Hero Rock Festival (April, another venue than Incheon's: its own festival code). */
+export const HERO_ROCK_SEOUL_SERIES = 'herorockseoul'
+export const HERO_ROCK_SEOUL_2026_ID = 'b69ecaaf-b0cb-4d5c-ac55-4e1f0c16b2c9'
+export const HERO_ROCK_SEOUL_2026_KEY = `${HERO_ROCK_SEOUL_SERIES}2026`
+
 export const PENTAPORT_SERIES = 'pentaport'
 export const PENTAPORT_2026_ID = '8eeb7b87-f5c7-455c-b6de-a772fd37b671'
 export const PENTAPORT_2026_KEY = `${PENTAPORT_SERIES}2026`

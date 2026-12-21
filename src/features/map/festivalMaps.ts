@@ -1,9 +1,10 @@
-import { BML_SERIES, BUSAN_ROCK_SERIES, CDF_SERIES, GRAND_MINT_SERIES, HERO_ROCK_SERIES, JUMF_SERIES, LETS_ROCK_SERIES, MISTLETOE_SERIES, OUF_SERIES, PENTAPORT_SERIES, SJF_SERIES, THE_GLOW_SERIES, WONDERLIVET_SERIES } from '../../data/catalog/ids'
+import { BML_SERIES, BUSAN_ROCK_SERIES, CDF_SERIES, GRAND_MINT_SERIES, HERO_ROCK_SEOUL_SERIES, HERO_ROCK_SERIES, JUMF_SERIES, LETS_ROCK_SERIES, MISTLETOE_SERIES, OUF_SERIES, PENTAPORT_SERIES, SJF_SERIES, THE_GLOW_SERIES, WONDERLIVET_SERIES } from '../../data/catalog/ids'
 import { isInsideBounds, type LatLng, type LatLngBounds } from '../../lib/geo'
 import bmlMeta from '../../assets/maps/bml.json'
 import busanRockMeta from '../../assets/maps/busanrock.json'
 import gmfMeta from '../../assets/maps/gmf.json'
 import heroRockMeta from '../../assets/maps/herorock.json'
+import heroRockSeoulMeta from '../../assets/maps/herorockseoul.json'
 import kintexMeta from '../../assets/maps/kintex.json'
 import cdfMeta from '../../assets/maps/cdf.json'
 import mistletoeMeta from '../../assets/maps/mistletoe.json'
@@ -239,6 +240,8 @@ const MAPS: Record<string, FestivalMap> = {
     parseMapMeta(heroRockMeta),
     folder('../../assets/maps/herorock/', import.meta.glob<string>('../../assets/maps/herorock/**/*.{svg,webp}', { eager: true, query: '?url', import: 'default' })),
   ),
+  // 문화비축기지: the big area map alone (scripts/map/layers/herorockseoul/), its April 2026 site map not drawn.
+  [HERO_ROCK_SEOUL_SERIES]: withImages(parseMapMeta(heroRockSeoulMeta), filesOf('herorockseoul')),
   // Maps drawn from the official map's zones (scripts/map/layers/lib/venue-map.mjs)
   [JUMF_SERIES]: withImages(parseMapMeta(jumfMeta), filesOf('jumf')),
   [BML_SERIES]: withImages(parseMapMeta(bmlMeta), filesOf('bml')),
