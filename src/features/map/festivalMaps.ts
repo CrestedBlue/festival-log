@@ -1,4 +1,4 @@
-import { BML_SERIES, BUSAN_ROCK_SERIES, CDF_SERIES, GRAND_MINT_SERIES, HERO_ROCK_SEOUL_SERIES, HERO_ROCK_SERIES, JUMF_SERIES, LETS_ROCK_SERIES, MISTLETOE_SERIES, OUF_SERIES, PENTAPORT_SERIES, SJF_SERIES, THE_GLOW_SERIES, WONDERLIVET_SERIES } from '../../data/catalog/ids'
+import { BML_SERIES, BUSAN_ROCK_SERIES, CDF_SERIES, FMS_SERIES, GRAND_MINT_SERIES, HERO_ROCK_SEOUL_SERIES, HERO_ROCK_SERIES, JUMF_SERIES, LETS_ROCK_SERIES, MISTLETOE_SERIES, OUF_SERIES, PENTAPORT_SERIES, SJF_SERIES, THE_GLOW_SERIES, WONDERLIVET_SERIES } from '../../data/catalog/ids'
 import { isInsideBounds, type LatLng, type LatLngBounds } from '../../lib/geo'
 import bmlMeta from '../../assets/maps/bml.json'
 import busanRockMeta from '../../assets/maps/busanrock.json'
@@ -224,7 +224,7 @@ const folder = (prefix: string, files: Record<string, string>) =>
 const MAP_FILES = import.meta.glob<string>('../../assets/maps/*/**/*.{svg,webp}', { eager: true, query: '?url', import: 'default' })
 const filesOf = (code: string) => folder(`../../assets/maps/${code}/`, Object.fromEntries(Object.entries(MAP_FILES).filter(([path]) => path.startsWith(`../../assets/maps/${code}/`))))
 // KINTEX's second exhibition centre for the festivals there whose own map is still to come: the big area map alone
-// (scripts/map/layers/wonderlivet/app.mjs; today THE GLOW), the festival naming itself in the credit.
+// (scripts/map/layers/wonderlivet/app.mjs; today THE GLOW and FMS), the festival naming itself in the credit.
 const KINTEX_MAP = withImages(parseMapMeta(kintexMeta), filesOf('kintex'))
 const kintexFor = (festival: string): FestivalMap => ({ ...KINTEX_MAP, attribution: KINTEX_MAP.attribution.replace('지도: 공연장', `지도: ${festival} 공연장`) })
 const GMF_META = parseMapMeta(gmfMeta)
@@ -256,6 +256,8 @@ const MAPS: Record<string, FestivalMap> = {
   // THE GLOW uses halls 7, 8, 9 and 10A of the same building (2026): the KINTEX area map, naming THE GLOW. Its official
   // map (map-src/theglow/official-map-2026.jpg) draws the halls inside, not yet redrawn (TODO, 지난 회차 지도).
   [THE_GLOW_SERIES]: kintexFor('더 글로우'),
+  // FIRST MUSIC STATION: its halls and festival map are not out yet.
+  [FMS_SERIES]: kintexFor('퍼스트 뮤직 스테이션'),
   // 201P in Sinchon: the big area map alone (scripts/map/layers/mistletoe/), a club gig having no site map.
   [MISTLETOE_SERIES]: withImages(parseMapMeta(mistletoeMeta), filesOf('mistletoe')),
   // Paradise City on Yeongjong island: the big area map alone (scripts/map/layers/ouf/), one stage and no site map.

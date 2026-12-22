@@ -1,6 +1,7 @@
 import { BML } from './bml'
 import { BUSAN_ROCK } from './busanRock'
 import { CDF } from './cdf'
+import { FMS } from './fms'
 import { GRAND_MINT } from './grandMint'
 import { HERO_ROCK } from './heroRock'
 import { HERO_ROCK_SEOUL } from './heroRockSeoul'
@@ -32,4 +33,5 @@ export const SERIES: Readonly<Record<string, FestivalSeries>> = {
   [THE_GLOW.code]: THE_GLOW,
   [MISTLETOE.code]: MISTLETOE,
   [OUF.code]: OUF,
+  [FMS.code]: FMS,
 }

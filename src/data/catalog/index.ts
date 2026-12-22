@@ -7,6 +7,7 @@ import type { TicketSeller } from './tickets'
 import { BML_2026_NOTICE_BLOCKS, BML_2026_NOTICES, BML_2026_TICKETS, createBml2026 } from './bml2026'
 import { BUSAN_ROCK_2026_NOTICE_BLOCKS, BUSAN_ROCK_2026_NOTICES, BUSAN_ROCK_2026_TICKETS, createBusanRock2026 } from './busanRock2026'
 import { CDF_2026_LINEUP, CDF_2026_NOTICE_BLOCKS, CDF_2026_NOTICES, CDF_2026_TICKETS, createCdf2026 } from './cdf2026'
+import { FMS_2027_LINEUP, FMS_2027_NOTICE_BLOCKS, FMS_2027_NOTICES, FMS_2027_TICKETS, createFms2027 } from './fms2027'
 import { GRAND_MINT_2026_NOTICE_BLOCKS, GRAND_MINT_2026_NOTICES, GRAND_MINT_2026_TICKETS, createGrandMint2026 } from './grandMint2026'
 import { HERO_ROCK_2026_LINEUP, HERO_ROCK_2026_NOTICE_BLOCKS, HERO_ROCK_2026_NOTICES, HERO_ROCK_2026_TICKETS, createHeroRock2026 } from './heroRock2026'
 import { HERO_ROCK_SEOUL_2026_NOTICE_BLOCKS, HERO_ROCK_SEOUL_2026_NOTICES, createHeroRockSeoul2026 } from './heroRockSeoul2026'
@@ -37,6 +38,9 @@ import {
   CDF_2026_ID,
   CDF_2026_KEY,
   CDF_SERIES,
+  FMS_2027_ID,
+  FMS_2027_KEY,
+  FMS_SERIES,
   GRAND_MINT_2026_ID,
   GRAND_MINT_2026_KEY,
   GRAND_MINT_SERIES,
@@ -318,6 +322,18 @@ export const CATALOG: readonly CatalogEntry[] = [
     lineup: [],
     tickets: THE_GLOW_2026_TICKETS,
     updatedAt: '2026-11-08',
+  },
+  {
+    id: FMS_2027_ID,
+    legacyIds: [],
+    series: FMS_SERIES,
+    key: FMS_2027_KEY,
+    create: createFms2027,
+    notices: FMS_2027_NOTICES,
+    noticeBlocks: FMS_2027_NOTICE_BLOCKS,
+    lineup: FMS_2027_LINEUP,
+    tickets: FMS_2027_TICKETS,
+    updatedAt: '2026-12-22',
   },
 ]
 

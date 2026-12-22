@@ -70,3 +70,8 @@ export const MISTLETOE_2026_KEY = `${MISTLETOE_SERIES}2026`
 export const OUF_SERIES = 'ouf'
 export const OUF_2026_ID = '7957bba2-ac5b-4779-b303-98036ab6eb92'
 export const OUF_2026_KEY = `${OUF_SERIES}2026`
+
+/** FIRST MUSIC STATION (FMS): an indoor festival at KINTEX each January. */
+export const FMS_SERIES = 'fms'
+export const FMS_2027_ID = '5e595f84-b5f4-4330-8a59-a3f9de5e5fd1'
+export const FMS_2027_KEY = `${FMS_SERIES}2027`

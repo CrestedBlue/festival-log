@@ -37,6 +37,7 @@ export const ARTIST_NAMES: readonly (readonly string[])[] = [
   ['나상현씨밴드', 'Band Nah'],
   ['페퍼톤스', 'Peppertones'],
   ['하이파이유니콘', 'Hi-Fi Un!corn'],
+  ['정우', 'JUNGWOO'],
   ['이승윤', 'Lee Seung Yoon'],
   ['더 로즈', 'THE ROSE'],
   ['리센느', 'RESCENE'],
