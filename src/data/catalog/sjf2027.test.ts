@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { FestivalSchema } from '../schema'
 import { SJF_2027_ID, SJF_2027_KEY, SJF_SERIES } from './ids'
 import { catalogEntry } from './index'
-import { SJF_2027_NOTICES, createSjf2027 } from './sjf2027'
+import { SJF_2027_NOTICES, SJF_2027_TICKETS, createSjf2027 } from './sjf2027'
 import { createSjf2026 } from './sjf2026'
 
 describe('createSjf2027', () => {
@@ -25,7 +25,7 @@ describe('createSjf2027', () => {
   })
 
   test('is in the catalog with its timetable and map tabs closed', () => {
-    expect(catalogEntry(SJF_2027_ID)).toMatchObject({ series: SJF_SERIES, key: SJF_2027_KEY, lineup: [], tickets: [], closedTabs: ['timetable', 'map'] })
+    expect(catalogEntry(SJF_2027_ID)).toMatchObject({ series: SJF_SERIES, key: SJF_2027_KEY, lineup: [], tickets: SJF_2027_TICKETS, closedTabs: ['timetable', 'map'] })
     expect(SJF_2027_KEY).toBe('sjf2027')
   })
 })

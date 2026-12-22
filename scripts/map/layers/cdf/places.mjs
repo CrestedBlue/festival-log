@@ -1,4 +1,5 @@
-// What the COUNTDOWN FANTASY 2026-2027 festival map (map-src/cdf/official-map-2026.jpg, official Instagram 2026-12-08)
+// What the COUNTDOWN FANTASY 2026-2027 festival map (map-src/cdf/official-map-2026.jpg, official Instagram 2026-12-22; the sleep zone
+// and hall 8's bar moved from the 12-08 one)
 // shows, in its pixels as read on a 1725-pixel-wide view (the file is 2250 wide). The map is a flat plan with the 킨텍스역
 // end on the left: the top row is the south-east row of halls (6, 7A, 7B, 8), the bottom one halls 10A and 9. Each row
 // is laid onto the real halls (../wonderlivet/halls.mjs) in metres along and across its row, scaled to the halls (the
@@ -45,7 +46,7 @@ export const PINS = {
   gate10a: ['h10a', [732, 937]],
   gate9b: ['h9', [1287, 937]],
   bar7a: ['top', [704, 664]],
-  sleep: ['top', [486, 715]],
+  sleep: ['top', [1079, 443]],
   contents: ['top', [783, 443]],
   mintShop: ['top', [888, 443]],
   artZone: ['top', [931, 443]],
@@ -53,7 +54,7 @@ export const PINS = {
   photo7bWest: ['top', [783, 570]],
   photo7bEast: ['top', [995, 593]],
   medical7b: ['top', [896, 734]],
-  bar8: ['top', [1080, 443]],
+  bar8: ['top', [1079, 593]],
   smoking: ['top', [1677, 877]],
   photo10a: ['h10a', [654, 1027]],
   bar10a: ['h10a', [654, 1091]],

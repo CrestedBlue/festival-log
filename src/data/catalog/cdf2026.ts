@@ -14,7 +14,8 @@ import type { NoticeBlock } from './noticeBlock'
  * 카운트다운 판타지 2026-2027 (COUNTDOWN FANTASY 2026-2027, 2026-12-31 13:30 – 2027-01-01 05:00, KINTEX halls 6–9).
  * Source: the official Instagram (@countdownfantasy): the first line-up post (2026-10-06), the second (2026-11-03), the final (2026-12-01), the ticket posts
  * (10-12, 10-13), the show-times post (10-21), the priority-entry ticket post (11-26), the on-site contents post (12-03), and
- * the festival map (2026-12-08: instagram.com/p/DgrqPmbEq0Y) and timetable (12-08: instagram.com/p/DgrqyAEErxP) posts; the
+ * the festival map (2026-12-08: instagram.com/p/DgrqPmbEq0Y, redone with each space's hours 12-22:
+ * …/p/DhPrq0Qn0M5/) and timetable (12-08: instagram.com/p/DgrqyAEErxP) posts; the
  * notices on the NOL ticket page (nol.yanolja.com/ticket/products/26014568).
  * One day on the official posts ("12월 31일 단 하루") though it runs past midnight, so it starts and ends on 12-31 and the
  * times after midnight are as the timetable prints them.
@@ -60,10 +61,10 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '상품 **새 신발**(헌신새신)·**한우**(베개싸움)·**하이디라오**(양말)',
     '깔롱 de 카다판 우승자 **내년 CDF 티켓** · 무대 위 소감 발표',
     '새.복.받 세배 이벤트 · **럭키 민티 복권** · 아티스트 2팀 민티 변신',
-    '유희-왕 선발대회 상품 **홍삼**',
-    '컬링은 **팀전** · 베개싸움은 **남녀 부문** 분리',
-    '**1인용 트램펄린**(안전 유의) · **DIY 깃발 만들기** 운영',
-    '**슬립존** 7홀 · **컬처부스** 7팀 · 아티스트 부스는 시간 상이',
+    '유희-왕 선발대회 상품 **홍삼** · 컬링은 **팀전**',
+    '베개싸움 **남녀 부문** 분리 · **1인용 트램펄린**(안전 유의)',
+    '**DIY 깃발 만들기** · **컬처부스** 7팀 · 아티스트 부스 시간 상이',
+    '**슬립존** 8홀 **13:20–04:30** · VIVID 종료 후 20–30분 재정비',
   ]),
   noticeBlock('food', '푸드존', [
     '**푸드존** 10A홀 · **12:30–03:00**',

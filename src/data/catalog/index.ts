@@ -19,7 +19,7 @@ import { PENTAPORT_2025_NOTICES, createPentaport2025 } from './pentaport2025'
 import { PENTAPORT_2025_NOTICE_BLOCKS } from './pentaportNoticeBlocks'
 import { PENTAPORT_2026_NOTICE_BLOCKS, PENTAPORT_2026_NOTICES, createPentaport2026 } from './pentaport2026'
 import { PENTAPORT_2027_NOTICES, createPentaport2027 } from './pentaport2027'
-import { SJF_2027_NOTICES, createSjf2027 } from './sjf2027'
+import { SJF_2027_NOTICES, SJF_2027_TICKETS, createSjf2027 } from './sjf2027'
 import { SJF_2026_NOTICE_BLOCKS, SJF_2026_NOTICES, SJF_2026_TICKETS, createSjf2026 } from './sjf2026'
 import { THE_GLOW_2026_NOTICE_BLOCKS, THE_GLOW_2026_NOTICES, THE_GLOW_2026_TICKETS, createTheGlow2026 } from './theGlow2026'
 import {
@@ -248,7 +248,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     noticeBlocks: CDF_2026_NOTICE_BLOCKS,
     lineup: CDF_2026_LINEUP,
     tickets: CDF_2026_TICKETS,
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-23',
   },
   {
     id: BML_2026_ID,
@@ -270,10 +270,10 @@ export const CATALOG: readonly CatalogEntry[] = [
     create: createSjf2027,
     notices: SJF_2027_NOTICES,
     lineup: [],
-    tickets: [],
+    tickets: SJF_2027_TICKETS,
     // only the dates and venue are out (COLLECT.md: a new edition opens these when the line-up / this year's map come in)
     closedTabs: ['timetable', 'map'],
-    updatedAt: '2026-12-17',
+    updatedAt: '2026-12-23',
   },
   {
     id: SJF_2026_ID,

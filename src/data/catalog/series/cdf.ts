@@ -38,7 +38,7 @@ const PINS: readonly Pin[] = [
   at('fnb', { name: '식음료 부스', kind: 'food', detail: '10A홀 · 12:30–03:00' }, 37.665913, 126.7406),
   at('eating', { name: '취식존', kind: 'eating', detail: '10A홀 · 음식은 지정 구역에서만, 스테이지 반입 불가' }, 37.665507, 126.740959),
   at('bar-7a', { ...BAR, detail: '7A홀' }, 37.664728, 126.74335),
-  at('bar-8', { ...BAR, detail: '8홀' }, 37.663896, 126.743372),
+  at('bar-8', { ...BAR, detail: '8홀' }, 37.664039, 126.743056),
   at('bar-10a', { ...BAR, detail: '10A홀' }, 37.665732, 126.741222),
   at('bar-9', { ...BAR, detail: '9홀' }, 37.66534, 126.740284),
   at('contents', { name: '콘텐츠존', kind: 'etc', mapIcon: 'promotionBooth', detail: '7B홀 · 13:20–05:00 · 사전 접수 13:20부터' }, 37.66439, 126.743724),
@@ -48,7 +48,7 @@ const PINS: readonly Pin[] = [
   at('photo-7b-west', { ...PHOTO, detail: '7B홀' }, 37.664509, 126.743455),
   at('photo-7b-east', { ...PHOTO, detail: '7B홀' }, 37.664178, 126.743155),
   at('photo-10a', { ...PHOTO, detail: '10A홀' }, 37.665691, 126.741362),
-  at('sleep', { name: '슬립존', kind: 'etc', detail: '7A홀 · WHITEMOON LOUNGE 안' }, 37.665138, 126.7435),
+  at('sleep', { name: '슬립존', kind: 'etc', detail: '8홀 · 13:20–04:30' }, 37.663898, 126.743373),
   at('smoking', { name: '흡연 구역 (대략)', kind: 'smoking', detail: '8홀과 9홀 사이 로비 끝 바깥' }, 37.663312, 126.741746),
   at('restroom-6', { ...RESTROOM, detail: '6홀 안' }, 37.665267, 126.744403),
   at('restroom-7a', { ...RESTROOM, detail: '7A홀' }, 37.665094, 126.743246),
@@ -76,7 +76,7 @@ export const CDF: FestivalSeries = {
   // Every 2026-2027 post up to the show-times post of 2026-10-21 was read (2026-10-28); the ones before 9/22 are the
   // last edition's. The 10/29 posts (group tickets, sponsor and MD calls; read 2026-10-30) add nothing for visitors.
   // The 11/26 post (priority-entry tickets: VIVID PLANET 27 in hall 8, STATION STARDUST in hall 9) was read 2026-11-27.
-  sources: [{ method: '인스타', value: '@countdownfantasy', lastScrapedPostDate: '2026-12-21' }],
+  sources: [{ method: '인스타', value: '@countdownfantasy', lastScrapedPostDate: '2026-12-22' }],
   // From the 2026-2027 line-up poster (2026-10-28): its logo on the night sky, lifted onto a night-blue circle
   // (scripts/art/build-cdf.mjs), and the poster's neon green darkened for the main color (cream text on it).
   // Stage colors are the 2026-2027 timetable's (cyan, orange, white, neon green), darkened so light text reads on them;

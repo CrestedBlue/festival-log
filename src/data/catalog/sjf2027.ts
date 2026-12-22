@@ -1,6 +1,7 @@
 import type { Festival } from '../schema'
 import { SJF_2027_ID } from './ids'
 import { SJF } from './series/sjf'
+import { SELLERS, type TicketSeller } from './tickets'
 
 /**
  * 서울재즈페스티벌 2027 (The 19th Seoul Jazz Festival 2027, 2027-05-21 – 05-23, Olympic Park, Seoul).
@@ -16,6 +17,9 @@ export const SJF_2027_NOTICES: readonly string[] = [
   '블라인드 티켓 **12/23(수) 12:00** 멜론티켓 오픈\n3일권 **390,000원** · 한 ID당 **2매** 제한\n예매 기간 **12/23(수) 12:00 – 12/29(화) 23:59**\n**한정 수량**, 조기 매진 가능',
   '라인업·타임테이블·행사장 지도 발표 전\n나오는 대로 반영',
 ]
+
+/** The blind tickets' seller, as the official post of 2026-12-22 links it (…/reel/DhPCbCii-l5/). */
+export const SJF_2027_TICKETS: readonly TicketSeller[] = [SELLERS.melon(214538)]
 
 export function createSjf2027(): Festival {
   return {
