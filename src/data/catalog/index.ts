@@ -273,7 +273,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     tickets: SJF_2027_TICKETS,
     // only the dates and venue are out (COLLECT.md: a new edition opens these when the line-up / this year's map come in)
     closedTabs: ['timetable', 'map'],
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-24',
   },
   {
     id: SJF_2026_ID,
