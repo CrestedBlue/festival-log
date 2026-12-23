@@ -173,78 +173,74 @@
   line-height: 1.55;
 }
 
-/* Notices by topic: a picture beside a speech-bubble box, zigzagging. The bubble's tail points at its picture. */
+/* Notices by topic: one bordered list, a row a topic that opens its lines. */
 .notice-blocks {
-  display: grid;
-  gap: var(--space-5);
   margin: var(--space-3) 0 var(--space-4);
   padding: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
   list-style: none;
 }
 
-.notice-block {
-  --tail: 14px;
+.notice-blocks > li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.notice-block__head {
   display: grid;
-  grid-template-columns: minmax(0, 18%) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-2);
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  list-style: none;
 }
 
-.notice-block:nth-child(even) {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 18%);
+.notice-block__head::-webkit-details-marker {
+  display: none;
 }
 
-.notice-block:nth-child(even) .notice-block__art {
-  order: 2;
+/* the list clips its corners, so the focus ring is drawn inside the row */
+.notice-block__head:focus-visible {
+  outline-offset: -3px;
+}
+
+/* the chevron: down while closed, up while open */
+.notice-block__head::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border: solid var(--color-ink-soft);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.notice-block[open] > .notice-block__head::after {
+  transform: translateY(2px) rotate(-135deg);
 }
 
 .notice-block__art {
-  width: 100%;
-  height: auto;
-  max-height: 80px;
+  width: 40px;
+  height: 36px;
   object-fit: contain;
   /* the pictures have no shadow of their own: a soft one keeps them off the page */
   filter: drop-shadow(0 3px 3px rgb(74 52 38 / 0.18));
 }
 
-.notice-block:nth-child(odd) .notice-block__art {
-  object-position: left top;
-}
-
-.notice-block:nth-child(even) .notice-block__art {
-  object-position: right top;
-}
-
-.notice-block__bubble {
-  position: relative;
-  padding: var(--space-3) var(--space-2);
-  border: 1.5px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
-}
-
-/* the tail: a corner of the box turned toward the picture, drawn as a rotated square with the box's border */
-.notice-block__bubble::before {
-  content: '';
-  position: absolute;
-  top: var(--space-4);
-  width: var(--tail);
-  height: var(--tail);
-  background: var(--color-paper);
-  border: 1.5px solid var(--color-line);
-  transform: rotate(45deg);
-}
-
-.notice-block:nth-child(odd) .notice-block__bubble::before {
-  left: calc(var(--tail) / -2 - 1px);
-  border-right-color: transparent;
-  border-top-color: transparent;
-}
-
-.notice-block:nth-child(even) .notice-block__bubble::before {
-  right: calc(var(--tail) / -2 - 1px);
-  border-left-color: transparent;
-  border-bottom-color: transparent;
+/* a highlighter stroke in the block's color across the lower part of the title */
+.notice-block__title {
+  justify-self: start;
+  margin: 0;
+  padding: 0 2px;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 800;
+  line-height: 1.3;
+  background: linear-gradient(transparent 50%, color-mix(in srgb, var(--tone) 45%, transparent) 50%);
 }
 
 .notice-block__lines {
@@ -252,7 +248,7 @@
   /* more room between lines than inside a wrapped one, so each line reads as one item */
   gap: 6px;
   margin: 0;
-  padding: 0;
+  padding: var(--space-1) var(--space-3) var(--space-3);
   list-style: none;
   font-size: var(--text-base);
   line-height: 1.4;
@@ -285,13 +281,6 @@
   font-weight: 800;
   /* a time or a price stays on one line */
   white-space: nowrap;
-}
-
-/* the block's name: a highlighter stroke in the block's color across the lower part of the word */
-.notice-block__lines .notice-block__name {
-  padding: 0 2px;
-  background: linear-gradient(transparent 50%, color-mix(in srgb, var(--tone) 45%, transparent) 50%);
-  box-decoration-break: clone;
 }
 
 .channel-list {

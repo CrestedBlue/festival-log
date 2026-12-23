@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { resolveFestival } from '../resolve'
 import { makeUserData } from '../testFixtures'
 import { CATALOG } from './index'
+import { bodyLines } from './noticeBlock'
 import { NOTICE_ART, NOTICE_TOPIC_ORDER, noticeBlock, orderNoticeBlocks } from './noticeArt'
 
 describe('notice blocks', () => {
@@ -41,6 +42,13 @@ describe('notice blocks', () => {
 
     expect(ids('2026-10-28')).toEqual(['entry', 'booking', 'food', 'access'])
     expect(ids('2026-10-29')).toEqual(['entry', 'food', 'access', 'booking'])
+  })
+
+  test('leaves the title off the first line under its row, unless the line runs on from it', () => {
+    const lines = (first: string) => bodyLines(noticeBlock('picnic', '피크닉존', [first, '**피크닉존** 둘째 줄']))
+
+    expect(lines('**피크닉존** 돗자리')).toEqual(['돗자리', '**피크닉존** 둘째 줄'])
+    expect(lines('**피크닉존**·리프레시존')[0]).toBe('**피크닉존**·리프레시존')
   })
 
   test('every festival with notices has them as blocks, in the format', () => {

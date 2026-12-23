@@ -20,7 +20,7 @@ interface Props {
   ticketLink: string | null
   /** Things to know before going, from the festival catalog (admin). */
   notices: readonly string[]
-  /** Topics drawn as a picture beside a speech-bubble box, above the plain notices (admin). */
+  /** Topics a row each that opens, above the plain notices (admin). */
   noticeBlocks?: readonly NoticeBlock[]
   /** Official channels (Instagram, website) from the catalog (admin). */
   sources: readonly CollectionSource[]
@@ -183,7 +183,7 @@ export function InfoView({ festivalId, venueName = null, ticketLink, notices, no
         <h2 id="info-notices" className="panel__title">
           안내
         </h2>
-        <NoticeBlocks blocks={noticeBlocks} />
+        <NoticeBlocks key={festivalId} blocks={noticeBlocks} />
         {notices.length > 0 ? (
           <ul className="notice-list">
             {notices.map((notice) => (
