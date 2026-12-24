@@ -27,7 +27,7 @@
     radial-gradient(circle at 0 50%, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 0 0 / 51% 9px repeat-y,
     radial-gradient(circle at 100% 50%, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 100% 0 / 51% 9px repeat-y;
   flex: none;
-  min-height: 38px;
+  min-height: 28px;
   padding: 0 var(--space-4);
   border: none;
   background: var(--color-paper-deep);
@@ -278,7 +278,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 44px;
+  min-height: 35px;
   padding: 6px 5px;
   border-radius: var(--radius-ticket);
   background: color-mix(in oklab, var(--stage-color) 26%, var(--color-paper));
