@@ -883,4 +883,4 @@
 - (디자인) 부위별로 고르는 화면에서 사용자가 직접 골라 적용(어제의 "지금 글꼴 유지"를 바꿈). 처음 고른 7종은 난잡해서 **4종으로** 줄임: 본문·제목·버튼 Paperlogy, 타임테이블·안내 내용·관리 이름과 날짜 카페24 아네모네 에어, 날짜 칩 다락 넓쩍체, 하단 탭 전주공예고딕체. 부위별 지정은 `src/styles/fonts.css` 한 곳.
 - 아네모네 에어는 `· × – — • ‹ ›` 를 빈칸으로 그려서 `unicode-range` 에서 빼 뒤 글꼴이 그리게 함.
 - 그대로 둔 곳: 지도·관리자 페이지 등의 `--font-display`(Black Han Sans), 타임테이블 공유 이미지(캔버스). 라이선스는 눈누 안내를 본 것.
-- 고르기 화면은 `scripts/font-picker/` 에 남김(배포에 안 들어감): `sh scripts/font-picker/serve.sh`.
+- 고르기 화면은 `main` 에 두지 않고 `font-picker` 브랜치의 `scripts/font-picker/` 에만 남김(`sh scripts/font-picker/serve.sh`).
