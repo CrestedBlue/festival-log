@@ -1,0 +1,175 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>글꼴 고르기</title>
+<style>
+body{margin:0;padding:12px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;background:#d9d9dd;font:13px/1.4 -apple-system,'Apple SD Gothic Neo',sans-serif;color:#1d1b1a}
+#stage{position:relative;width:390px;margin-right:172px}
+iframe{display:block;width:390px;height:780px;border:0;border-radius:14px;background:#fff}
+.pin{position:absolute;left:402px;width:158px;justify-content:space-between;display:none;align-items:center;gap:2px;padding:1px 2px 1px 5px;border-radius:6px;background:#1d1b1a;color:#ffd87a;font-size:10px;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px #0006;z-index:2}
+.pin::before{content:'';position:absolute;right:100%;top:50%;width:12px;border-top:2px solid #1d1b1a}
+.pin.set::before{border-color:#8a5a12}
+.pin select{width:92px;font-size:10px;border:0;border-radius:4px;background:#fff}
+.pin.set{background:#8a5a12;color:#fff}
+aside{width:300px;background:#fff;border-radius:14px;padding:12px}
+aside h1{font-size:16px;margin:0 0 4px}
+aside p{margin:0 0 10px;color:#5f5a55}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+.row select{width:170px}
+button{margin:8px 6px 0 0;padding:6px 10px;border:1px solid #bbb;border-radius:8px;background:#f4f4f6;font:inherit;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;height:190px;margin-top:8px;font:12px/1.5 inherit}
+</style>
+<div id="stage"><iframe id="app" title="앱 화면"></iframe></div>
+<aside>
+  <h1>글꼴 고르기</h1>
+  <p>화면 위 검은 꼬리표나 아래 목록에서 고르세요. 탭은 앱 화면에서 누르면 됩니다.</p>
+  <div id="list"></div>
+  <button id="hide">꼬리표 숨기기</button><button id="reset">전부 현재로</button><button id="copy">설정 복사</button><br><button id="save">지금 설정 저장</button><button id="load">저장한 설정 불러오기</button>
+  <textarea id="out" readonly></textarea>
+</aside>
+<script>
+const G = 'https://cdn.jsdelivr.net/gh/'
+const noon = (p) => G + 'projectnoonnu/' + p
+const score = (n) => noon('noonfonts_six@1.2/S-CoreDream-' + n + '.woff')
+const eland = (n) => noon('noonfonts-20-12@1.0/ELAND_Choice_' + n + '.woff')
+const paper = (n) => noon('2408-3@1.0/Paperlogy-' + n + '.woff2')
+const hs = (n) => G + 'Project-Noonnu/2611111643@hs/hs/HSHwalgongGulim-' + n + '.woff2'
+const PRE = G + 'orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2'
+// [name, css family, [[weight range, url]]]; no files = already loaded by the app
+const FONTS = [
+  ['Pretendard', 'Pretendard Variable', []],
+  ['Black Han Sans', 'Black Han Sans', []],
+  ['Paperlogy', 'p-paper', [['100 400', paper('4Regular')], ['500', paper('5Medium')], ['600', paper('6SemiBold')], ['700', paper('7Bold')], ['800', paper('8ExtraBold')], ['900', paper('9Black')]]],
+  ['어그로체', 'p-aggro', [['100 400', noon('noonfonts_2108@1.1/SBAggroL.woff')], ['500', noon('noonfonts_2108@1.1/SBAggroM.woff')], ['600 900', noon('noonfonts_2108@1.1/SBAggroB.woff')]]],
+  ['HS활공굴림', 'p-hs', [['100 200', hs('Light')], ['300', hs('SemiLight')], ['400', hs('Regular')], ['500 600', hs('Medium')], ['700 900', hs('Bold')]]],
+  ['리아체', 'p-ria', [['100 900', noon('2410-1@1.0/RiaSans-ExtraBold.woff2')]]],
+  ['다락 넓쩍체', 'p-darak', [['100 900', G + 'Project-Noonnu/2612032051@dalockwide-regular/dalockwide-regular/DaLockWide-Regular.woff2']]],
+  ['에스코어드림', 'p-score', [['100 300', score('3Light')], ['400', score('4Regular')], ['500', score('5Medium')], ['600', score('6Bold')], ['700', score('7ExtraBold')], ['800', score('8Heavy')], ['900', score('9Black')]]],
+  ['나눔스퀘어라운드', 'p-nanum', [['400', noon('noonfonts_two@1.0/NanumSquareRound.woff')]]],
+  ['이랜드 초이스체', 'p-eland', [['100 300', eland('L')], ['400 500', eland('M')], ['600 900', eland('B')]]],
+  ['카페24 아네모네 에어', 'p-anemone', [['400', noon('noonfonts_2202@1.0/Cafe24Ohsquareair.woff')]]],
+  ['전주공예고딕체', 'p-jeonju', [['400', noon('noonfonts_2310@1.0/JeonjuCraftGoR.woff2')]]],
+]
+// [key, label, selectors in the app]; "rest" is the body font everything else inherits
+const ROLES = [
+  ['name', '페스티벌 이름', '.app-header__title'],
+  ['section', '섹션 제목', '.panel__title, .month__label'],
+  ['ntitle', '안내 제목', '.notice-block__title'],
+  ['nline', '안내 내용', '.notice-block__lines, .notice-list'],
+  ['date', '날짜 칩', '.day-ticket'],
+  ['stage', '스테이지', '.tt-stage-head__name'],
+  ['hours', '시간 눈금', '.tt-hours > *'],
+  ['artist', '가수 이름', '.tt-set__artist'],
+  ['time', '공연 시간', '.tt-set__time'],
+  ['maplink', '지도 바로가기 버튼', '.venue-link'],
+  ['seller', '예매처 칩', '.ticket-seller'],
+  ['segment', '관리: 전환 버튼', '.segmented button'],
+  ['year', '관리: 연도 칩', '.chip-row .chip'],
+  ['btn', '저장·취소 버튼', '.btn'],
+  ['fname', '관리: 이름', '.fest-row__name'],
+  ['fmeta', '관리: 날짜', '.fest-row__meta'],
+  ['nav', '하단 탭', '.bottom-nav__item'],
+  ['rest', '나머지 본문', null],
+]
+// what the app uses now (src/styles/fonts.css); a part not named here is Paperlogy
+const DEFAULT = Object.fromEntries([
+  ...['nline', 'stage', 'hours', 'artist', 'time', 'fname', 'fmeta'].map((k) => [k, '카페24 아네모네 에어']),
+  ['date', '다락 넓쩍체'], ['nav', '전주공예고딕체'],
+])
+const CHARS = '가나다라마바사아자차카타파하0123456789·×–—•‹›…~()/:+%,.&#@!?★☆▾▴'
+const $ = (id) => document.getElementById(id)
+const app = $('app'), stage = $('stage')
+let picked = {}
+try { picked = JSON.parse(localStorage.getItem('font-picker')) || {} } catch {}
+const split = (p) => {
+  if (!p.button) return p
+  const { button, ...rest } = p
+  return { maplink: button, seller: button, segment: button, year: button, btn: button, ...rest }
+}
+picked = split(picked)
+const blanks = {} // font name -> unicode-range of characters the file draws empty
+
+const faces = ([name, fam, files]) => files.map(([w, url]) => `@font-face{font-family:'${fam}';font-weight:${w};src:url(${url})}`).join('')
+  + (blanks[name] ? [...new Set(files.map(([w]) => w))].map((w) => `@font-face{font-family:'${fam}';font-weight:${w};src:url(${PRE});unicode-range:${blanks[name]}}`).join('') : '')
+
+// a face that holds an empty glyph never falls back by itself: find those and hand them to Pretendard
+async function findBlanks([name, , files]) {
+  if (name in blanks || !files.length) return
+  const probe = new FontFace('probe-' + name.length + Math.random().toString(36).slice(2), `url(${files[0][1]})`)
+  await probe.load(); document.fonts.add(probe)
+  const c = document.createElement('canvas'); c.width = c.height = 64
+  const x = c.getContext('2d', { willReadFrequently: true }); x.font = `32px "${probe.family}"`
+  blanks[name] = [...CHARS].filter((ch) => { x.clearRect(0, 0, 64, 64); x.fillText(ch, 8, 44); return !x.getImageData(0, 0, 64, 64).data.some((v, i) => i % 4 === 3 && v > 0) })
+    .map((ch) => 'U+' + ch.codePointAt(0).toString(16)).join(',')
+}
+
+async function apply() {
+  localStorage.setItem('font-picker', JSON.stringify(picked))
+  const used = FONTS.filter(([n]) => Object.values(picked).includes(n))
+  await Promise.all(used.map((f) => findBlanks(f).catch(() => { $('out').value = f[0] + ' 글꼴을 불러오지 못했습니다' })))
+  const doc = app.contentDocument
+  if (!doc?.head) return
+  let css = used.map(faces).join('')
+  for (const [key, , sel] of ROLES) {
+    const font = FONTS.find(([n]) => n === picked[key])
+    if (!font) continue
+    const stack = `'${font[1]}','Pretendard Variable',sans-serif`
+    const bold = (key === 'name' || key === 'section') && font[0] !== 'Black Han Sans' ? 'font-weight:800!important;' : ''
+    css += sel ? `${sel.split(',').map((s) => `${s},${s} *`).join(',')}{font-family:${stack}!important;${bold}}` : `:root{--font-body:${stack}}`
+  }
+  let style = doc.getElementById('picker')
+  if (!style) { style = doc.createElement('style'); style.id = 'picker'; doc.head.append(style) }
+  style.textContent = css
+  $('out').value = ROLES.map(([k, label]) => `${label}: ${picked[k] || '현재 (' + (DEFAULT[k] || 'Paperlogy') + ')'}`).join('\n')
+  for (const s of document.querySelectorAll('select')) { s.value = picked[s.dataset.role] || ''; s.closest('.pin')?.classList.toggle('set', !!picked[s.dataset.role]) }
+}
+
+function makeSelect(key, label) {
+  const s = document.createElement('select'); s.dataset.role = key; s.setAttribute('aria-label', label)
+  s.add(new Option('현재', ''))
+  for (const [n] of FONTS) s.add(new Option(n, n))
+  s.onchange = () => { s.value ? (picked = { ...picked, [key]: s.value }) : delete picked[key]; s.blur(); apply() }
+  return s
+}
+const pins = ROLES.map(([key, label, sel]) => {
+  const row = document.createElement('div'); row.className = 'row'; row.append(label, makeSelect(key, label)); $('list').append(row)
+  const pin = document.createElement('label'); pin.className = 'pin'; pin.append(label, makeSelect(key, label)); stage.append(pin)
+  return { key, sel: sel ?? '.ticket-row__empty, .channel-list__name, .manage__hint, .venue-strip__name', pin }
+})
+let hidden = false
+// keep each tag beside the first visible piece of its part, pushing it down when two would overlap
+function place() {
+  const doc = app.contentDocument
+  const taken = []
+  for (const { sel, pin } of pins) {
+    const el = !hidden && doc?.body && [...doc.querySelectorAll(sel)].find((e) => {
+      const r = e.getBoundingClientRect()
+      if (!r.width || r.bottom < 8 || r.top > app.clientHeight - 8) return false
+      const hit = doc.elementFromPoint(Math.min(Math.max(r.left + 6, 0), 389), Math.min(Math.max(r.top + r.height / 2, 0), app.clientHeight - 1))
+      return hit && e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.contains(hit)
+    })
+    if (!el) { pin.style.display = 'none'; continue }
+    pin.style.display = 'flex'
+    const r = el.getBoundingClientRect(), h = pin.offsetHeight
+    let y = Math.max(0, r.top + Math.min(r.height, 40) / 2 - h / 2)
+    while (taken.some((t) => y < t + h + 2 && y + h + 2 > t)) y += 1
+    taken.push(y); pin.style.top = y + 'px'
+    pin.onmouseenter = () => (el.style.outline = '2px dashed #d9482e')
+    pin.onmouseleave = () => (el.style.outline = '')
+  }
+}
+// do not move a tag while its list is open
+setInterval(() => { if (!document.activeElement?.closest('.pin')) place() }, 300)
+$('hide').onclick = () => { hidden = !hidden; $('hide').textContent = hidden ? '꼬리표 보이기' : '꼬리표 숨기기'; place() }
+$('reset').onclick = () => { picked = {}; apply() }
+$('copy').onclick = () => navigator.clipboard.writeText($('out').value).then(() => ($('copy').textContent = '복사됨'), () => $('out').select())
+
+$('save').onclick = () => { localStorage.setItem('font-picker-saved', JSON.stringify(picked)); $('save').textContent = '저장됨' }
+$('load').onclick = () => { try { picked = split(JSON.parse(localStorage.getItem('font-picker-saved')) || picked) } catch {} apply() }
+
+let saved
+try { saved = JSON.parse(localStorage.getItem('festival-log:data')) } catch {}
+if (!saved?.myFestivalIds?.length) {
+  const id = 'c108bb49-35c1-4607-ab5f-c52869eb1dfa'
+  localStorage.setItem('festival-log:data', JSON.stringify({ version: 2, myFestivalIds: [id], activeFestivalId: id, favorites: [], userPins: {}, ticketLinks: {}, archivedFestivals: [], seenUpdates: {} }))
+}
+app.onload = apply
+app.src = './index.html#/timetable'
+</script>
