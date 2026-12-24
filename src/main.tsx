@@ -8,6 +8,7 @@ import { watchForUpdates } from './lib/swUpdate'
 import './styles/tokens.css'
 import './styles/global.css'
 import './styles/shell.css'
+import './styles/fonts.css'
 
 const ADMIN_RETRY_KEY = 'festival-log:admin-retry'
 

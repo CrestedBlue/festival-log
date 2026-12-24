@@ -1,0 +1,44 @@
+/*
+ * The free fonts picked for each part of the app (docs/HISTORY.md, 2026-12-24). All come from jsdelivr like Pretendard,
+ * so the service worker keeps them for offline use.
+ * Cafe24 Ohsquare air draws · × – — • ‹ › as empty glyphs: its unicode-range leaves them out, so the next font in
+ * the stack draws them.
+ */
+@font-face { font-family: 'Paperlogy'; font-weight: 100 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 500; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 600; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 700; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 800; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2'); }
+
+@font-face { font-family: 'Jeonju Craft Gothic'; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2310@1.0/JeonjuCraftGoR.woff2') format('woff2'); }
+@font-face { font-family: 'DaLock Wide'; font-weight: 100 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2612032051@dalockwide-regular/dalockwide-regular/DaLockWide-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Cafe24 Ohsquare Air'; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202@1.0/Cafe24Ohsquareair.woff') format('woff'); unicode-range: U+0-B6, U+B8-D6, U+D8-2012, U+2015-2021, U+2023-2038, U+203B-10FFFF; }
+
+/* `:root` in front so these win over the feature stylesheets whatever order they load in. */
+/* The header and section titles were set in Black Han Sans, heavy at 400. */
+:root .app-header__title,
+:root .panel__title,
+:root .month__label {
+  font-family: var(--font-body);
+  font-weight: 800;
+}
+
+:root .notice-block__lines,
+:root .notice-list,
+:root .tt-stage-head__name,
+:root .tt-hours,
+:root .tt-set__artist,
+:root .tt-set__time,
+:root .fest-row__name,
+:root .fest-row__meta {
+  font-family: 'Cafe24 Ohsquare Air', var(--font-body);
+}
+
+:root .day-ticket {
+  font-family: 'DaLock Wide', var(--font-body);
+}
+
+:root .bottom-nav__item {
+  font-family: 'Jeonju Craft Gothic', var(--font-body);
+}
