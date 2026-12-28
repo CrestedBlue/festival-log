@@ -77,7 +77,7 @@ export default defineConfig({
       // Generates PNG/maskable/apple-touch icons from the SVG and injects them into the manifest and <head>.
       pwaAssets: { image: 'public/icon.svg', preset: ICON_PRESET, overrideManifestIcons: true },
       manifest: {
-        name: '두두페 — 두근두근 페스티벌',
+        name: '두두페', // also the text on Android's own launch screen
         short_name: '두두페',
         description: '두근두근 페스티벌(HBFe) — 페스티벌 타임테이블과 현장 지도를 기록하는 앱',
         lang: 'ko',
