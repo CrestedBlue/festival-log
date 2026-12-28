@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import offlineArt from '../../assets/notice/offline.webp'
 import type { UserData } from '../../data/schema'
 import { BrowseFestivals } from './BrowseFestivals'
 import { MyFestivals } from './MyFestivals'
-import { SectionSwitch, type Section } from './SectionSwitch'
+import { openingSection, type Section } from './section'
+import { SectionSwitch } from './SectionSwitch'
 import './manage.css'
 
 interface Props {
@@ -18,8 +20,9 @@ interface Props {
 /** The tabs and, under them, the search and year chips stay put; only the festival list below scrolls. */
 export function ManageView({ data, params, setParams, today, online }: Props) {
   const requested = params.get('view')
-  // Someone with nothing added yet starts on the catalog.
-  const section: Section = requested === 'browse' || requested === 'mine' ? requested : data.myFestivalIds.length > 0 ? 'mine' : 'browse'
+  // Decided once, on opening the tab: adding the festival being looked at must not switch the list under the finger.
+  const [opening] = useState(() => openingSection(data, online))
+  const section: Section = requested === 'browse' || requested === 'mine' ? requested : data.myFestivalIds.length > 0 ? opening : 'browse'
   const update = (next: { view?: Section; year?: string; q?: string }) =>
     setParams({
       view: next.view ?? section,

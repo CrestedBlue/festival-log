@@ -72,7 +72,7 @@
   }
   20%,
   66% {
-    transform: translateX(17%);
+    transform: translateX(8.5%);
     animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
   }
 }

@@ -1,7 +1,6 @@
-import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
 import { isDrag, segmentAfterDrag, segmentAt, segmentPosition } from './segment'
-
-export type Section = 'mine' | 'browse'
+import type { Section } from './section'
 
 const SECTIONS: readonly { id: Section; label: string }[] = [
   { id: 'mine', label: '내 페스티벌' },
@@ -9,6 +8,9 @@ const SECTIONS: readonly { id: Section; label: string }[] = [
 ]
 /** The browser's own click follows a lifted finger within this time. */
 const CLICK_AFTER_POINTER_MS = 500
+
+/** The hint plays once each time the app is loaded (the user, 2026-12-29: every visit was too much). */
+let hintPlayed = false
 
 interface Drag {
   pointerId: number
@@ -27,13 +29,17 @@ interface Props {
   onSection: (section: Section) => void
 }
 
-/** 내 페스티벌 | 둘러보기: tap a side or drag the fill across. Opened on 내 페스티벌, the fill tugs twice to show it can move. */
+/** 내 페스티벌 | 둘러보기: tap a side or drag the fill across. The first time it opens on 내 페스티벌, the fill tugs twice to show it can move. */
 export function SectionSwitch({ section, onSection }: Props) {
   const index = section === 'mine' ? 0 : 1
   const drag = useRef<Drag | null>(null)
   const handledAt = useRef(-Infinity)
   const [position, setPosition] = useState<number | null>(null)
-  const [hinting, setHinting] = useState(section === 'mine')
+  const [hinting, setHinting] = useState(section === 'mine' && !hintPlayed)
+
+  useEffect(() => {
+    if (hinting) hintPlayed = true
+  }, [hinting])
 
   const pick = (next: Section | undefined) => {
     if (next && next !== section) onSection(next)
