@@ -1,5 +1,5 @@
 /** The languages the app speaks, each by its own name (the picker on the manage tab). */
-export const LANGUAGES = { ko: '한국어', zh: '简体中文', ja: '日本語' } as const
+export const LANGUAGES = { ko: '한국어', zh: '简体中文', ja: '日本語', en: 'English' } as const
 export type Language = keyof typeof LANGUAGES
 /** The ones the catalog's Korean is translated into (data/catalog/i18n). */
 export type Translated = Exclude<Language, 'ko'>

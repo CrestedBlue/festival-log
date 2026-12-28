@@ -283,6 +283,17 @@
   white-space: nowrap;
 }
 
+/* English bold parts run longer than a line */
+.notice-block__lines strong:lang(en) {
+  white-space: normal;
+}
+
+/* Chinese and Japanese have no spaces to break at */
+.notice-block__lines:lang(zh),
+.notice-block__lines:lang(ja) {
+  word-break: normal;
+}
+
 .channel-list {
   display: grid;
   gap: var(--space-2);

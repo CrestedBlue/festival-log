@@ -1,25 +1,26 @@
 import { describe, expect, test } from 'vitest'
 import { CATALOG } from './catalog'
 import type { Texts } from './catalog/i18n/texts'
+import { en } from './catalog/i18n/en'
 import { ja } from './catalog/i18n/ja'
 import { zh } from './catalog/i18n/zh'
 import { namesOf, translatableTexts } from './translatable'
 
-const LANGUAGES: Record<string, Texts> = { zh, ja }
+const LANGUAGES: Record<string, Texts> = { zh, ja, en }
 
 const inCatalog = new Set(CATALOG.flatMap((entry) => translatableTexts(entry, entry.create())))
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-/** The numbers of a text in any order; "1인" (a person) is not a count, an English month is its number. */
+/** The numbers of a text in any order; "1인" before an amount (per person) is not a count, an English month is its number. */
 const numbers = (text: string): string[] =>
   (
     text
-      .replace(/1인용?/g, '')
+      .replace(/1인용?(?!\*)/g, '')
       .replace(new RegExp(`\\b(${MONTHS.join('|')})[a-z]* (?=\\d)`, 'g'), (_, month: string) => `${MONTHS.indexOf(month) + 1} `)
       .match(/\d+(?:[.,:]\d+)*/g) ?? []
   ).sort()
 /** In a translation: "per person" in Japanese, and a Korean name kept in brackets to find on a sign. */
-const NOT_COUNTED = /1人用?|1つの|（[가-힣][^）]*）|\([가-힣][^)]*\)/g
+const NOT_COUNTED = /1人用?(?!\*\*\D)|1つの|（[가-힣][^）]*）|\([가-힣][^)]*\)/g
 const strongParts = (text: string): number => text.split('**').length
 
 /** What the app shows of the catalog: everything of a festival still to come, only the names of one that has ended. */

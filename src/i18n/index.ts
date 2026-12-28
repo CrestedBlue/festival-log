@@ -32,9 +32,10 @@ export function tr(text: string): string {
 const LOAD: Record<Translated, () => Promise<[Messages, Texts]>> = {
   zh: () => Promise.all([import('./zh').then((m) => m.zh), import('../data/catalog/i18n/zh').then((m) => m.zh)]),
   ja: () => Promise.all([import('./ja').then((m) => m.ja), import('../data/catalog/i18n/ja').then((m) => m.ja)]),
+  en: () => Promise.all([import('./en').then((m) => m.en), import('../data/catalog/i18n/en').then((m) => m.en)]),
 }
 /** For the browser's own font choice and screen readers: which characters the page is written in. */
-const HTML_LANG: Record<Language, string> = { ko: 'ko', zh: 'zh-Hans', ja: 'ja' }
+const HTML_LANG: Record<Language, string> = { ko: 'ko', zh: 'zh-Hans', ja: 'ja', en: 'en' }
 
 function savedLanguage(): string | null {
   try {
