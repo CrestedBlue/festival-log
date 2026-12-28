@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { startLanguage } from './i18n'
 import { isAdminPath } from './lib/route'
 import { clearSplash } from './lib/splash'
 import { watchForUpdates } from './lib/swUpdate'
@@ -63,6 +64,8 @@ if (!root) throw new Error('#root element is missing from index.html')
 
 if (!(isAdminPath(window.location.pathname, import.meta.env.BASE_URL) && reopenAsAdminPage())) {
   startServiceWorker()
-  renderApp(root)
-  clearSplash(document.getElementById('splash'))
+  void startLanguage().then(() => {
+    renderApp(root)
+    clearSplash(document.getElementById('splash'))
+  })
 }

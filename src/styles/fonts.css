@@ -16,6 +16,25 @@
 @font-face { font-family: 'PyeongChang'; font-weight: 100 500; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChang-Regular.woff2') format('woff2'); }
 @font-face { font-family: 'PyeongChang'; font-weight: 600 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChang-Bold.woff2') format('woff2'); }
 
+/*
+ * The picked fonts have no Chinese or Japanese of their own (some hold empty glyphs for it), so those use the phone's
+ * font throughout; it also draws a character the way that language writes it (`lang` on <html>).
+ */
+:root {
+  --font-list: 'PyeongChang', var(--font-body);
+  --font-ticket: 'DaLock Wide', var(--font-body);
+  --font-nav: 'Jeonju Craft Gothic', var(--font-body);
+}
+
+:root:lang(zh),
+:root:lang(ja) {
+  --font-body: system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Pretendard Variable', sans-serif;
+  --font-display: var(--font-body);
+  --font-list: var(--font-body);
+  --font-ticket: var(--font-body);
+  --font-nav: var(--font-body);
+}
+
 /* `:root` in front so these win over the feature stylesheets whatever order they load in. */
 /* The header and section titles were set in Black Han Sans, heavy at 400. */
 :root .app-header__title,
@@ -33,13 +52,13 @@
 :root .tt-set__time,
 :root .fest-row__name,
 :root .fest-row__meta {
-  font-family: 'PyeongChang', var(--font-body);
+  font-family: var(--font-list);
 }
 
 :root .day-ticket {
-  font-family: 'DaLock Wide', var(--font-body);
+  font-family: var(--font-ticket);
 }
 
 :root .bottom-nav__item {
-  font-family: 'Jeonju Craft Gothic', var(--font-body);
+  font-family: var(--font-nav);
 }

@@ -29,9 +29,9 @@ const PIN_BY_STANDING = [PRIORITY.pin, PRIORITY.pin + 6, PRIORITY.pin, PRIORITY.
 
 export const iconSize = (zoom: number): number => (zoom < 17 ? 20 : zoom < 18 ? 24 : 30)
 
-/** Rough rendered width: Hangul about a full em, other characters a little over half. */
+/** Rough rendered width: Hangul, Chinese and Japanese about a full em, other characters a little over half. */
 export function textWidth(text: string, font: number): number {
-  return [...text].reduce((w, ch) => w + (/[ㄱ-힝]/.test(ch) ? font : ch === ' ' ? font * 0.3 : font * 0.62), 0)
+  return [...text].reduce((w, ch) => w + (/[ㄱ-힝\u3000-\u30ff\u4e00-\u9fff\uff00-\uff60]/.test(ch) ? font : ch === ' ' ? font * 0.3 : font * 0.62), 0)
 }
 
 export interface Offset {

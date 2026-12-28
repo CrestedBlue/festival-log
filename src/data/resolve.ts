@@ -7,6 +7,7 @@ import type { TicketSeller } from './catalog/tickets'
 import type { ClosableTab } from '../lib/route'
 import type { Festival, UserData } from './schema'
 import { orderNoticeBlocks } from './catalog/noticeArt'
+import { localizeBlock, localizeFestival, localizeNotice } from './localize'
 
 export interface ResolvedFestival {
   source: 'catalog' | 'archived'
@@ -52,7 +53,8 @@ export const festivalMark = (festivalId: string): string | null => {
 }
 
 export function resolveFestival(data: UserData, festivalId: string): ResolvedFestival | null {
-  const fromCatalog = catalogFestival(festivalId)
+  const original = catalogFestival(festivalId)
+  const fromCatalog = original && localizeFestival(original)
   const entry = catalogEntry(festivalId)
   if (fromCatalog && entry) {
     const own = data.userPins[festivalId] ?? []
@@ -60,8 +62,8 @@ export function resolveFestival(data: UserData, festivalId: string): ResolvedFes
     return {
       source: 'catalog',
       festival: own.length ? { ...fromCatalog, pins: [...fromCatalog.pins, ...own] } : fromCatalog,
-      notices: entry.notices,
-      noticeBlocks: orderNoticeBlocks(entry.noticeBlocks ?? []),
+      notices: entry.notices.map(localizeNotice),
+      noticeBlocks: orderNoticeBlocks(entry.noticeBlocks ?? []).map(localizeBlock),
       lineup: entry.lineup,
       sources: series?.sources ?? [],
       tickets: entry.tickets,

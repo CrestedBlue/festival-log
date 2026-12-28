@@ -11,7 +11,7 @@ import type { ClosableTab } from '../../lib/route'
 import { linkLabel, parseTicketLink } from '../../lib/ticketLink'
 import { NoticeBlocks } from './NoticeBlocks'
 import './info.css'
-import { t } from '../../i18n'
+import { t, tr } from '../../i18n'
 
 interface Props {
   festivalId: string
@@ -146,7 +146,7 @@ export function InfoView({ festivalId, venueName = null, ticketLink, notices, no
               {tickets.map((seller) => (
                 <li key={seller.url}>
                   <a className="chip chip--compact ticket-seller" href={seller.url} target="_blank" rel="noopener noreferrer">
-                    {seller.name}
+                    {tr(seller.name)}
                   </a>
                 </li>
               ))}

@@ -39,6 +39,8 @@ export const ko = {
 
   manage: {
     label: '페스티벌 목록',
+    /** With the English word, for someone who cannot read this language. */
+    language: '언어 (Language)',
     mine: '내 페스티벌',
     browse: '둘러보기',
     offline: '오프라인입니다',

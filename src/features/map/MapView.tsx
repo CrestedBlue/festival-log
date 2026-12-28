@@ -23,6 +23,7 @@ import { NO_SELECTION, selectPin, showRow, type MapSelection } from './selection
 import { routeUrl } from './routeLink'
 import './map.css'
 import { t } from '../../i18n'
+import { localizeMap } from '../../data/localize'
 
 const FOCUS_ZOOM = 17
 const PANEL_COLLAPSED_KEY = 'festival-log:pins-collapsed'
@@ -53,7 +54,8 @@ interface Props {
 }
 
 export default function MapView({ festival, userPinIds, readOnly = false }: Props) {
-  const festivalMap = festivalMapFor(festival.id)
+  const originalMap = festivalMapFor(festival.id)
+  const festivalMap = originalMap && localizeMap(originalMap)
   const { containerRef, map } = useLeafletMap({ center: festival.venue, image: festivalMap, fitPoints: festival.pins })
   // A building's floors: the map shows one floor at a time (a button switches), its layers and pins (floors.ts). A map
   // of one floor has none of it.

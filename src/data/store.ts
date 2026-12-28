@@ -41,6 +41,14 @@ let storage = resolved.storage
 const persistent = resolved.persistent
 let noticeSeq = 0
 const makeNotice = (kind: Notice['kind'], message: string, action?: Notice['action']): Notice => ({ id: ++noticeSeq, kind, message, ...(action && { action }) })
+/** One made while the app is still loading, before its language is: the words are read when shown. */
+const startNotice = (message: () => string): Notice => ({
+  id: ++noticeSeq,
+  kind: 'error',
+  get message() {
+    return message()
+  },
+})
 
 function initialState(): StoreState {
   const loaded = loadUserData(storage)
@@ -48,7 +56,7 @@ function initialState(): StoreState {
     if (loaded.status === 'migrated') saveUserData(storage, loaded.data)
     return {
       data: loaded.data,
-      notice: persistent ? null : makeNotice('error', t.storage.notPersistent),
+      notice: persistent ? null : startNotice(() => t.storage.notPersistent),
     }
   }
   // A first launch starts with an empty list: the app opens on the catalog (관리 > 둘러보기) to pick from.
@@ -58,11 +66,11 @@ function initialState(): StoreState {
     storage = memoryStorage()
     return {
       data: fresh,
-      notice: makeNotice('error', t.storage.unreadable),
+      notice: startNotice(() => t.storage.unreadable),
     }
   }
   saveUserData(storage, fresh)
-  const notice = loaded.status === 'corrupted' ? makeNotice('error', t.storage.corrupted) : null
+  const notice = loaded.status === 'corrupted' ? startNotice(() => t.storage.corrupted) : null
   return { data: fresh, notice }
 }
 
