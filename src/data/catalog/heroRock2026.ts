@@ -27,7 +27,8 @@ export { HERO_ROCK_2026_ID }
  * DgrOsLcGKlV, DgrY_d_GB1i); the goods block and the F&B zone moving indoors from the 2026-12-10 posts
  * (instagram.com/p/DgwyTvfGArD, DgwyE3RmKwA, DgwxzN8JlRF); the flag and slam blocks from the 2026-12-14 post
  * (instagram.com/p/Dg63GYKp5TJ); the on-site
- * sale, the rest areas and the artist zone from the 2026-12-15 posts (instagram.com/p/Dg9ZYvDpvSX, Dg9a-OOpd7f).
+ * sale, the rest areas and the artist zone from the 2026-12-15 posts (instagram.com/p/Dg9ZYvDpvSX, Dg9a-OOpd7f); the
+ * lost and found and the online goods sale from the 2026-12-24 posts (instagram.com/p/DhUNYSymClO, DhUWaIcGEGh).
  */
 export const HERO_ROCK_2026_NOTICES: readonly string[] = [
   // one notice, one line per point (the user, 2026-12-03)
@@ -62,13 +63,13 @@ export const HERO_ROCK_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
   ]),
   noticeBlock('goods', '굿즈', [
     '**굿즈** 오피셜 MD 부스는 **FOH 뒤편**',
+    '**온라인 판매** 베리즈샵·카카오톡 선물하기 · **12/24(목) 15:00**–소진 시',
     '재고는 **일자별** 운영 · 조기 품절·마감 가능',
     'LACUNA COIL·MARTY FRIEDMAN MD는 **금·토** 판매 예정',
     '**사전구매** Berriz 앱 · **12/10(목) 18:00 – 12/16(수) 23:59**',
     '현장 수령 금 **11:00–17:00** · 토·일 **10:00–17:00**',
     '**선택한 수령일**의 예약 시간에만 수령 가능',
-    '**페스티벌 티켓** 소지자만 수령 가능',
-    '앱에서 직접 **QR코드** 제시 · **캡처본 사용 제한**',
+    '**페스티벌 티켓** 소지자만 수령 가능 · 앱 **QR코드** 제시, 캡처본 제한',
     '미수령 주문은 다음 날 **자동 취소·전액 환불**',
     '**단순 변심** 교환·환불 불가',
     '**HERO 아티스트존** 아티스트별 MD·프로그램, 운영 여부 상이',
@@ -106,6 +107,15 @@ export const HERO_ROCK_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '더샵퍼스트월드(서문) 순환43·6-1·9·303-1·1301·4402·M6724',
     '교통 혼잡 예상, **대중교통** 권장',
     '주차·도로 사정으로 입장이 늦어도 **당일 환불 불가**',
+  ]),
+  noticeBlock('lostfound', '분실물', [
+    '**분실물** 이메일 접수 **2026/12/24 – 2027/1/7**',
+    '분실물 번호·사진·접수 주소는 공식 인스타 **12/24 글**',
+    '메일 제목 **[히어로락페스티벌분실물]분실물번호**',
+    '본문에 **본인 물품 증빙**·성함·연락처·주소 기재',
+    '접수 마감 뒤 **착불 택배** 발송 · 국내만 가능',
+    '기간 내 미접수 물품은 **폐기** · 신분증류는 **경찰서** 인계',
+    '신용·체크카드는 보관 없이 **전량 파기**',
   ]),
   noticeBlock('rules', '깃발·슬램', [
     '**깃발·슬램** 타인에게 위험하지 않은 크기의 **깃발**만 반입 가능',

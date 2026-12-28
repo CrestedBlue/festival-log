@@ -884,3 +884,9 @@
 - 아네모네 에어는 `· × – — • ‹ ›` 를 빈칸으로 그려서 `unicode-range` 에서 빼 뒤 글꼴이 그리게 함.
 - 그대로 둔 곳: 지도·관리자 페이지 등의 `--font-display`(Black Han Sans), 타임테이블 공유 이미지(캔버스). 라이선스는 눈누 안내를 본 것.
 - 고르기 화면은 `main` 에 두지 않고 `font-picker` 브랜치의 `scripts/font-picker/` 에만 남김(`sh scripts/font-picker/serve.sh`).
+
+### 2026-12-28 (수집)
+
+- 12/25 예약 실행이 맥 잠자기로 멈췄다가 12/28 에 이어짐(12/26·27 수집분도 이번에 함께 확인).
+- 카운트다운 판타지 안내 추가(@countdownfantasy): 민트샵·MD(12/24 instagram.com/p/DhU1Ndvgb_j/, 12/25 …/p/DhXaCVYH6U8/), 슬램존·아티스트 부스 시간·성인인증·예매 현황(12/26 …/p/DhZ-xdfn1rR/, mintpaper.co.kr/posts/4895), 물품보관소 요금(12/27 …/p/DhcjnOgnwP6/, mintpaper.co.kr/posts/4894). 슬램존은 공식 그림이 대략이라 핀 없이 글로만 넣음(스스로 판단).
+- 히어로 락 인천 분실물 접수(12/24 instagram.com/p/DhUNYSymClO/, 1/7까지)와 MD 온라인 판매(12/24 …/p/DhUWaIcGEGh/). 접수 메일 주소는 개인 메일로 보여 공개 저장소에 옮기지 않고 공식 글을 가리킴.

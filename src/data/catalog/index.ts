@@ -137,7 +137,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     noticeBlocks: HERO_ROCK_2026_NOTICE_BLOCKS,
     lineup: HERO_ROCK_2026_LINEUP,
     tickets: HERO_ROCK_2026_TICKETS,
-    updatedAt: '2026-12-17',
+    updatedAt: '2026-12-28',
   },
   {
     id: HERO_ROCK_SEOUL_2026_ID,
@@ -248,7 +248,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     noticeBlocks: CDF_2026_NOTICE_BLOCKS,
     lineup: CDF_2026_LINEUP,
     tickets: CDF_2026_TICKETS,
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-28',
   },
   {
     id: BML_2026_ID,

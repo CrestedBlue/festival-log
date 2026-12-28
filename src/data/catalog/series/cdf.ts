@@ -32,7 +32,7 @@ const PINS: readonly Pin[] = [
   at('gate-10a', { ...GATE, name: '10A 게이트', detail: '1층 · 푸드존 · STATION STARDUST 일반 입장은 이 홀을 통과' }, 37.665498, 126.741501),
   at('gate-9b', { ...GATE, name: '9B 게이트', detail: 'STATION STARDUST · 우선입장 2층 · 첫 무대 뒤 1층도 열림' }, 37.66449, 126.74077),
   at('info', { name: '인포메이션', kind: 'info', detail: '6홀 앞 로비 · 13:00부터 · 분실물 접수' }, 37.665386, 126.743655),
-  at('lockers', { name: '물품보관소', kind: 'luggage', detail: '6홀 · 12:30–05:30' }, 37.66529, 126.743873),
+  at('lockers', { name: '물품보관소', kind: 'luggage', detail: '6홀 · 12:30–05:30 · 보관료 5,000원, 재보관 1,000원' }, 37.66529, 126.743873),
   at('medical-7b', { ...MEDICAL, detail: '7B홀' }, 37.664475, 126.742974),
   at('medical-9', { ...MEDICAL, detail: '9홀 · STATION STARDUST 쪽' }, 37.665255, 126.740206),
   at('fnb', { name: '식음료 부스', kind: 'food', detail: '10A홀 · 12:30–03:00' }, 37.665913, 126.7406),
@@ -42,7 +42,7 @@ const PINS: readonly Pin[] = [
   at('bar-10a', { ...BAR, detail: '10A홀' }, 37.665732, 126.741222),
   at('bar-9', { ...BAR, detail: '9홀' }, 37.66534, 126.740284),
   at('contents', { name: '콘텐츠존', kind: 'etc', mapIcon: 'promotionBooth', detail: '7B홀 · 13:20–05:00 · 사전 접수 13:20부터' }, 37.66439, 126.743724),
-  at('mint-shop', { name: '민트샵', kind: 'shop', detail: '7B홀 · 공식 MD' }, 37.664215, 126.7436),
+  at('mint-shop', { name: '민트샵', kind: 'shop', detail: '7B홀 · 13:20–05:00 · 공식 MD, 아티스트 MD' }, 37.664215, 126.7436),
   at('art-zone', { name: '아트존', kind: 'vinyl', detail: '7B홀 · 바이닐·액세서리' }, 37.664144, 126.743549),
   at('artist-booth', { name: '아티스트 부스', kind: 'artist', detail: '7B홀 · 아티스트·레이블 부스, 운영 시간은 부스별 상이' }, 37.664038, 126.743473),
   at('photo-7b-west', { ...PHOTO, detail: '7B홀' }, 37.664509, 126.743455),
@@ -76,7 +76,7 @@ export const CDF: FestivalSeries = {
   // Every 2026-2027 post up to the show-times post of 2026-10-21 was read (2026-10-28); the ones before 9/22 are the
   // last edition's. The 10/29 posts (group tickets, sponsor and MD calls; read 2026-10-30) add nothing for visitors.
   // The 11/26 post (priority-entry tickets: VIVID PLANET 27 in hall 8, STATION STARDUST in hall 9) was read 2026-11-27.
-  sources: [{ method: '인스타', value: '@countdownfantasy', lastScrapedPostDate: '2026-12-23' }],
+  sources: [{ method: '인스타', value: '@countdownfantasy', lastScrapedPostDate: '2026-12-27' }],
   // From the 2026-2027 line-up poster (2026-10-28): its logo on the night sky, lifted onto a night-blue circle
   // (scripts/art/build-cdf.mjs), and the poster's neon green darkened for the main color (cream text on it).
   // Stage colors are the 2026-2027 timetable's (cyan, orange, white, neon green), darkened so light text reads on them;
