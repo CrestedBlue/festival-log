@@ -31,6 +31,7 @@ const score = (n) => noon('noonfonts_six@1.2/S-CoreDream-' + n + '.woff')
 const eland = (n) => noon('noonfonts-20-12@1.0/ELAND_Choice_' + n + '.woff')
 const paper = (n) => noon('2408-3@1.0/Paperlogy-' + n + '.woff2')
 const hs = (n) => G + 'Project-Noonnu/2611111643@hs/hs/HSHwalgongGulim-' + n + '.woff2'
+const sebang = (n) => G + 'Project-Noonnu/2610080108@2/2/%EC%84%B8%EB%B0%A9%EA%B3%A0%EB%94%95%202.0_' + n + '.woff2'
 const PRE = G + 'orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2'
 // [name, css family, [[weight range, url]]]; no files = already loaded by the app
 const FONTS = [
@@ -46,6 +47,8 @@ const FONTS = [
   ['이랜드 초이스체', 'p-eland', [['100 300', eland('L')], ['400 500', eland('M')], ['600 900', eland('B')]]],
   ['카페24 아네모네 에어', 'p-anemone', [['400', noon('noonfonts_2202@1.0/Cafe24Ohsquareair.woff')]]],
   ['전주공예고딕체', 'p-jeonju', [['400', noon('noonfonts_2310@1.0/JeonjuCraftGoR.woff2')]]],
+  ['세방고딕 2.0', 'p-sebang', [['100 400', sebang('Light')], ['500 900', sebang('Regular')]]],
+  ['평창', 'p-pyeongchang', [['100 500', noon('noonfonts_2206-02@1.0/PyeongChang-Regular.woff2')], ['600 900', noon('noonfonts_2206-02@1.0/PyeongChang-Bold.woff2')]]],
 ]
 // [key, label, selectors in the app]; "rest" is the body font everything else inherits
 const ROLES = [
