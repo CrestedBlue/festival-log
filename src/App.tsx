@@ -20,6 +20,7 @@ import { loadChunk } from './lib/chunkReload'
 import { syncFestivalFiles } from './lib/festivalFiles'
 import { FESTIVAL_TABS, homeTab, shownTab, type ClosableTab } from './lib/route'
 import { festivalMoment } from './lib/time'
+import { t } from './i18n'
 
 // Leaflet is the heaviest dependency, so it only loads when the map tab opens (after an update the old file can be
 // gone: see lib/chunkReload).
@@ -93,7 +94,7 @@ export default function App() {
     }
     if (tab === 'map') {
       return (
-        <Suspense fallback={<p className="timetable__empty">지도 불러오는 중…</p>}>
+        <Suspense fallback={<p className="timetable__empty">{t.map.loading}</p>}>
           <MapView
             key={festival.id}
             festival={festival}
@@ -155,7 +156,7 @@ export default function App() {
         active={tab}
         onSelect={route.go}
         locked={festival ? closedTabs : FESTIVAL_TABS}
-        lockedNote={festival ? '공식 발표가 나오면 열려요' : '페스티벌을 추가하면 열려요'}
+        lockedNote={festival ? t.nav.lockedUntilOut : t.nav.lockedUntilAdded}
         news={{ manage: newContentAnywhere(data) }}
       />
       {tour && (

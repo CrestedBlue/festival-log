@@ -5,6 +5,7 @@ import type { GeoState } from '../../hooks/useGeolocation'
 import type { LatLng } from '../../lib/geo'
 import { pinIconUrl } from './pinIcons'
 import type { PinHighlight } from './selection'
+import { t } from '../../i18n'
 
 const ME_SIZE = 22
 const DRAFT_SIZE = 40
@@ -175,7 +176,7 @@ export function useDraftPin(map: L.Map | null, draft: LatLng | null, iconUrl: st
   const hasDraft = draft !== null
   useEffect(() => {
     if (!map || !hasDraft) return
-    const marker = L.marker([0, 0], { draggable: true, autoPan: true, keyboard: false, zIndexOffset: 2000, title: '새 핀' })
+    const marker = L.marker([0, 0], { draggable: true, autoPan: true, keyboard: false, zIndexOffset: 2000, title: t.map.newPin })
       .on('dragend', () => {
         const { lat, lng } = marker.getLatLng()
         onMoveRef.current({ lat, lng })

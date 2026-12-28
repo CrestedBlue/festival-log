@@ -1,9 +1,10 @@
+import { t } from '../i18n'
+
 /** Sets that start before this wall-clock minute belong to the previous festival night. */
 export const DAY_CUTOFF_MINUTES = 6 * 60
 export const MINUTES_PER_DAY = 24 * 60
 export const MAX_FESTIVAL_DAYS = 31
 const MS_PER_DAY = 86_400_000
-const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'] as const
 
 const CLOCK_PATTERN = /^(\d{1,2}):(\d{2})$/
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/
@@ -81,14 +82,14 @@ export function festivalMoment(now: Date): FestivalMoment {
 /** "금" for a Friday; '' for an invalid date. */
 export function weekdayLabel(day: string): string {
   const utc = isoToUtc(day)
-  return utc === null ? '' : WEEKDAYS_KO[new Date(utc).getUTCDay()] ?? ''
+  return utc === null ? '' : t.weekdays[new Date(utc).getUTCDay()] ?? ''
 }
 
 export function formatDayLabel(day: string): string {
   const utc = isoToUtc(day)
   if (utc === null) return day
   const date = new Date(utc)
-  return `${date.getUTCMonth() + 1}.${date.getUTCDate()} (${WEEKDAYS_KO[date.getUTCDay()]})`
+  return `${date.getUTCMonth() + 1}.${date.getUTCDate()} (${t.weekdays[date.getUTCDay()]})`
 }
 
 export function dayDiff(from: string, to: string): number {

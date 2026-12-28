@@ -8,6 +8,7 @@ import { Lineup } from './Lineup'
 import type { TimetableSelection } from './selection'
 import { TimetableGrid } from './TimetableGrid'
 import './timetable.css'
+import { t } from '../../i18n'
 
 interface Props {
   festival: Festival
@@ -41,16 +42,16 @@ export function TimetableView({ festival, lineup, favorites, now, selection, rea
   // Before the timetable is out there are no days or favorites to pick (the dates may not be set either).
   if (festival.performances.length === 0) {
     return (
-      <section className="timetable" aria-label={lineup.length > 0 ? '라인업' : '타임테이블'}>
-        {lineup.length > 0 ? <Lineup images={lineup} /> : <p className="timetable__empty">타임테이블이 아직 공개되지 않았어요.</p>}
+      <section className="timetable" aria-label={lineup.length > 0 ? t.timetable.lineup : t.tabs.timetable}>
+        {lineup.length > 0 ? <Lineup images={lineup} /> : <p className="timetable__empty">{t.timetable.notOut}</p>}
       </section>
     )
   }
 
   return (
-    <section className="timetable" aria-label="타임테이블">
+    <section className="timetable" aria-label={t.tabs.timetable}>
       {festival.stages.length === 0 || dayPerformances.length === 0 ? (
-        <p className="timetable__empty">이 날짜에 등록된 공연이 없어요.</p>
+        <p className="timetable__empty">{t.timetable.noSets}</p>
       ) : (
         <TimetableGrid
           key={selection.day}

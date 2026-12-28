@@ -4,6 +4,7 @@ import { formatDayLabel } from '../../lib/time'
 import { selectionParams, type TimetableSelection } from './selection'
 import { ShareButton } from './share/ShareButton'
 import './timetable.css'
+import { t } from '../../i18n'
 
 interface Props {
   festival: Festival
@@ -27,7 +28,7 @@ export function TimetableControls({ festival, favorites, selection, today, setPa
 
   return (
     <div className="timetable-controls">
-      <div className="day-tickets" role="group" aria-label="날짜">
+      <div className="day-tickets" role="group" aria-label={t.timetable.days}>
         {selection.days.map((day) => (
           <button
             key={day}
@@ -37,7 +38,7 @@ export function TimetableControls({ festival, favorites, selection, today, setPa
             onClick={() => select({ day })}
           >
             {formatDayLabel(day)}
-            {day === today && <span className="day-ticket__today" aria-label="오늘" />}
+            {day === today && <span className="day-ticket__today" aria-label={t.timetable.today} />}
           </button>
         ))}
       </div>

@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { activeFestival, type ResolvedFestival } from './resolve'
 import { EMPTY_USER_DATA, type UserData } from './schema'
 import { STORAGE_KEY, loadUserData, saveUserData } from './storage'
+import { t } from '../i18n'
 
 export interface Notice {
   id: number
@@ -47,7 +48,7 @@ function initialState(): StoreState {
     if (loaded.status === 'migrated') saveUserData(storage, loaded.data)
     return {
       data: loaded.data,
-      notice: persistent ? null : makeNotice('error', '이 브라우저에서는 기록이 저장되지 않아요.'),
+      notice: persistent ? null : makeNotice('error', t.storage.notPersistent),
     }
   }
   // A first launch starts with an empty list: the app opens on the catalog (관리 > 둘러보기) to pick from.
@@ -57,11 +58,11 @@ function initialState(): StoreState {
     storage = memoryStorage()
     return {
       data: fresh,
-      notice: makeNotice('error', '저장된 기록을 읽지 못했어요. 원래 데이터를 지키려고 이번에는 저장하지 않고 실행해요.'),
+      notice: makeNotice('error', t.storage.unreadable),
     }
   }
   saveUserData(storage, fresh)
-  const notice = loaded.status === 'corrupted' ? makeNotice('error', '저장된 기록을 읽지 못해서 따로 백업해 두고 새로 시작했어요.') : null
+  const notice = loaded.status === 'corrupted' ? makeNotice('error', t.storage.corrupted) : null
   return { data: fresh, notice }
 }
 

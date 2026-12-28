@@ -1,3 +1,5 @@
+import { t } from '../i18n'
+
 export interface LatLng {
   lat: number
   lng: number
@@ -16,7 +18,7 @@ export function distanceMeters(a: LatLng, b: LatLng): number {
 }
 
 export function formatDistance(meters: number): string {
-  if (meters < NEAR_THRESHOLD_M) return `${NEAR_THRESHOLD_M}m 이내`
+  if (meters < NEAR_THRESHOLD_M) return t.within(NEAR_THRESHOLD_M)
   if (meters < 1000) return `${Math.round(meters / 10) * 10}m`
   return `${(meters / 1000).toFixed(1)}km`
 }

@@ -11,6 +11,7 @@ import type { ClosableTab } from '../../lib/route'
 import { linkLabel, parseTicketLink } from '../../lib/ticketLink'
 import { NoticeBlocks } from './NoticeBlocks'
 import './info.css'
+import { t } from '../../i18n'
 
 interface Props {
   festivalId: string
@@ -32,15 +33,6 @@ interface Props {
   readOnly?: boolean
 }
 
-// what the closed tabs are called, by the closed tabs in tab order
-const CLOSED_NOTE: Readonly<Record<string, string | undefined>> = {
-  timetable: '타임테이블은',
-  map: '지도는',
-  'timetable,map': '타임테이블과 지도는',
-}
-
-const CHANNEL_NAMES: Record<CollectionSource['method'], string> = { 인스타: '인스타그램', 공홈: '공식 홈페이지' }
-
 function TicketLink({ festivalId, ticketLink }: Pick<Props, 'festivalId' | 'ticketLink'>) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(ticketLink ?? '')
@@ -61,7 +53,7 @@ function TicketLink({ festivalId, ticketLink }: Pick<Props, 'festivalId' | 'tick
     }
     const link = parseTicketLink(draft)
     if (!link) {
-      setError('http:// 나 https:// 로 시작하는 주소를 넣어 주세요.')
+      setError(t.info.ticketInvalid)
       return
     }
     updateData((d) => setTicketLink(d, festivalId, link))
@@ -73,7 +65,7 @@ function TicketLink({ festivalId, ticketLink }: Pick<Props, 'festivalId' | 'tick
       // noValidate: the browser would reject "nol.yanolja.com/..." before parseTicketLink can add https://
       <form className="ticket-form" onSubmit={save} noValidate>
         <label className="field">
-          티켓 링크 (비우고 저장하면 지워져요)
+          {t.info.ticketField}
           <input
             type="url"
             inputMode="url"
@@ -90,10 +82,10 @@ function TicketLink({ festivalId, ticketLink }: Pick<Props, 'festivalId' | 'tick
         )}
         <div className="ticket-form__actions">
           <button type="button" className="btn btn--small" onClick={() => setEditing(false)}>
-            취소
+            {t.common.cancel}
           </button>
           <button type="submit" className="btn btn--small btn--primary">
-            저장
+            {t.common.save}
           </button>
         </div>
       </form>
@@ -107,9 +99,9 @@ function TicketLink({ festivalId, ticketLink }: Pick<Props, 'festivalId' | 'tick
           {linkLabel(ticketLink)}
         </a>
       ) : (
-        <span className="ticket-row__empty">예매한 티켓 링크를 넣어 두세요</span>
+        <span className="ticket-row__empty">{t.info.ticketEmpty}</span>
       )}
-      <button type="button" className="ticket-row__edit" aria-label="티켓 링크 수정" onClick={startEditing}>
+      <button type="button" className="ticket-row__edit" aria-label={t.info.ticketEdit} onClick={startEditing}>
         <EditIcon />
       </button>
     </div>
@@ -118,21 +110,22 @@ function TicketLink({ festivalId, ticketLink }: Pick<Props, 'festivalId' | 'tick
 
 export function InfoView({ festivalId, venueName = null, ticketLink, notices, noticeBlocks = [], sources, tickets, closedTabs = [], readOnly = false }: Props) {
   const mapLinks = venueName ? mapSearchLinks(venueName) : []
-  const closedNote = CLOSED_NOTE[(['timetable', 'map'] as const).filter((tab) => closedTabs.includes(tab)).join(',')]
+  const closedNotes: Readonly<Record<string, string | undefined>> = t.info.closed
+  const closedNote = closedNotes[(['timetable', 'map'] as const).filter((tab) => closedTabs.includes(tab)).join(',')]
   return (
     <div className="info">
       {closedNote && (
         <p className="hint info__closed" role="note">
-          {closedNote} 올해 공식 발표가 나오면 열려요.
+          {closedNote}
         </p>
       )}
       {/* option C of the Codex mockups (the user, 2026-12-03): one thin strip on top, the venue and its map searches */}
       {venueName && mapLinks.length > 0 && (
-        <section className="venue-strip" aria-label="공연장">
+        <section className="venue-strip" aria-label={t.info.venue}>
           <PinIcon />
           {/* the name it is searched by, so hall numbers do not push it off the strip */}
           <span className="venue-strip__name">{venueSearchQuery(venueName)}</span>
-          <ul className="venue-strip__links" aria-label="지도에서 찾기">
+          <ul className="venue-strip__links" aria-label={t.info.findOnMap}>
             {mapLinks.map((link) => (
               <li key={link.url}>
                 <a className="venue-link" href={link.url} target="_blank" rel="noopener noreferrer">
@@ -146,10 +139,10 @@ export function InfoView({ festivalId, venueName = null, ticketLink, notices, no
       <section className="panel" aria-labelledby="info-ticket">
         <div className="ticket-head">
           <h2 id="info-ticket" className="panel__title">
-            티켓
+            {t.info.ticket}
           </h2>
           {tickets.length > 0 && (
-            <ul className="ticket-sellers" aria-label="공식 예매처">
+            <ul className="ticket-sellers" aria-label={t.info.ticketSellers}>
               {tickets.map((seller) => (
                 <li key={seller.url}>
                   <a className="chip chip--compact ticket-seller" href={seller.url} target="_blank" rel="noopener noreferrer">
@@ -165,12 +158,12 @@ export function InfoView({ festivalId, venueName = null, ticketLink, notices, no
       {sources.length > 0 && (
         <section className="panel" aria-labelledby="info-channels">
           <h2 id="info-channels" className="panel__title">
-            공식 채널
+            {t.info.channels}
           </h2>
           <ul className="channel-list">
             {sources.map((source) => (
               <li key={`${source.method}-${source.value}`}>
-                <span className="channel-list__name">{CHANNEL_NAMES[source.method]}</span>
+                <span className="channel-list__name">{t.info.channelNames[source.method]}</span>
                 <a className="channel-list__link" href={sourceHref(source)} target="_blank" rel="noopener noreferrer">
                   {sourceLabel(source)}
                 </a>
@@ -181,7 +174,7 @@ export function InfoView({ festivalId, venueName = null, ticketLink, notices, no
       )}
       <section className="panel" aria-labelledby="info-notices">
         <h2 id="info-notices" className="panel__title">
-          안내
+          {t.info.notices}
         </h2>
         <NoticeBlocks key={festivalId} blocks={noticeBlocks} />
         {notices.length > 0 ? (
@@ -191,7 +184,7 @@ export function InfoView({ festivalId, venueName = null, ticketLink, notices, no
             ))}
           </ul>
         ) : (
-          noticeBlocks.length === 0 && <p className="hint">아직 등록된 안내가 없어요.</p>
+          noticeBlocks.length === 0 && <p className="hint">{t.info.noNotices}</p>
         )}
       </section>
     </div>

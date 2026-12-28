@@ -4,6 +4,7 @@ import { festivalMark } from '../../data/resolve'
 import { venueWithoutHalls } from '../../lib/mapSearch'
 import { formatPeriod } from '../../lib/period'
 import { dDay, hasEnded, nameInitial } from './browse'
+import { t } from '../../i18n'
 
 interface Props {
   festival: Festival
@@ -38,7 +39,7 @@ export function FestivalRow({ festival, today, active, tag, trailing, updated = 
           {festival.name}
           {soon && <span className="fest-row__dday">{soon}</span>}
           {tag && <span className="fest-row__tag">{tag}</span>}
-          {updated && <span className="visually-hidden"> (새 소식)</span>}
+          {updated && <span className="visually-hidden"> ({t.nav.news})</span>}
         </span>
         <span className="fest-row__meta">
           {formatPeriod(festival)}

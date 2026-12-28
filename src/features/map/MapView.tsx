@@ -1,7 +1,7 @@
 import 'leaflet/dist/leaflet.css'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { addUserPin, removeUserPin } from '../../data/userData'
-import { PinSchema, type Festival, type Pin, type PinKind } from '../../data/schema'
+import { PinSchema, type Festival, type Pin, type UserPinKind } from '../../data/schema'
 import { showNotice, updateData } from '../../data/store'
 import { LocateIcon, PlusIcon } from '../../components/icons'
 import { useGeolocation } from '../../hooks/useGeolocation'
@@ -22,11 +22,12 @@ import { groupKeyOf, groupPins, type PinGroup } from './pinGroups'
 import { NO_SELECTION, selectPin, showRow, type MapSelection } from './selection'
 import { routeUrl } from './routeLink'
 import './map.css'
+import { t } from '../../i18n'
 
 const FOCUS_ZOOM = 17
 const PANEL_COLLAPSED_KEY = 'festival-log:pins-collapsed'
 const CARD_CLEARANCE = 24 // px kept between a selected pin and the card about it
-const DEFAULT_PIN_KIND: PinKind = 'meet'
+const DEFAULT_PIN_KIND: UserPinKind = 'meet'
 
 async function isLocationAlreadyGranted(): Promise<boolean> {
   try {
@@ -71,7 +72,7 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
   const { selectedId, activeGroup, highlight } = selection
   const [picking, setPicking] = useState(false)
   const [draft, setDraft] = useState<LatLng | null>(null)
-  const [draftKind, setDraftKind] = useState<PinKind>(DEFAULT_PIN_KIND)
+  const [draftKind, setDraftKind] = useState<UserPinKind>(DEFAULT_PIN_KIND)
   const [collapsed, setCollapsed] = useStoredFlag(PANEL_COLLAPSED_KEY, true)
   const flyOnNextFix = useRef(false)
   const cardRef = useRef<HTMLDivElement>(null)
@@ -159,11 +160,11 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
     setPicking(false)
   }
 
-  const savePin = (name: string, kind: PinKind) => {
+  const savePin = (name: string, kind: UserPinKind) => {
     if (!draft) return
     const parsed = PinSchema.safeParse({ id: makeId(), name, kind, lat: draft.lat, lng: draft.lng, ...(floor === null ? {} : { floor }) })
     if (!parsed.success) {
-      showNotice('error', '핀을 저장하지 못했어요. 이름을 확인해 주세요.')
+      showNotice('error', t.map.pinNotSaved)
       return
     }
     updateData((d) => addUserPin(d, festival.id, parsed.data))
@@ -173,7 +174,7 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
   }
 
   const deletePin = (id: string, name: string) => {
-    if (!window.confirm(`'${name}' 핀을 지울까요?`)) return
+    if (!window.confirm(t.map.confirmDeletePin(name))) return
     updateData((d) => removeUserPin(d, festival.id, id))
     setSelection(NO_SELECTION)
   }
@@ -187,9 +188,9 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
 
   const hint = picking ? (
     <p className="map-hint" role="status">
-      <span className="map-hint__text">지도를 움직여 가운데에 맞추기</span>
+      <span className="map-hint__text">{t.map.aim}</span>
       <button type="button" className="btn btn--small btn--accent map-hint__action" onClick={pickHere}>
-        여기에 꽂기
+        {t.map.dropHere}
       </button>
     </p>
   ) : geo.status === 'error' ? (
@@ -198,22 +199,22 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
     </p>
   ) : geo.status === 'locating' ? (
     <p className="map-hint" role="status">
-      위치 찾는 중…
+      {t.map.locating}
     </p>
   ) : meOffMap && me ? (
     <p className="map-hint" role="status">
-      지금 위치는 지도 밖이에요 · 행사장까지 {formatDistance(distanceMeters(me, festival.venue))}
+      {t.map.offMap(formatDistance(distanceMeters(me, festival.venue)))}
     </p>
   ) : null
 
   return (
-    <section className="map-view" aria-label="지도">
+    <section className="map-view" aria-label={t.tabs.map}>
       <div className="map-stage">
         <div ref={containerRef} className={`map-canvas${festivalMap ? ' map-canvas--image' : ''}`}
         style={festivalMap?.background ? { backgroundColor: festivalMap.background } : undefined}
       />
         <div className="map-fabs">
-          <button type="button" className={`map-fab${tracking ? ' is-on' : ''}`} onClick={locate} aria-label="내 위치 보기">
+          <button type="button" className={`map-fab${tracking ? ' is-on' : ''}`} onClick={locate} aria-label={t.map.locate}>
             <LocateIcon />
           </button>
           {!readOnly && (
@@ -225,13 +226,13 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
                 setPicking((v) => !v)
               }}
               aria-pressed={picking}
-              aria-label="핀 추가"
+              aria-label={t.map.addPin}
             >
               <PlusIcon />
             </button>
           )}
           {floor !== null && nextFloor !== null && (
-            <button type="button" className="map-fab map-fab--floor" onClick={switchFloor} aria-label={`지금 ${floor}층 · 눌러서 ${nextFloor}층 보기`}>
+            <button type="button" className="map-fab map-fab--floor" onClick={switchFloor} aria-label={t.map.switchFloor(floor, nextFloor)}>
               {floorLabel(floor)}
             </button>
           )}
@@ -252,12 +253,12 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
             </span>
             {me && <span className="pin-list__dist">{formatDistance(distanceMeters(me, selected))}</span>}
             <a className="btn btn--small map-selected__route" href={routeUrl(selected)} target="_blank" rel="noopener noreferrer">
-              길찾기
+              {t.map.route}
             </a>
             <button
               type="button"
               className="map-selected__close"
-              aria-label="선택 닫기"
+              aria-label={t.map.closeSelection}
               onClick={() => setSelection(NO_SELECTION)}
             >
               ✕
@@ -278,13 +279,13 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
               aria-controls="pin-list"
               onClick={() => setCollapsed(!collapsed)}
             >
-              <span className="map-panel__title">핀 목록</span>
+              <span className="map-panel__title">{t.map.pins}</span>
               <span className="map-panel__chevron" aria-hidden="true" />
             </button>
             {!collapsed && (
               <div id="pin-list">
                 {rows.length === 0 ? (
-                  <p className="map-panel__empty">{readOnly ? '등록된 핀이 없어요.' : '+ 버튼을 눌러 스테이지, 화장실, 만날 장소를 표시해 두세요.'}</p>
+                  <p className="map-panel__empty">{readOnly ? t.map.noPins : t.map.noPinsYet}</p>
                 ) : (
                   <ul className="pin-list">
                     {rows.map((group) => {
@@ -296,14 +297,14 @@ export default function MapView({ festival, userPinIds, readOnly = false }: Prop
                             <span className="pin-list__name">{group.label}</span>
                             {group.distance !== null && (
                               <span className="pin-list__dist">
-                                {only ? '' : '가까운 곳 '}
+                                {only ? '' : `${t.map.nearest} `}
                                 {formatDistance(group.distance)}
                               </span>
                             )}
                           </button>
                           {only && only.id === selectedId && userPinIds.has(only.id) && (
                             <button type="button" className="btn btn--small btn--danger" onClick={() => deletePin(only.id, only.name)}>
-                              삭제
+                              {t.map.deletePin}
                             </button>
                           )}
                         </li>

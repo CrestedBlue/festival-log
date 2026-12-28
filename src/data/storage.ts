@@ -2,6 +2,7 @@ import { migrateV1 } from './migrate'
 import { EMPTY_USER_DATA, LegacyAppDataSchema, UserDataSchema, type UserData } from './schema'
 import { mergeCatalogTwins } from './twins'
 import { fillSeenUpdates } from './updates'
+import { t } from '../i18n'
 
 export const STORAGE_KEY = 'festival-log:data'
 export const BACKUP_KEY_PREFIX = 'festival-log:backup-'
@@ -68,6 +69,6 @@ export function saveUserData(storage: ReadableStorage, data: UserData): { ok: tr
     return { ok: true }
   } catch (error) {
     console.error('[festival-log] failed to save data', error)
-    return { ok: false, error: '저장 공간이 부족하거나 브라우저가 저장을 막았어요.' }
+    return { ok: false, error: t.storage.writeFailed }
   }
 }

@@ -5,6 +5,7 @@ import type { Festival } from '../../../data/schema'
 import { formatDayLabel } from '../../../lib/time'
 import { renderShareImage } from './draw'
 import { canShareImage, downloadImage, shareImage } from './share'
+import { t } from '../../../i18n'
 
 type Sheet =
   | { kind: 'making' }
@@ -78,8 +79,8 @@ export function ShareButton({ festival, day, favorites, edition, accent, art }: 
       <button
         type="button"
         className="share-button"
-        aria-label={`${dayLabel} 타임테이블을 이미지로 공유`}
-        title="이미지로 공유"
+        aria-label={t.share.button(dayLabel)}
+        title={t.share.tooltip}
         onClick={() => void open()}
       >
         <ShareIcon />
@@ -95,32 +96,32 @@ export function ShareButton({ festival, day, favorites, edition, accent, art }: 
         <div className="share-sheet__body">
           <header className="share-sheet__head">
             <h2 id={titleId} className="share-sheet__title">
-              {dayLabel} 타임테이블 공유
+              {t.share.title(dayLabel)}
             </h2>
-            <button type="button" className="share-sheet__close" aria-label="닫기" onClick={close}>
+            <button type="button" className="share-sheet__close" aria-label={t.common.close} onClick={close}>
               <CloseIcon />
             </button>
           </header>
           <div className="share-sheet__preview">
-            {sheet.kind === 'making' && <p className="share-sheet__status">이미지 만드는 중…</p>}
-            {sheet.kind === 'failed' && <p className="share-sheet__status">이미지를 만들지 못했어요. 잠시 뒤 다시 해 주세요.</p>}
-            {sheet.kind === 'ready' && <img src={sheet.url} alt={`${dayLabel} 타임테이블 이미지`} />}
+            {sheet.kind === 'making' && <p className="share-sheet__status">{t.share.making}</p>}
+            {sheet.kind === 'failed' && <p className="share-sheet__status">{t.share.failed}</p>}
+            {sheet.kind === 'ready' && <img src={sheet.url} alt={t.share.imageAlt(dayLabel)} />}
           </div>
           {sheet.kind === 'ready' && (
             <>
               <div className="share-sheet__actions">
                 {canShare && (
                   <button type="button" className="btn btn--primary" onClick={() => void share(sheet.file)}>
-                    공유하기
+                    {t.share.send}
                   </button>
                 )}
                 <button type="button" className="btn" onClick={() => downloadImage(sheet.file)}>
-                  이미지 저장
+                  {t.share.save}
                 </button>
               </div>
               {sheet.shareFailed && (
                 <p className="share-sheet__error" role="alert">
-                  공유하지 못했어요. 이미지 저장으로 받아 주세요.
+                  {t.share.sendFailed}
                 </p>
               )}
             </>

@@ -1,12 +1,13 @@
 import type { CSSProperties, ReactNode } from 'react'
 import type { Tab } from '../lib/route'
 import { InfoIcon, ManageIcon, MapIcon, TimetableIcon } from './icons'
+import { t } from '../i18n'
 
-const ITEMS: ReadonlyArray<{ tab: Tab; label: string; icon: ReactNode }> = [
-  { tab: 'timetable', label: '타임테이블', icon: <TimetableIcon /> },
-  { tab: 'map', label: '지도', icon: <MapIcon /> },
-  { tab: 'info', label: '정보', icon: <InfoIcon /> },
-  { tab: 'manage', label: '관리', icon: <ManageIcon /> },
+const ITEMS: ReadonlyArray<{ tab: Tab; icon: ReactNode }> = [
+  { tab: 'timetable', icon: <TimetableIcon /> },
+  { tab: 'map', icon: <MapIcon /> },
+  { tab: 'info', icon: <InfoIcon /> },
+  { tab: 'manage', icon: <ManageIcon /> },
 ]
 
 interface Props {
@@ -20,10 +21,10 @@ interface Props {
   news?: Partial<Record<Tab, boolean>>
 }
 
-export function BottomNav({ active, onSelect, locked = [], lockedNote = '페스티벌을 추가하면 열려요', news = {} }: Props) {
+export function BottomNav({ active, onSelect, locked = [], lockedNote = t.nav.lockedUntilAdded, news = {} }: Props) {
   return (
     // --tab-index places the sliding highlight behind the open tab (CSS animates the move)
-    <nav className="bottom-nav" aria-label="주요 화면" style={{ '--tab-index': Math.max(0, ITEMS.findIndex((i) => i.tab === active)) } as CSSProperties}>
+    <nav className="bottom-nav" aria-label={t.nav.label} style={{ '--tab-index': Math.max(0, ITEMS.findIndex((i) => i.tab === active)) } as CSSProperties}>
       {ITEMS.map((item) => (
         <button
           key={item.tab}
@@ -37,8 +38,8 @@ export function BottomNav({ active, onSelect, locked = [], lockedNote = '페스�
             {item.icon}
             {news[item.tab] && <span className="new-dot" aria-hidden="true" />}
           </span>
-          {item.label}
-          {news[item.tab] && <span className="visually-hidden"> (새 소식)</span>}
+          {t.tabs[item.tab]}
+          {news[item.tab] && <span className="visually-hidden"> ({t.nav.news})</span>}
           {locked.includes(item.tab) && <span className="visually-hidden"> ({lockedNote})</span>}
         </button>
       ))}

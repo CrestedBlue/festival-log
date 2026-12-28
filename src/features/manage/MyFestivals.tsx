@@ -8,6 +8,7 @@ import { groupByMonth } from './browse'
 import { FestivalRow } from './FestivalRow'
 import { YearChips } from './YearChips'
 import { ALL_YEARS, inShownYear } from './years'
+import { t } from '../../i18n'
 
 interface Props {
   data: UserData
@@ -30,9 +31,9 @@ export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
     return (
       <div className="manage__list">
         <div className="manage__empty">
-          <p>아직 추가한 페스티벌이 없어요.</p>
+          <p>{t.manage.empty}</p>
           <button type="button" className="btn btn--primary" onClick={onBrowse}>
-            둘러보기
+            {t.manage.browse}
           </button>
         </div>
       </div>
@@ -47,8 +48,8 @@ export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
     // No question first: the notice's undo puts it all back (pins and ticket link too).
     const before = getUserData()
     updateData((d) => removeMyFestival(d, festival.id))
-    showNotice('info', `'${festival.name}'를 내 목록에서 뺐어요.`, {
-      label: '되돌리기',
+    showNotice('info', t.manage.removed(festival.name), {
+      label: t.manage.undo,
       run: () => updateData((d) => restoreMyFestival(d, before, festival.id)),
     })
   }
@@ -72,7 +73,7 @@ export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
                       festival={festival}
                       today={today}
                       active={active}
-                      tag={archived.has(festival.id) ? '직접 만든 것' : undefined}
+                      tag={archived.has(festival.id) ? t.manage.custom : undefined}
                       trailing={
                         <span className="fest-row__state fest-row__state--remove" aria-hidden="true">
                           <TrashIcon />
@@ -81,7 +82,7 @@ export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
                       updated={hasNewContent(data, festival.id)}
                       onPick={() => pick(festival)}
                     />
-                    <button type="button" className="fest-row-hit" aria-label={`'${festival.name}' 목록에서 빼기`} onClick={() => remove(festival)} />
+                    <button type="button" className="fest-row-hit" aria-label={t.manage.remove(festival.name)} onClick={() => remove(festival)} />
                   </li>
                 )
               })}

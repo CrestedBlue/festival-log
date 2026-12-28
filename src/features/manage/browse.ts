@@ -1,5 +1,6 @@
 import { ARTIST_NAMES } from '../../data/catalog/artists'
 import type { Festival } from '../../data/schema'
+import { t } from '../../i18n'
 
 const normalize = (text: string) => text.replace(/\s+/g, '').toLowerCase()
 
@@ -58,15 +59,13 @@ export function artistHit(festival: Festival, query: string, lineup: readonly st
   if (found.length === 0) return null
   const shown = found.slice(0, 2).map(({ artist, alias }) => (alias ? `${artist} (${alias})` : artist))
   const more = found.length - 2
-  return `${shown.join('·')}${more > 0 ? ` 외 ${more}팀` : ''} 출연`
+  return t.manage.playing(shown.join('·'), more)
 }
 
 export interface MonthGroup {
   label: string
   festivals: Festival[]
 }
-
-const TBD_LABEL = '날짜 미정'
 
 /** Festivals by start month, latest month first (with the year in the label when several years are listed:
  *  `withYear`), the earliest date first inside a month (the user, 2026-12-04); festivals whose dates are not out
@@ -75,14 +74,14 @@ export function groupByMonth(festivals: readonly Festival[], { withYear = false 
   const byLatest = [...festivals].sort((a, b) => b.startDate.localeCompare(a.startDate))
   const groups = new Map<string, Festival[]>()
   for (const festival of byLatest.filter((f) => !f.datesTbd)) {
-    const month = `${Number(festival.startDate.slice(5, 7))}월`
-    const label = withYear ? `${festival.startDate.slice(0, 4)}년 ${month}` : month
+    const month = Number(festival.startDate.slice(5, 7))
+    const label = withYear ? t.manage.yearMonth(festival.startDate.slice(0, 4), month) : t.manage.month(month)
     groups.set(label, [...(groups.get(label) ?? []), festival])
   }
   const tbd = byLatest.filter((f) => f.datesTbd)
   return [
     ...[...groups.entries()].map(([label, list]) => ({ label, festivals: list.reverse() })),
-    ...(tbd.length > 0 ? [{ label: TBD_LABEL, festivals: tbd }] : []),
+    ...(tbd.length > 0 ? [{ label: t.datesTbd, festivals: tbd }] : []),
   ]
 }
 

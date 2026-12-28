@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { STALE_RELOAD_LIMIT, isChunkLoadError, planReload, readReloadLog, writeReloadLog, type ReloadPlan } from '../lib/chunkReload'
+import { t } from '../i18n'
 
 interface State {
   error: Error | null
@@ -32,11 +33,11 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     if (reload) {
       return (
         <main className="empty-state" aria-live="polite">
-          <h2>새 버전을 불러오는 중이에요</h2>
-          <p>앱이 업데이트돼서 다시 열고 있어요. 기록은 기기에 그대로 남아 있어요.</p>
+          <h2>{t.crash.updating}</h2>
+          <p>{t.crash.updatingDetail}</p>
           {reload.log.count > 1 && (
             <p>
-              다시 시도하는 중 ({reload.log.count}/{STALE_RELOAD_LIMIT})
+              {t.crash.retrying(reload.log.count, STALE_RELOAD_LIMIT)}
             </p>
           )}
         </main>
@@ -45,14 +46,12 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     const isStale = isChunkLoadError(error)
     return (
       <main className="empty-state">
-        <h2>{isStale ? '화면을 불러오지 못했어요' : '문제가 생겼어요'}</h2>
+        <h2>{isStale ? t.crash.notLoaded : t.crash.broken}</h2>
         <p>
-          {isStale
-            ? '인터넷 연결을 확인하고 다시 열어 보세요. 기록은 기기에 그대로 남아 있어요.'
-            : '기록은 기기에 그대로 남아 있어요. 다시 열어 보세요.'}
+          {isStale ? t.crash.notLoadedDetail : t.crash.brokenDetail}
         </p>
         <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>
-          다시 열기
+          {t.crash.reopen}
         </button>
       </main>
     )

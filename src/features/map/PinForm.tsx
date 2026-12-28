@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from 'react'
-import { USER_PIN_KINDS, type PinKind } from '../../data/schema'
-import { PIN_META } from './pinMeta'
+import { USER_PIN_KINDS, type UserPinKind } from '../../data/schema'
 import { pinIconUrl } from './pinIcons'
+import { t } from '../../i18n'
 
 interface Props {
   /** The kind picked; the new pin on the map shows it. */
-  kind: PinKind
-  onKindChange: (kind: PinKind) => void
-  onSave: (name: string, kind: PinKind) => void
+  kind: UserPinKind
+  onKindChange: (kind: UserPinKind) => void
+  onSave: (name: string, kind: UserPinKind) => void
   onCancel: () => void
 }
 
@@ -17,30 +17,30 @@ export function PinForm({ kind, onKindChange: setKind, onSave, onCancel }: Props
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    onSave(trimmed || PIN_META[kind].label, kind)
+    onSave(trimmed || t.pinKinds[kind], kind)
   }
 
   return (
     <form className="pin-form" onSubmit={submit}>
-      <h2 className="map-panel__title">여기에 핀 꽂기</h2>
-      <div className="chip-row" role="group" aria-label="핀 종류">
+      <h2 className="map-panel__title">{t.map.newPinTitle}</h2>
+      <div className="chip-row" role="group" aria-label={t.map.pinKind}>
         {USER_PIN_KINDS.map((k) => (
           <button key={k} type="button" className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>
             <img className="chip__pin" src={pinIconUrl({ kind: k })} alt="" width={20} height={20} />
-            {PIN_META[k].label}
+            {t.pinKinds[k]}
           </button>
         ))}
       </div>
       <label className="field">
-        이름 (비우면 종류 이름으로 저장)
-        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="예: 우리 돗자리, 2번 게이트" />
+        {t.map.pinName}
+        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder={t.map.pinNamePlaceholder} />
       </label>
       <div className="pin-form__actions">
         <button type="button" className="btn" onClick={onCancel}>
-          취소
+          {t.common.cancel}
         </button>
         <button type="submit" className="btn btn--accent">
-          저장
+          {t.common.save}
         </button>
       </div>
     </form>

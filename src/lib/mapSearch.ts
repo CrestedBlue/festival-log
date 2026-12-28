@@ -1,3 +1,5 @@
+import { t } from '../i18n'
+
 /** A link that opens a map service's search for the venue (its app on a phone when installed, else the web). */
 export interface MapSearchLink {
   label: string
@@ -44,7 +46,7 @@ export function mapSearchLinks(venueName: string): MapSearchLink[] {
   const place = PLACE_IDS[name]
   const query = encodeURIComponent(name)
   return [
-    { label: '네이버 지도', url: place ? `https://m.place.naver.com/place/${place.naver}/home` : `https://map.naver.com/p/search/${query}` },
-    { label: '카카오맵', url: place ? `https://place.map.kakao.com/${place.kakao}` : `https://map.kakao.com/link/search/${query}` },
+    { label: t.info.naverMap, url: place ? `https://m.place.naver.com/place/${place.naver}/home` : `https://map.naver.com/p/search/${query}` },
+    { label: t.info.kakaoMap, url: place ? `https://place.map.kakao.com/${place.kakao}` : `https://map.kakao.com/link/search/${query}` },
   ]
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { t } from '../../i18n'
 
 /**
  * OpenStreetMap's licence needs its credit with the map, and its attribution guidelines allow a
@@ -11,7 +12,7 @@ export function MapCredits({ text }: { text: string }) {
       <button
         type="button"
         className="map-credits__toggle"
-        aria-label="지도 출처"
+        aria-label={t.map.credits}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >

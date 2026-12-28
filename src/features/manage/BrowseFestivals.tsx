@@ -11,6 +11,7 @@ import { artistHit, groupByMonth, matchesQuery } from './browse'
 import { FestivalRow } from './FestivalRow'
 import { ALL_YEARS, inShownYear } from './years'
 import { YearChips } from './YearChips'
+import { t } from '../../i18n'
 
 interface Props {
   data: UserData
@@ -43,16 +44,16 @@ export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: P
 
   return (
     <>
-      {data.myFestivalIds.length === 0 && <p className="manage__hint">페스티벌을 추가하면 타임테이블·지도·정보가 열려요.</p>}
+      {data.myFestivalIds.length === 0 && <p className="manage__hint">{t.manage.addHint}</p>}
       <label className="search">
         <SearchIcon />
-        <span className="visually-hidden">페스티벌 찾기</span>
-        <input type="search" value={query} placeholder="이름·장소·아티스트로 찾기" onChange={(e) => onQuery(e.target.value)} />
+        <span className="visually-hidden">{t.manage.search}</span>
+        <input type="search" value={query} placeholder={t.manage.searchPlaceholder} onChange={(e) => onQuery(e.target.value)} />
       </label>
       <YearChips years={shown.years} shown={shown.year} onYear={onYear} />
       <div className="manage__list">
         {groups.length === 0 ? (
-          <p className="manage__empty">{query.trim() ? `'${query.trim()}'에 맞는 페스티벌이 없어요.` : '이 해에 등록된 페스티벌이 없어요.'}</p>
+          <p className="manage__empty">{query.trim() ? t.manage.noMatch(query.trim()) : t.manage.noneInYear}</p>
         ) : (
           groups.map((group) => (
             <section key={group.label} className="month" aria-label={group.label}>
@@ -64,10 +65,10 @@ export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: P
                       festival={festival}
                       today={today}
                       active={data.activeFestivalId === festival.id}
-                      tag={archived.has(festival.id) ? '직접 만든 것' : undefined}
+                      tag={archived.has(festival.id) ? t.manage.custom : undefined}
                       trailing={
                         mine.has(festival.id) ? (
-                          <span className={`fest-row__state is-added${justAdded === festival.id ? ' is-just-added' : ''}`} aria-label="추가됨">
+                          <span className={`fest-row__state is-added${justAdded === festival.id ? ' is-just-added' : ''}`} aria-label={t.manage.added}>
                             <CheckIcon />
                           </span>
                         ) : (
@@ -82,7 +83,7 @@ export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: P
                     />
                     {/* the + looks as before, inside the row; only a tap on it adds (the row itself just opens it) */}
                     {!mine.has(festival.id) && (
-                      <button type="button" className="fest-row-hit" aria-label={`'${festival.name}' 내 페스티벌에 추가`} onClick={() => {
+                      <button type="button" className="fest-row-hit" aria-label={t.manage.add(festival.name)} onClick={() => {
                           setJustAdded(festival.id)
                           addFestival(festival)
                         }}

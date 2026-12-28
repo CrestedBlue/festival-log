@@ -6,6 +6,7 @@ import type { Festival, UserData } from '../../data/schema'
 import type { Tab } from '../../lib/route'
 import { addFestival } from '../manage/addFestival'
 import { tourFestival, tourSteps, type TourStep } from './tourSteps'
+import { t } from '../../i18n'
 
 interface TourState {
   festival: Festival
@@ -71,7 +72,7 @@ export function useTour(data: UserData, today: string, { go, setParams }: Naviga
     step,
     index: tour.index,
     count: tour.steps.length,
-    primary: tour.index === 0 ? '추가' : last ? '시작' : '다음',
+    primary: tour.index === 0 ? t.tour.add : last ? t.tour.start : t.tour.next,
     next,
     skip: finish,
   }

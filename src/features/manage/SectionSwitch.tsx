@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
 import { isDrag, segmentAfterDrag, segmentAt, segmentPosition } from './segment'
 import type { Section } from './section'
+import { t } from '../../i18n'
 
-const SECTIONS: readonly { id: Section; label: string }[] = [
-  { id: 'mine', label: '내 페스티벌' },
-  { id: 'browse', label: '둘러보기' },
-]
+const SECTIONS: readonly Section[] = ['mine', 'browse']
 /** The browser's own click follows a lifted finger within this time. */
 const CLICK_AFTER_POINTER_MS = 500
 
@@ -74,7 +72,7 @@ export function SectionSwitch({ section, onSection }: Props) {
     const side = d.moved
       ? segmentAfterDrag(segmentPosition(index, d.lastX - d.startX, d.travel), d.velocity)
       : segmentAt(e.clientX, box.left, box.width)
-    pick(SECTIONS[side]?.id)
+    pick(SECTIONS[side])
   }
 
   // Fingers and mice are settled when let go (above): the click that follows would undo a drag. What is left is the
@@ -91,14 +89,14 @@ export function SectionSwitch({ section, onSection }: Props) {
     <div
       className={`segmented${state}`}
       role="group"
-      aria-label="페스티벌 목록"
+      aria-label={t.manage.label}
       style={{ '--segment-index': shown } as CSSProperties}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
     >
-      {SECTIONS.map(({ id, label }, i) => (
+      {SECTIONS.map((id, i) => (
         <button
           key={id}
           type="button"
@@ -106,7 +104,7 @@ export function SectionSwitch({ section, onSection }: Props) {
           aria-pressed={section === id}
           onClick={(e) => onClick(e, id)}
         >
-          {label}
+          {t.manage[id]}
         </button>
       ))}
     </div>

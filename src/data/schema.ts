@@ -130,6 +130,7 @@ export const UserDataSchema = z.object({
 export type Stage = z.infer<typeof StageSchema>
 export type Performance = z.infer<typeof PerformanceSchema>
 export type PinKind = (typeof PIN_KINDS)[number]
+export type UserPinKind = (typeof USER_PIN_KINDS)[number]
 export type Pin = z.infer<typeof PinSchema>
 export type Venue = z.infer<typeof VenueSchema>
 export type Festival = z.infer<typeof FestivalSchema>

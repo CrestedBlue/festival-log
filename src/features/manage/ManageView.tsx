@@ -6,6 +6,7 @@ import { MyFestivals } from './MyFestivals'
 import { openingSection, type Section } from './section'
 import { SectionSwitch } from './SectionSwitch'
 import './manage.css'
+import { t } from '../../i18n'
 
 interface Props {
   data: UserData
@@ -39,7 +40,7 @@ export function ManageView({ data, params, setParams, today, online }: Props) {
       ) : !online ? (
         <p className="manage__offline" role="status">
           <img src={offlineArt} alt="" width={72} height={72} />
-          <strong>오프라인입니다</strong>
+          <strong>{t.manage.offline}</strong>
         </p>
       ) : (
         <BrowseFestivals

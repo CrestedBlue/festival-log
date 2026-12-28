@@ -7,6 +7,7 @@ import { formatClock, type FestivalMoment } from '../../lib/time'
 import { stageColumnWeights } from './columns'
 import { fitTimetableText } from './fitText'
 import { liveScrollStart } from './liveScroll'
+import { t } from '../../i18n'
 
 const PX_PER_MIN = 1.6
 const MARK_EVERY_MIN = 30
@@ -125,7 +126,7 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
                 const setProps = {
                   className: classes.filter(Boolean).join(' '),
                   style: { top: (span.start - range.start) * PX_PER_MIN, height: height + 1, '--stage-color': stage.color } as CSSProperties,
-                  'aria-label': `${p.artist}, ${p.start}부터 ${p.end}까지${isFavorite ? ', 찜함' : ''}`,
+                  'aria-label': t.timetable.set(p.artist, p.start, p.end, isFavorite),
                 }
                 const body = (
                   <>
@@ -159,7 +160,7 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
         ))}
 
         {nowInRange && moment && (
-          <div className="tt-now" style={{ top: nowTop }} aria-label={`현재 시각 ${formatClock(moment.minutes)}`}>
+          <div className="tt-now" style={{ top: nowTop }} aria-label={t.timetable.now(formatClock(moment.minutes))}>
             <span className="tt-now__label">
               <strong>{formatClock(moment.minutes)}</strong>
             </span>

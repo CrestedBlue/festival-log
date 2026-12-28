@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { cardTop, type Box } from './tourLayout'
 import type { TourStep } from './tourSteps'
 import './tour.css'
+import { t } from '../../i18n'
 
 const LIT_PAD = 4
 // a number sits off the spot's top right corner, mostly outside it, so it hides little of what it points at
@@ -142,7 +143,7 @@ export function Tour({ step, index, count, primary, onPrimary, onSkip }: Props) 
         </ol>
         <div className="tour__actions">
           <button type="button" className="tour__skip" onClick={onSkip}>
-            건너뛰기
+            {t.tour.skip}
           </button>
           <button ref={primaryRef} type="button" className="tour__next" onClick={onPrimary}>
             {primary}

@@ -1,5 +1,6 @@
 import type { Pin } from '../../data/schema'
 import { distanceMeters, type LatLng } from '../../lib/geo'
+import { t } from '../../i18n'
 
 /** One row of the pin list: every pin of one role (toilets, wash stations, …), or a single pin. */
 export interface PinGroup {
@@ -45,7 +46,7 @@ export function groupPins(pins: readonly Pin[], me: LatLng | null): PinGroup[] {
         key,
         pins: list,
         kind: first.kind,
-        label: list.length > 1 ? `${first.group} ${list.length}개` : first.name,
+        label: list.length > 1 ? t.map.group(first.group ?? first.name, list.length) : first.name,
         distance: me ? Math.min(...list.map((pin) => distanceMeters(me, pin))) : null,
       }
     })

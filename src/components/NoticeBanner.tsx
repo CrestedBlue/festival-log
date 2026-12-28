@@ -3,6 +3,7 @@ import type { Notice } from '../data/store'
 import { useSwipeAway } from '../hooks/useSwipeAway'
 import { createPausableTimer, type PausableTimer } from '../lib/pausableTimer'
 import { CloseIcon } from './icons'
+import { t } from '../i18n'
 
 const INFO_DISMISS_MS = 6000
 const MIN_DRAG_OPACITY = 0.3
@@ -62,7 +63,7 @@ export function NoticeBanner({ notice, onDismiss }: { notice: Notice; onDismiss:
           {notice.action.label}
         </button>
       )}
-      <button type="button" className="notice__close" onClick={onDismiss} aria-label="알림 닫기">
+      <button type="button" className="notice__close" onClick={onDismiss} aria-label={t.dismissNotice}>
         <CloseIcon />
       </button>
       {autoClose && <span className="notice__timer" aria-hidden="true" />}

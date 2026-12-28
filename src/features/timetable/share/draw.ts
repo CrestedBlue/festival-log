@@ -15,6 +15,7 @@ import {
   type ShareLayout,
   type StageColumn,
 } from './layout'
+import { t } from '../../../i18n'
 
 // The day theme (tokens.css) whatever the phone is set to: a shared picture looks the same to everyone.
 const PAPER = '#ffffff'
@@ -260,7 +261,7 @@ function drawFooter(ctx: CanvasRenderingContext2D, layout: ShareLayout) {
   ctx.fillStyle = INK_SOFT
   if (layout.favoriteCount > 0) {
     ctx.font = `700 24px ${BODY_FONT}`
-    ctx.fillText(`★ 찜한 공연 ${layout.favoriteCount}개`, PAD_X, y)
+    ctx.fillText(`★ ${t.share.favorites(layout.favoriteCount)}`, PAD_X, y)
   }
   ctx.font = `800 24px ${BODY_FONT}`
   ctx.textAlign = 'right'
@@ -282,7 +283,7 @@ export async function renderShareImage(input: ShareImageInput): Promise<Blob> {
     favorites: input.favorites,
   })
   const allText = [input.festival.name, input.festival.venue.name, ...layout.stages.map((s) => s.name), ...layout.sets.map((s) => s.artist)].join('')
-  await loadFonts(`${allText}0123456789:·-★…${APP_NAME}찜한공연개월화수목금토일() `)
+  await loadFonts(`${allText}0123456789:·-★…${APP_NAME}${t.share.favorites(0)}${t.weekdays.join('')}() `)
   // Without its picture the image still works, so a picture that fails to load is left out.
   const art = input.art ? await dayArtSource(input.art).then(loadImage).catch(() => null) : null
 

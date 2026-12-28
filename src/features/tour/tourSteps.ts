@@ -1,5 +1,6 @@
 import type { Festival } from '../../data/schema'
 import type { ClosableTab, Tab } from '../../lib/route'
+import { t } from '../../i18n'
 
 /** One numbered spot on a tour screen: the element it points at (a CSS selector) and its line on the card. */
 export interface TourItem {
@@ -42,35 +43,35 @@ const row = (festivalId: string) => `[data-festival-id="${festivalId}"]`
 export function tourSteps(festivalId: string, { closedTabs, hasTimetable }: Options): TourStep[] {
   const add: TourStep = {
     tab: 'manage',
-    title: '페스티벌 추가',
+    title: t.tour.addTitle,
     spotlights: [row(festivalId)],
-    items: [{ target: `${row(festivalId)} .fest-row__state`, text: '내 페스티벌에 담기' }],
+    items: [{ target: `${row(festivalId)} .fest-row__state`, text: t.tour.addToMine }],
   }
   const timetableItems: TourItem[] = hasTimetable
     ? [
-        { target: '.day-tickets', text: '날짜 바꾸기' },
-        { target: '.tt-set__star', text: '보고 싶은 공연 찜' },
-        { target: '.share-button', text: '하루 타임테이블 이미지 공유' },
+        { target: '.day-tickets', text: t.tour.changeDay },
+        { target: '.tt-set__star', text: t.tour.favorite },
+        { target: '.share-button', text: t.tour.shareDay },
       ]
-    : [{ target: '.lineup', text: '라인업 · 타임테이블은 공개되면 열림' }]
+    : [{ target: '.lineup', text: t.tour.lineupFirst }]
   const timetable: TourStep = {
     tab: 'timetable',
-    title: hasTimetable ? '타임테이블' : '라인업',
+    title: hasTimetable ? t.tabs.timetable : t.timetable.lineup,
     spotlights: timetableItems.map((item) => item.target),
     items: timetableItems,
   }
   const mapItems: TourItem[] = [
-    { target: '[aria-label="내 위치 보기"]', text: '내 위치' },
-    { target: '[aria-label="핀 추가"]', text: '+ 로 원하는 곳에 핀 추가' },
-    { target: '.map-panel__toggle', text: '누르면 지도에서 찾기 · 카카오맵 길찾기' },
+    { target: `[aria-label="${t.map.locate}"]`, text: t.tour.myLocation },
+    { target: `[aria-label="${t.map.addPin}"]`, text: t.tour.addPin },
+    { target: '.map-panel__toggle', text: t.tour.pinList },
   ]
-  const map: TourStep = { tab: 'map', title: '지도', spotlights: mapItems.map((item) => item.target), items: mapItems }
+  const map: TourStep = { tab: 'map', title: t.tabs.map, spotlights: mapItems.map((item) => item.target), items: mapItems }
   const infoItems: TourItem[] = [
-    { target: '.venue-strip', text: '공연장 장소 화면 바로가기' },
-    { target: '[aria-labelledby="info-ticket"]', text: '공식 예매처 · 예매 링크 URL 직접 저장' },
-    { target: '#info-notices', text: '입장·반입·의료부스 안내' },
+    { target: '.venue-strip', text: t.tour.venue },
+    { target: '[aria-labelledby="info-ticket"]', text: t.tour.ticket },
+    { target: '#info-notices', text: t.tour.notices },
   ]
-  const info: TourStep = { tab: 'info', title: '정보', spotlights: infoItems.map((item) => item.target), items: infoItems }
+  const info: TourStep = { tab: 'info', title: t.tabs.info, spotlights: infoItems.map((item) => item.target), items: infoItems }
   return [
     add,
     ...(closedTabs.includes('timetable') ? [] : [timetable]),
