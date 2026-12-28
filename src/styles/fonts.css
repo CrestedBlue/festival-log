@@ -26,9 +26,16 @@
   --font-nav: 'Jeonju Craft Gothic', var(--font-body);
 }
 
+:root:lang(zh) {
+  --font-body: system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Pretendard Variable', sans-serif;
+}
+
+:root:lang(ja) {
+  --font-body: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', 'Pretendard Variable', sans-serif;
+}
+
 :root:lang(zh),
 :root:lang(ja) {
-  --font-body: system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Pretendard Variable', sans-serif;
   --font-display: var(--font-body);
   --font-list: var(--font-body);
   --font-ticket: var(--font-body);

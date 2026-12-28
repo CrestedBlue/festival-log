@@ -31,9 +31,10 @@ export function tr(text: string): string {
 /** Each language's words and catalog texts, in files of their own: only the picked language is loaded. */
 const LOAD: Record<Translated, () => Promise<[Messages, Texts]>> = {
   zh: () => Promise.all([import('./zh').then((m) => m.zh), import('../data/catalog/i18n/zh').then((m) => m.zh)]),
+  ja: () => Promise.all([import('./ja').then((m) => m.ja), import('../data/catalog/i18n/ja').then((m) => m.ja)]),
 }
 /** For the browser's own font choice and screen readers: which characters the page is written in. */
-const HTML_LANG: Record<Language, string> = { ko: 'ko', zh: 'zh-Hans' }
+const HTML_LANG: Record<Language, string> = { ko: 'ko', zh: 'zh-Hans', ja: 'ja' }
 
 function savedLanguage(): string | null {
   try {

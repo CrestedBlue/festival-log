@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'vitest'
 import { CATALOG } from './catalog'
 import type { Texts } from './catalog/i18n/texts'
+import { ja } from './catalog/i18n/ja'
 import { zh } from './catalog/i18n/zh'
 import { namesOf, translatableTexts } from './translatable'
 
-const LANGUAGES: Record<string, Texts> = { zh }
+const LANGUAGES: Record<string, Texts> = { zh, ja }
 
 const inCatalog = new Set(CATALOG.flatMap((entry) => translatableTexts(entry, entry.create())))
 
