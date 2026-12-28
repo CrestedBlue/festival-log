@@ -17,7 +17,7 @@ import type { NoticeBlock } from './noticeBlock'
  * the festival map (2026-12-08: instagram.com/p/DgrqPmbEq0Y, redone with each space's hours 12-22:
  * …/p/DhPrq0Qn0M5/) and timetable (12-08: instagram.com/p/DgrqyAEErxP) posts; the MD (12-24: …/p/DhU1Ndvgb_j/, 12-25:
  * …/p/DhXaCVYH6U8/), D-5 (12-26: …/p/DhZ-xdfn1rR/, mintpaper.co.kr/posts/4895) and D-4 (12-27: …/p/DhcjnOgnwP6/,
- * mintpaper.co.kr/posts/4894) posts; the
+ * mintpaper.co.kr/posts/4894) posts; the D-3 guide (12-28: …/p/DhfPTSmn5gh/, mintpaper.co.kr/posts/4896); the
  * notices on the NOL ticket page (nol.yanolja.com/ticket/products/26014568).
  * One day on the official posts ("12월 31일 단 하루") though it runs past midnight, so it starts and ends on 12-31 and the
  * times after midnight are as the timetable prints them.
@@ -26,7 +26,10 @@ import type { NoticeBlock } from './noticeBlock'
 export { CDF_2026_ID }
 
 /** Admin notices, summarised from the official Instagram posts and the NOL ticket page (2026). */
-export const CDF_2026_NOTICES: readonly string[] = ['12월 31일(목) 13:20 – 1월 1일 새벽 5:00\n무대 3개']
+export const CDF_2026_NOTICES: readonly string[] = [
+  '12월 31일(목) 13:20 – 1월 1일 새벽 5:00\n무대 3개',
+  '**VIVID PLANET 27** 카운트다운 이벤트\n**CNBLUE** 공연 뒤 **LUCY** 무대 세팅 중 진행\n두 팀 멤버가 **돌출무대**에서 함께',
+]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */
 export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
@@ -36,11 +39,11 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '**STATION STARDUST** 14:50 · 우선 2층 9B, 일반 1층 10A 통과',
     '**WHITEMOON LOUNGE** 17:00 · 1층 7B 게이트',
     '모바일 티켓 관람 전날 예매처 앱에서 · **캡처·사본 불가**',
-    '**본인 신분증 원본** 지참',
+    '**신분증** 주민등록증·면허증·유효 여권·모바일 신분증(정부24·PASS)',
+    '주민등록증 미발급자 청소년증·유효 여권·**사진·생년월일** 있는 학생증',
+    '외국인 유효 여권·외국인등록증 · **사원증·건강보험증·등본 인정 불가**',
     '우선입장은 **별도 티켓부스** · **일행 동반입장 불가**',
-    '손목밴드 **재발급 불가** · 양도·대여 불가',
-    '손목밴드 양도·재판매 **불법**, 적발 시 **즉시 퇴장**',
-    '큰 가방·짐이 많으면 **입장 제한** · 작은 가방 권장',
+    '손목밴드 **재발급·양도·대여 불가** · 재판매 **불법**, 적발 시 **즉시 퇴장**',
     '**미성년자 특전** 2008–2016년생 · **S.NATURE** 수분 천재 꾸러미',
     '특전 수령 7B홀 **콘텐츠존** · 본인·보호자 **연락처 수집 동의** 필요',
   ]),
@@ -61,14 +64,14 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '**공연·현장 콘텐츠** 모든 스테이지 **스탠딩존**',
     '마지막 공연 **15분 뒤** 출입 불가 · 남은 물품 **전량 폐기**',
     '**콘텐츠존** 7홀 · **13:20–05:00**',
-    '사전 접수 **13:20**부터 선착순 · **대리 신청 불가**',
+    '사전 접수 **13:20**부터 선착순 · **대리 신청 불가** · 빈자리는 현장 접수',
     '**소리지르는 네가 챔피언** 15:50–19:50 · 상품 **양주**',
     '상품 **새 신발**(헌신새신)·**한우**(베개싸움)·**하이디라오**(양말)',
-    '깔롱 de 카다판 우승자 **내년 CDF 티켓** · 무대 위 소감 발표',
+    '깔롱 de 카다판 **14:00–02:00** · 우승자 **내년 CDF 티켓** · 무대 위 소감 발표',
     '새.복.받 세배 이벤트 · **럭키 민티 복권** · 아티스트 2팀 민티 변신',
     '유희-왕 선발대회 상품 **홍삼** · 컬링은 **팀전**',
-    '베개싸움 **남녀 부문** 분리 · **1인용 트램펄린**(안전 유의)',
-    '**DIY 깃발 만들기** · **컬처부스** 7팀',
+    '베개싸움 여성부 **19:50–20:15** · 남성부 **20:15–20:40**',
+    '**DIY 깃발 만들기** · **컬처부스** 7팀 · **1인용 트램펄린**(안전 유의)',
     '**슬립존** 8홀 **13:20–04:30** · VIVID 종료 후 20–30분 재정비',
   ]),
   noticeBlock('goods', 'MD·아티스트 부스', [
@@ -78,7 +81,7 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '**아티스트 부스** 7B홀 · 부스별 운영 시간 상이',
     'MD can\'t be blue **14:00–18:30** · LOVE FNC·MPMG **14:00–23:00**',
     'MD 극동아시아타이거즈 **16:00–20:00** · 지소쿠리클럽 **17:00–20:00**',
-    'MD 실리카겔·IDIOTAPE **17:00–02:00** · LUCY **18:00–00:00**',
+    'MD 실리카겔·IDIOTAPE **17:00–02:00** · LUCY **18:00–00:00**(구매 특전)',
     '팬사인회 컨파인드 화이트 **16:00–17:00** · FuturePeerClub **19:00–20:00**',
     '팬사인회 지소쿠리클럽 **19:30–20:00** · IDIOTAPE **00:30–01:00**',
     'Tokai의 레모네이드 **17:30–19:30**',
@@ -104,7 +107,11 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
   ]),
   noticeBlock('rules', '반입·금지', [
     '**반입·금지** 짐 최소화 · **500ml 이하 PET** 물·음료만 가능',
-    '짐으로 **자리 맡기 금지** · 해당 물품은 이동 조치',
+    '입장 시 **소지품 검사** · 큰 가방·짐이 많으면 **입장 제한**',
+    '**짐 방치·자리 맡기 금지** · 이동 조치, 분실·훼손 책임 없음',
+    '손목밴드 **분철 금지** · 자르거나 나누면 **즉시 퇴장**·법적 조치 가능',
+    '**깃발** 반입·사용 가능 · 길이 **5m 이하** · 시야를 막지 않는 위치',
+    '불쾌감·혐오감을 주는 깃발은 **반입·사용 제한**',
     '공연 **촬영·녹화·생중계 금지** · 기념 촬영만 가능',
     '**슬램**은 지정된 **슬램존**에서만 가능 · 과도한 행위 자제',
     '슬램존 STATION STARDUST·VIVID PLANET 27 **콘솔 뒤편**',
