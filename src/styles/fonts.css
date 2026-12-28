@@ -1,8 +1,8 @@
 /*
- * The free fonts picked for each part of the app (docs/HISTORY.md, 2026-12-24). All come from jsdelivr like Pretendard,
- * so the service worker keeps them for offline use.
- * Cafe24 Ohsquare air draws · × – — • ‹ › as empty glyphs: its unicode-range leaves them out, so the next font in
- * the stack draws them.
+ * The free fonts picked for each part of the app (docs/HISTORY.md, 2026-12-24 and 2026-12-29). All come from jsdelivr
+ * like Pretendard, so the service worker keeps them for offline use.
+ * Before swapping one, check it for empty glyphs: many free fonts hold them, and they never fall back to the next font
+ * (Cafe24 Ohsquare air hid hanja, kana and rare syllables). PyeongChang has every Korean syllable.
  */
 @font-face { font-family: 'Paperlogy'; font-weight: 100 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2'); }
 @font-face { font-family: 'Paperlogy'; font-weight: 500; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2'); }
@@ -13,7 +13,8 @@
 
 @font-face { font-family: 'Jeonju Craft Gothic'; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2310@1.0/JeonjuCraftGoR.woff2') format('woff2'); }
 @font-face { font-family: 'DaLock Wide'; font-weight: 100 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2612032051@dalockwide-regular/dalockwide-regular/DaLockWide-Regular.woff2') format('woff2'); }
-@font-face { font-family: 'Cafe24 Ohsquare Air'; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202@1.0/Cafe24Ohsquareair.woff') format('woff'); unicode-range: U+0-B6, U+B8-D6, U+D8-2012, U+2015-2021, U+2023-2038, U+203B-10FFFF; }
+@font-face { font-family: 'PyeongChang'; font-weight: 100 500; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChang-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'PyeongChang'; font-weight: 600 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChang-Bold.woff2') format('woff2'); }
 
 /* `:root` in front so these win over the feature stylesheets whatever order they load in. */
 /* The header and section titles were set in Black Han Sans, heavy at 400. */
@@ -32,7 +33,7 @@
 :root .tt-set__time,
 :root .fest-row__name,
 :root .fest-row__meta {
-  font-family: 'Cafe24 Ohsquare Air', var(--font-body);
+  font-family: 'PyeongChang', var(--font-body);
 }
 
 :root .day-ticket {
