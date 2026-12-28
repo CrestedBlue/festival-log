@@ -1,11 +1,9 @@
-import type { CSSProperties } from 'react'
 import offlineArt from '../../assets/notice/offline.webp'
 import type { UserData } from '../../data/schema'
 import { BrowseFestivals } from './BrowseFestivals'
 import { MyFestivals } from './MyFestivals'
+import { SectionSwitch, type Section } from './SectionSwitch'
 import './manage.css'
-
-type Section = 'mine' | 'browse'
 
 interface Props {
   data: UserData
@@ -31,19 +29,7 @@ export function ManageView({ data, params, setParams, today, online }: Props) {
 
   return (
     <div className="manage">
-      <div
-        className="segmented"
-        role="group"
-        aria-label="페스티벌 목록"
-        style={{ '--segment-index': section === 'mine' ? 0 : 1 } as CSSProperties}
-      >
-        <button type="button" aria-pressed={section === 'mine'} onClick={() => update({ view: 'mine' })}>
-          내 페스티벌
-        </button>
-        <button type="button" aria-pressed={section === 'browse'} onClick={() => update({ view: 'browse' })}>
-          둘러보기
-        </button>
-      </div>
+      <SectionSwitch section={section} onSection={(view) => update({ view })} />
 
       {section === 'mine' ? (
         <MyFestivals data={data} today={today} year={params.get('year')} onYear={(year) => update({ year })} onBrowse={() => update({ view: 'browse' })} />

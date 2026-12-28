@@ -36,9 +36,13 @@
   padding: 3px;
   border-radius: var(--radius-chip);
   background: var(--color-paper-deep);
+  /* Sideways drags are the switch's own; up and down still scrolls. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-/* The picked side's fill slides to the other one. */
+/* The picked side's fill slides to the other one, by a tap or under the finger. */
 .segmented::before {
   content: '';
   position: absolute;
@@ -48,6 +52,29 @@
   background: var(--accent-fill, var(--color-ink));
   transform: translateX(calc(var(--segment-index, 0) * 100%));
   transition: transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.segmented--dragging::before {
+  transition: none;
+}
+
+/* Two tugs toward the other side: this can be dragged. */
+.segmented--hint::before {
+  animation: segment-tug 1.5s 500ms;
+}
+
+@keyframes segment-tug {
+  0%,
+  46%,
+  100% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  20%,
+  66% {
+    transform: translateX(17%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
 }
 
 .segmented button {
@@ -65,7 +92,7 @@
     color var(--duration-fast);
 }
 
-.segmented button[aria-pressed='true'] {
+.segmented .segmented__on {
   color: var(--accent-on, var(--color-paper));
 }
 
