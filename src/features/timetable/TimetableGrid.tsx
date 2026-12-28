@@ -73,6 +73,16 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
     setPopped(favorites.has(id) ? null : id)
     onToggle(id)
   })
+  // Its little stars start where it stands once the names are fitted again (so after the effect above).
+  const sparksRef = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const sparks = sparksRef.current
+    const card = sparks?.previousElementSibling as HTMLElement | null | undefined
+    const star = card?.querySelector<HTMLElement>('.tt-set__star')
+    if (!sparks || !card || !star) return
+    sparks.style.left = `${card.offsetLeft + card.clientLeft + star.offsetLeft}px`
+    sparks.style.top = `${card.offsetTop + card.clientTop + star.offsetTop}px`
+  })
 
   const weights = stageColumnWeights(stages.length)
   const gridStyle = {
@@ -138,6 +148,9 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
                       </button>
                     ) : (
                       <div {...setProps}>{body}</div>
+                    )}
+                    {popped === p.id && isFavorite && (
+                      <span ref={sparksRef} className="tt-sparks" aria-hidden="true" style={{ '--stage-color': stage.color } as CSSProperties} />
                     )}
                   </div>
                 )
