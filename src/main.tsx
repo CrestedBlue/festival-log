@@ -4,6 +4,7 @@ import { registerSW } from 'virtual:pwa-register'
 import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { isAdminPath } from './lib/route'
+import { clearSplash } from './lib/splash'
 import { watchForUpdates } from './lib/swUpdate'
 import './styles/tokens.css'
 import './styles/global.css'
@@ -63,4 +64,5 @@ if (!root) throw new Error('#root element is missing from index.html')
 if (!(isAdminPath(window.location.pathname, import.meta.env.BASE_URL) && reopenAsAdminPage())) {
   startServiceWorker()
   renderApp(root)
+  clearSplash(document.getElementById('splash'))
 }

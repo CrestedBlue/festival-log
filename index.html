@@ -18,9 +18,26 @@
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
     <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%splash-name.woff2" />
+    <link rel="stylesheet" href="/src/styles/splash.css" />
+    <script src="%BASE_URL%splash-gate.js"></script>
     <title>두두페 · HBFe</title>
   </head>
   <body>
+    <div class="splash" id="splash" aria-hidden="true">
+      <div class="splash__stage">
+        <svg viewBox="0 0 120 120">
+          <g class="splash__band">
+            <circle class="splash__ring" cx="60" cy="62" r="38" fill="none" stroke="#ff4d2e" stroke-width="16" stroke-linecap="round" stroke-dasharray="196 240" transform="rotate(-48 60 62)" />
+            <g class="splash__buckle"><rect x="55" y="9" width="22" height="31" rx="6" fill="#c6f432" transform="rotate(10 66 24.5)" /></g>
+          </g>
+          <g class="splash__star">
+            <path d="M0 -18 L4.47 -6.15 L17.12 -5.56 L7.23 2.35 L10.58 14.56 L0 7.6 L-10.58 14.56 L-7.23 2.35 L-17.12 -5.56 L-4.47 -6.15 Z" transform="translate(60 64)" fill="#f4eee3" stroke="#f4eee3" stroke-width="3" stroke-linejoin="round" />
+          </g>
+        </svg>
+        <div class="splash__name"><span>두</span><span>두</span><span>페</span></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

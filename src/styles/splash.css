@@ -1,0 +1,175 @@
+/*
+ * The opening animation (the user, 2026-12-29): the wristband goes round, its buckle clicks shut, the star pops out,
+ * then 두·두·페 are stamped one by one. 1.4s, then it fades onto the app.
+ * It is in index.html, so it shows before the app's code has loaded; lib/splash.ts removes it.
+ */
+/*
+ * 학교안심 둥근미소 Bold (KERIS, SIL Open Font License 1.1, noonnu.cc/font_page/1479), cut down to the two letters used
+ * here, so it is there at once, offline too.
+ */
+@font-face {
+  font-family: 'Splash Name';
+  src: url('/splash-name.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  background: #13101b; /* the installed app's own launch screen (manifest background_color), so the two run together */
+  animation: splash-out 180ms 1230ms ease-in both;
+}
+
+.no-splash .splash {
+  display: none;
+}
+
+.splash__stage {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  animation: splash-jolt 480ms 600ms linear both;
+}
+
+.splash svg {
+  width: 112px;
+  height: 112px;
+  overflow: visible;
+}
+
+.splash g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.splash__ring {
+  animation: splash-ring 300ms cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.splash__buckle {
+  animation: splash-buckle 140ms 240ms cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+
+.splash__band {
+  animation: splash-click 150ms 375ms ease-out both;
+}
+
+.splash__star {
+  animation: splash-star 190ms 380ms cubic-bezier(0.3, 1.7, 0.5, 1) both;
+}
+
+.splash__name {
+  display: flex;
+  align-items: baseline;
+  color: #f4eee3;
+  font-family: 'Splash Name', 'Pretendard Variable', sans-serif;
+  font-weight: 700;
+  font-size: min(29.3vw, 130px);
+  line-height: 1;
+}
+
+.splash__name span {
+  transform-origin: 50% 80%;
+  animation: splash-stamp 240ms both;
+}
+
+.splash__name span:nth-child(1) {
+  animation-delay: 530ms;
+}
+
+.splash__name span:nth-child(2) {
+  animation-delay: 680ms;
+}
+
+.splash__name span:nth-child(3) {
+  animation-delay: 830ms;
+}
+
+@keyframes splash-ring {
+  from {
+    stroke-dashoffset: 196;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splash-buckle {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-click {
+  35% {
+    transform: scale(1.05, 0.93);
+  }
+}
+
+@keyframes splash-star {
+  from {
+    transform: scale(0) rotate(-70deg);
+  }
+}
+
+/* Lands at 40%. */
+@keyframes splash-stamp {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(1.22);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7);
+  }
+  25% {
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.1, 0.86);
+    animation-timing-function: ease-out;
+  }
+  70% {
+    transform: scale(0.97, 1.04);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+/* A nudge as each letter lands. */
+@keyframes splash-jolt {
+  5.4%,
+  29.4%,
+  36.7%,
+  60.6%,
+  67.9%,
+  91.9% {
+    transform: none;
+  }
+  11.2%,
+  42.5%,
+  73.7% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}
