@@ -5,11 +5,24 @@ import type { Performance, Stage } from '../../data/schema'
 import { performanceSpan, timelineRange } from '../../lib/schedule'
 import { formatClock, type FestivalMoment } from '../../lib/time'
 import { stageColumnWeights } from './columns'
+import { fitTimetableText } from './fitText'
 import { liveScrollStart } from './liveScroll'
 
 const PX_PER_MIN = 1.6
 const MARK_EVERY_MIN = 30
 const COMPACT_BELOW_PX = 44
+// Long one-word names that read better broken than shrunk to one line (the user, 2026-12-28). \u200b: may break here.
+const NAME_BREAKS = [
+  ['극동아시아타이거즈', '극동아시아\u200b타이거즈'],
+  ['드링킹소년소녀합창단', '드링킹소년\u200b소녀합창단'],
+  ['피치트럭하이재커스', '피치트럭\u200b하이재커스'],
+  ['술탄오브더디스코', '술탄오브더\u200b디스코'],
+  ['kanekoayano', 'kaneko\u200bayano'],
+  ['Hitsujibungaku', 'Hitsuji\u200bbungaku'],
+  ['FuturePeerClub', 'FuturePeer\u200bClub'],
+  ['ROLLERCOASTER', 'ROLLER\u200bCOASTER'],
+] as const
+const breakable = (artist: string) => NAME_BREAKS.reduce((name, [word, broken]) => name.replace(word, broken), artist)
 
 interface Props {
   stages: readonly Stage[]
@@ -38,6 +51,22 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Fit the names again after every change (a star thickens its card's edge), a width change and a late web font.
+  const gridRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return
+    const fit = () => fitTimetableText(grid)
+    fit()
+    const resized = new ResizeObserver(fit)
+    resized.observe(grid)
+    document.fonts.addEventListener('loadingdone', fit)
+    return () => {
+      resized.disconnect()
+      document.fonts.removeEventListener('loadingdone', fit)
+    }
+  })
+
   // The star that was just filled by a tap pops once (not every star on opening the page).
   const [popped, setPopped] = useState<string | null>(null)
   const toggle = onToggle && ((id: string) => {
@@ -55,7 +84,7 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
 
   return (
     <div className="tt-scroll" ref={scrollRef}>
-      <div className={enterFrom ? `tt-grid tt-grid--from-${enterFrom}` : 'tt-grid'} style={gridStyle}>
+      <div ref={gridRef} className={enterFrom ? `tt-grid tt-grid--from-${enterFrom}` : 'tt-grid'} style={gridStyle}>
         <div className="tt-corner" aria-hidden="true" />
         {stages.map((stage) => (
           <div key={stage.id} className="tt-stage-head" style={{ '--stage-color': stage.color } as CSSProperties}>
@@ -85,10 +114,9 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
                 const classes = ['tt-set', isFavorite && 'tt-set--fav', height < COMPACT_BELOW_PX && 'tt-set--compact']
                 const setProps = {
                   className: classes.filter(Boolean).join(' '),
-                  style: { top: (span.start - range.start) * PX_PER_MIN, height: height - 3, '--stage-color': stage.color } as CSSProperties,
+                  style: { top: (span.start - range.start) * PX_PER_MIN, height: height + 1, '--stage-color': stage.color } as CSSProperties,
                   'aria-label': `${p.artist}, ${p.start}부터 ${p.end}까지${isFavorite ? ', 찜함' : ''}`,
                 }
-                // The star comes first so it floats beside the name's first line only.
                 const body = (
                   <>
                     {onToggle && (
@@ -96,7 +124,7 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
                         <StarIcon filled={isFavorite} />
                       </span>
                     )}
-                    <span className="tt-set__artist">{p.artist}</span>
+                    <span className="tt-set__artist">{breakable(p.artist)}</span>
                     <span className="tt-set__time">
                       {p.start} - {p.end}
                     </span>
