@@ -22,8 +22,11 @@ const localizePin = (pin: Pin): Pin => ({
   ...(pin.caption && { caption: tr(pin.caption) }),
 })
 
+/** Bus stops and stages keep the name on their sign. */
+export const isTranslatedLabel = (label: MapLabel): boolean => label.kind !== 'bus' && label.kind !== 'stage'
+
 const localizeLabel = (label: MapLabel): MapLabel => {
-  if (label.kind === 'bus') return label
+  if (!isTranslatedLabel(label)) return label
   return { ...label, text: tr(label.text), ...(label.badges && { badges: label.badges.map((b) => ({ ...b, text: tr(b.text) })) }) }
 }
 

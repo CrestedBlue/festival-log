@@ -98,6 +98,8 @@ export const zh: Messages = {
     noPinsYet: '点按 + 按钮，标记舞台、洗手间或集合地点。',
     nearest: '离我最近',
     group: (name, count) => `${name} ${count}处`,
+    rough: '（大致位置）',
+    exit: (station, number) => `${station}${number && `${number}号`}出口`,
     addPin: '添加地点',
     aim: '移动地图，将目标对准中心',
     dropHere: '标记在这里',

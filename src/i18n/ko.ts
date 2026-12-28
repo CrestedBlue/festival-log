@@ -104,6 +104,10 @@ export const ko = {
     noPinsYet: '+ 버튼을 눌러 스테이지, 화장실, 만날 장소를 표시해 두세요.',
     nearest: '가까운 곳',
     group: (name: string, count: number) => `${name} ${count}개`,
+    /** A place whose exact spot is not known, after its name. */
+    rough: ' (대략)',
+    /** A station's exit; no number for all of them together. */
+    exit: (station: string, number: string) => `${station} ${number && `${number}번 `}출구`,
     addPin: '핀 추가',
     aim: '지도를 움직여 가운데에 맞추기',
     dropHere: '여기에 꽂기',

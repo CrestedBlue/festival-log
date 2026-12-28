@@ -10,8 +10,23 @@ export let t: Messages = ko
 export let language: Language = 'ko'
 let texts: Texts = {}
 
+const STATION_EXIT = /^(.+역) (?:(\d+)번 )?출구$/
+const ROUGH_SPOT = ' (대략)'
+
+/** The part of a catalog text that needs a translation of its own: a station's exits and rough spots are put together. */
+export function translationKey(text: string): string {
+  if (text.endsWith(ROUGH_SPOT)) return translationKey(text.slice(0, -ROUGH_SPOT.length))
+  return STATION_EXIT.exec(text)?.[1] ?? text
+}
+
 /** A Korean text of the catalog (a notice, a pin, a place on the map) in the app's language; Korean while untranslated. */
-export const tr = (text: string): string => (language !== 'ko' && Object.hasOwn(texts, text) ? texts[text]! : text)
+export function tr(text: string): string {
+  if (language === 'ko') return text
+  if (Object.hasOwn(texts, text)) return texts[text]!
+  if (text.endsWith(ROUGH_SPOT)) return tr(text.slice(0, -ROUGH_SPOT.length)) + t.map.rough
+  const [, station, exit] = STATION_EXIT.exec(text) ?? []
+  return station && Object.hasOwn(texts, station) ? t.map.exit(texts[station]!, exit ?? '') : text
+}
 
 /** Each language's words and catalog texts, in files of their own: only the picked language is loaded. */
 const LOAD: Record<Translated, () => Promise<[Messages, Texts]>> = {
