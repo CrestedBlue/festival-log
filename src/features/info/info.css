@@ -66,6 +66,12 @@
   font-weight: 700;
 }
 
+/* the translated names are longer than the Korean ones: two lines instead of a cut */
+html:not([lang='ko']) .venue-strip__name {
+  white-space: normal;
+  line-height: 1.25;
+}
+
 .venue-strip__links {
   flex: none;
   display: flex;

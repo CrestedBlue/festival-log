@@ -1,4 +1,5 @@
 import { language, tr } from '../i18n'
+import { venueWithoutHalls } from '../lib/mapSearch'
 import type { FestivalMap, MapLabel } from '../features/map/festivalMaps'
 import { catalogEntry } from './catalog'
 import { latinArtist } from './catalog/artists'
@@ -8,7 +9,7 @@ import type { Festival, Pin } from './schema'
 
 /*
  * The catalog in the app's language. Festivals and artists go by their own names in Latin letters (the user,
- * 2026-12-29); stages, venues and bus stops stay as they are written at the place; the rest is looked up text by text
+ * 2026-12-29); stages and bus stops stay as they are written at the place; the rest is looked up text by text
  * (i18n `tr`).
  */
 
@@ -61,6 +62,8 @@ export const localizeFestival = once(
   (festival: Festival): Festival => ({
     ...festival,
     name: localizeFestivalName(festival),
+    // the hall numbers go: the lists and the info tab leave them out in Korean too
+    venue: { ...festival.venue, name: tr(venueWithoutHalls(festival.venue.name)) },
     performances: festival.performances.map((p) => ({ ...p, artist: localizeArtist(p.artist) })),
     pins: festival.pins.map(localizePin),
   }),

@@ -38,12 +38,14 @@ function matchingArtists(festival: Festival, q: string, lineup: readonly string[
 }
 
 /**
- * Name (also the Korean one, in another language), venue or an artist (in its timetable, or on its line-up posters: their alt texts in `lineup`) contains the
- * query, ignoring spaces and letter case.
+ * Name or venue (also the Korean ones, in another language) or an artist (in its timetable, or on its line-up posters:
+ * their alt texts in `lineup`) contains the query, ignoring spaces and letter case.
  */
 export function matchesQuery(festival: Festival, query: string, lineup: readonly string[] = []): boolean {
   const q = normalize(query)
-  return q === '' || [festival.name, catalogFestival(festival.id)?.name ?? ''].some((name) => normalize(name).includes(q)) || normalize(festival.venue.name).includes(q) || matchingArtists(festival, q, lineup).length > 0
+  const original = catalogFestival(festival.id)
+  const names = [festival.name, festival.venue.name, original?.name ?? '', original?.venue.name ?? '']
+  return names.some((name) => normalize(name).includes(q)) || matchingArtists(festival, q, lineup).length > 0
 }
 
 /**

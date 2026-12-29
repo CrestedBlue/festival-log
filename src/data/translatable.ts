@@ -5,12 +5,14 @@ import { bodyLines } from './catalog/noticeBlock'
 import { isTranslatedLabel } from './localize'
 import type { Festival } from './schema'
 import { translationKey } from '../i18n'
+import { venueWithoutHalls } from '../lib/mapSearch'
 
 const inKorean = (texts: readonly (string | undefined)[]): string[] => [...new Set(texts.flatMap((text) => (text && /[가-힣]/.test(translationKey(text)) ? [translationKey(text)] : [])))]
 
-/** The names an edition shows: its notices' topics, timetable entries without a Latin name, pins, places on the map and ticket sellers. */
+/** The names an edition shows: its venue, notices' topics, timetable entries without a Latin name, pins, places on the map and ticket sellers. */
 export const namesOf = (entry: CatalogEntry, festival: Festival): string[] =>
   inKorean([
+    venueWithoutHalls(festival.venue.name),
     ...(entry.noticeBlocks ?? []).map((block) => block.title),
     ...festival.performances.map((p) => p.artist).filter((artist) => !latinArtist(artist)),
     ...festival.pins.flatMap((pin) => [pin.name, pin.group, pin.caption]),

@@ -996,3 +996,8 @@
 
 - (사용자 제안) 한국어로 남겼던 11팀을 구글에서 검색해 모두 채움: Leaveourtears, GuGu, shinjihoon, Vanilla Unity, SOSOYON, THE NOYA, MGFF, neu, Tasty Shop, Kim Kwang Jin 은 공식 계정이나 페스티벌 공식 글 표기, Lee Seok Won 은 영문 기사·가사 사이트 표기.
 - 이벤트 칸 속 방수미(Bang Su-mi)·김혜선(Kim Hye-seon)도 영문 영상 제목 표기로 바꿈.
+
+### 2026-12-29 (공연장 이름 번역)
+
+- (사용자 요청) 외국어 화면의 목록·정보 탭·공유 이미지에서 공연장 이름도 번역함(예: KINTEX Exhibition Center 2). 홀 번호는 뺌. 네이버·카카오 지도 단추는 한국어 이름으로 찾던 장소 화면을 그대로 엶. 한국어 장소 이름으로도 계속 찾을 수 있음.
+- 정보 탭 윗줄은 외국어에서 이름이 두 줄까지 나오고, 지도 단추는 "NAVER"·"Kakao"로 줄임(긴 이름이 잘렸음).

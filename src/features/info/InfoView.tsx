@@ -4,6 +4,7 @@ import type { NoticeBlock } from '../../data/catalog/noticeBlock'
 import { sourceHref, sourceLabel } from '../../data/catalog/series/sources'
 import type { CollectionSource } from '../../data/catalog/series/types'
 import type { TicketSeller } from '../../data/catalog/tickets'
+import { catalogFestival } from '../../data/resolve'
 import { updateData } from '../../data/store'
 import { setTicketLink } from '../../data/userData'
 import { mapSearchLinks, venueSearchQuery } from '../../lib/mapSearch'
@@ -109,7 +110,8 @@ function TicketLink({ festivalId, ticketLink }: Pick<Props, 'festivalId' | 'tick
 }
 
 export function InfoView({ festivalId, venueName = null, ticketLink, notices, noticeBlocks = [], sources, tickets, closedTabs = [], readOnly = false }: Props) {
-  const mapLinks = venueName ? mapSearchLinks(venueName) : []
+  // the map services know the venue by its Korean name, whatever language it is shown in
+  const mapLinks = venueName ? mapSearchLinks(catalogFestival(festivalId)?.venue.name ?? venueName) : []
   const closedNotes: Readonly<Record<string, string | undefined>> = t.info.closed
   const closedNote = closedNotes[(['timetable', 'map'] as const).filter((tab) => closedTabs.includes(tab)).join(',')]
   return (

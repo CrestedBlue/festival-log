@@ -420,6 +420,12 @@ export const en: Texts = {
   르네시떼: 'Renecite',
   이마트: 'Emart',
   '킨텍스 제2전시장 7·8·9·10A홀 · 공연장': 'KINTEX Exhibition Center 2 Halls 7, 8, 9, 10A · venue',
+  // venues
+  '송도컨벤시아': 'Songdo ConvensiA',
+  '송도달빛축제공원': 'Songdo Moonlight Festival Park',
+  '전주대학교 인조잔디구장': 'Jeonju Univ. Artificial Turf Field',
+  '난지한강공원': 'Nanji Hangang Park',
+  '삼락생태공원': 'Samnak Ecological Park',
   // timetable entries that are not an artist
   '사인회: 연정': 'Signing: YEONJEONG',
   '사인회: 하이파이유니콘': 'Signing: Hi-Fi Un!corn',
