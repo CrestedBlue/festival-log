@@ -74,6 +74,7 @@ export default function App() {
           setParams={(params) => route.setParams('manage', params)}
           today={today}
           online={online}
+          onOpenSet={({ id, day }) => route.go('timetable', { day, set: id })}
         />
       )
     }
@@ -112,6 +113,7 @@ export default function App() {
         favorites={favorites}
         now={now}
         selection={selection ?? timetableSelection(festival, route.params, today)}
+        found={route.params.get('set')}
         readOnly={readOnly}
       />
     )
@@ -154,7 +156,7 @@ export default function App() {
       </main>
       <BottomNav
         active={tab}
-        onSelect={route.go}
+        onSelect={(next) => route.go(next)}
         locked={festival ? closedTabs : FESTIVAL_TABS}
         lockedNote={festival ? t.nav.lockedUntilOut : t.nav.lockedUntilAdded}
         news={{ manage: newContentAnywhere(data) }}

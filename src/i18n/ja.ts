@@ -59,6 +59,7 @@ export const ja: Messages = {
     noMatch: (query) => `「${query}」に一致するフェスがありません。`,
     noneInYear: 'この年に登録されたフェスはありません。',
     playing: (artists, more) => `${artists}${more > 0 ? ` ほか${more}組` : ''} 出演`,
+    moreSets: (count) => `ほか${count}公演`,
   },
 
   timetable: {

@@ -18,11 +18,13 @@ interface Props {
   now: Date
   /** The day, picked in the header (TimetableControls). */
   selection: TimetableSelection
+  /** The set a search opened, shown in the middle with a ring around it. */
+  found?: string | null
   /** Not on my list: no favorites to set. */
   readOnly?: boolean
 }
 
-export function TimetableView({ festival, lineup, favorites, now, selection, readOnly = false }: Props) {
+export function TimetableView({ festival, lineup, favorites, now, selection, found = null, readOnly = false }: Props) {
   const moment = festivalMoment(now)
   // Going to a later day slides the page in from the right, an earlier one from the left (only when a day is picked
   // here, not when the tab opens).
@@ -60,6 +62,7 @@ export function TimetableView({ festival, lineup, favorites, now, selection, rea
           performances={dayPerformances}
           favorites={favoriteSet}
           moment={liveMoment}
+          found={found}
           onToggle={onToggle}
         />
       )}

@@ -33,11 +33,13 @@ interface Props {
   moment: FestivalMoment | null
   /** Which side the page slides in from after a day was picked (null: no slide). */
   enterFrom?: 'next' | 'prev' | null
+  /** The set to open the page at, ringed for a moment (an artist search). */
+  found?: string | null
   /** Without it the sets are shown read-only (the admin page). */
   onToggle?: (id: string) => void
 }
 
-export function TimetableGrid({ stages, performances, favorites, moment, enterFrom = null, onToggle }: Props) {
+export function TimetableGrid({ stages, performances, favorites, moment, enterFrom = null, found = null, onToggle }: Props) {
   const range = timelineRange(performances)
   const marks = Array.from({ length: (range.end - range.start) / MARK_EVERY_MIN }, (_, i) => range.start + i * MARK_EVERY_MIN)
   const nowInRange = moment !== null && moment.minutes >= range.start && moment.minutes <= range.end
@@ -48,7 +50,10 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
   const scrollRef = useRef<HTMLDivElement>(null)
   const startAt = liveScrollStart(performances.map(performanceSpan), moment?.minutes ?? null)
   useLayoutEffect(() => {
-    if (startAt !== null && scrollRef.current) scrollRef.current.scrollTop = Math.max(0, (startAt - range.start) * PX_PER_MIN - 4)
+    // a set a search found goes to the middle, wherever the live one is
+    const ring = scrollRef.current?.querySelector('.tt-found')
+    if (ring) ring.scrollIntoView({ block: 'center', inline: 'nearest' })
+    else if (startAt !== null && scrollRef.current) scrollRef.current.scrollTop = Math.max(0, (startAt - range.start) * PX_PER_MIN - 4)
     // only when the page opens: the live set moving on must not pull the view around
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -151,6 +156,7 @@ export function TimetableGrid({ stages, performances, favorites, moment, enterFr
                     ) : (
                       <div {...setProps}>{body}</div>
                     )}
+                    {found === p.id && <span className="tt-found" aria-hidden="true" style={{ top: setProps.style.top, height: height + 1 }} />}
                     {popped === p.id && isFavorite && (
                       <span ref={sparksRef} className="tt-sparks" aria-hidden="true" style={{ '--stage-color': stage.color } as CSSProperties} />
                     )}

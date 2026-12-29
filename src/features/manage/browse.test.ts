@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { makeFestival } from '../../data/testFixtures'
-import { artistHit, dDay, groupByMonth, hasEnded, matchesQuery, nameInitial } from './browse'
+import { artistHit, dDay, foundSets, groupByMonth, hasEnded, matchesQuery, nameInitial } from './browse'
 
 const hero = makeFestival({
   id: 'hero',
@@ -65,6 +65,34 @@ describe('artistHit', () => {
   test('says nothing when the festival matched by its name or place, or for an empty search', () => {
     expect(artistHit(hero, '송도')).toBeNull()
     expect(artistHit(sets(['NELL']), ' ')).toBeNull()
+  })
+})
+
+describe('foundSets', () => {
+  const festival = makeFestival({
+    stages: [{ id: 's1', name: '메인', color: '#ff4d2e' }, { id: 's2', name: '서브', color: '#2e4dff' }],
+    performances: [
+      { id: 'late', stageId: 's2', day: '2026-10-18', artist: 'THORNAPPLE', start: '00:30', end: '01:10' },
+      { id: 'early', stageId: 's1', day: '2026-10-18', artist: 'THORNAPPLE', start: '19:00', end: '20:00' },
+      { id: 'other', stageId: 's1', day: '2026-10-17', artist: 'NELL', start: '18:00', end: '19:00' },
+    ],
+  })
+
+  test('gives each set of the artist with its stage, earliest first (past midnight is still the same night)', () => {
+    expect(foundSets(festival, 'thorn apple').map((s) => [s.performance.id, s.name, s.stage])).toEqual([
+      ['early', 'THORNAPPLE', '메인'],
+      ['late', 'THORNAPPLE', '서브'],
+    ])
+  })
+
+  test('names the other name it was found by', () => {
+    expect(foundSets(festival, '쏜애플')[0]?.name).toBe('THORNAPPLE (쏜애플)')
+  })
+
+  test('finds nothing for an empty search, a place or an unknown artist', () => {
+    expect(foundSets(festival, ' ')).toEqual([])
+    expect(foundSets(festival, '난지')).toEqual([])
+    expect(foundSets(festival, '자우림')).toEqual([])
   })
 })
 

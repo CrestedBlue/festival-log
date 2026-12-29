@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { CheckIcon, PlusIcon, SearchIcon } from '../../components/icons'
 import { CATALOG, catalogEntry } from '../../data/catalog'
 import { activeFestival, resolveFestival } from '../../data/resolve'
-import type { Festival, UserData } from '../../data/schema'
+import type { Festival, Performance, UserData } from '../../data/schema'
 import { updateData } from '../../data/store'
 import { hasNewContent, markSeen } from '../../data/updates'
 import { setActiveFestival, viewFestival } from '../../data/userData'
 import { addFestival } from './addFestival'
-import { artistHit, groupByMonth, matchesQuery } from './browse'
+import { artistHit, foundSets, groupByMonth, matchesQuery } from './browse'
 import { FestivalRow } from './FestivalRow'
+import { FoundSets } from './FoundSets'
 import { ALL_YEARS, inShownYear } from './years'
 import { YearChips } from './YearChips'
 import { t } from '../../i18n'
@@ -20,15 +21,21 @@ interface Props {
   query: string
   onYear: (year: string) => void
   onQuery: (query: string) => void
+  onOpenSet: (performance: Performance) => void
 }
+
+// the sets a search found; none while the edition keeps its timetable closed
+const setsOf = (festival: Festival, query: string) =>
+  catalogEntry(festival.id)?.closedTabs?.includes('timetable') ? [] : foundSets(festival, query)
 
 // a festival's line-up posters, searched for artists when its timetable is not out yet
 const lineupOf = (festivalId: string): string[] => catalogEntry(festivalId)?.lineup.map((image) => image.alt) ?? []
 
 /** Every registered festival: search (name, place or artist), year chips ("전체" first), then the festivals by month. */
-export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: Props) {
+export function BrowseFestivals({ data, today, year, query, onYear, onQuery, onOpenSet }: Props) {
   const all = [...CATALOG.flatMap((entry) => resolveFestival(data, entry.id)?.festival ?? []), ...data.archivedFestivals]
-  const shown = inShownYear(all, year, activeFestival(data)?.festival.startDate.slice(0, 4), today)
+  // a search looks through every year unless one is picked: an artist's last set may be in another year
+  const shown = inShownYear(all, year ?? (query.trim() ? ALL_YEARS : null), activeFestival(data)?.festival.startDate.slice(0, 4), today)
   const groups = groupByMonth(
     shown.festivals.filter((f) => matchesQuery(f, query, lineupOf(f.id))),
     { withYear: shown.year === ALL_YEARS },
@@ -59,38 +66,52 @@ export function BrowseFestivals({ data, today, year, query, onYear, onQuery }: P
             <section key={group.label} className="month" aria-label={group.label}>
               <h3 className="month__label">{group.label}</h3>
               <ul className="fest-list">
-                {group.festivals.map((festival) => (
-                  <li key={festival.id} className="fest-list__browse" data-festival-id={festival.id}>
-                    <FestivalRow
-                      festival={festival}
-                      today={today}
-                      active={data.activeFestivalId === festival.id}
-                      tag={archived.has(festival.id) ? t.manage.custom : undefined}
-                      trailing={
-                        mine.has(festival.id) ? (
-                          <span className={`fest-row__state is-added${justAdded === festival.id ? ' is-just-added' : ''}`} aria-label={t.manage.added}>
-                            <CheckIcon />
-                          </span>
-                        ) : (
-                          <span className="fest-row__state" aria-hidden="true">
-                            <PlusIcon />
-                          </span>
-                        )
-                      }
-                      updated={hasNewContent(data, festival.id)}
-                      note={artistHit(festival, query, lineupOf(festival.id)) ?? undefined}
-                      onPick={() => pick(festival)}
-                    />
-                    {/* the + looks as before, inside the row; only a tap on it adds (the row itself just opens it) */}
-                    {!mine.has(festival.id) && (
-                      <button type="button" className="fest-row-hit" aria-label={t.manage.add(festival.name)} onClick={() => {
-                          setJustAdded(festival.id)
-                          addFestival(festival)
-                        }}
-                      />
-                    )}
-                  </li>
-                ))}
+                {group.festivals.map((festival) => {
+                  const sets = setsOf(festival, query)
+                  return (
+                    <li key={festival.id} data-festival-id={festival.id}>
+                      <div className="fest-list__browse">
+                        <FestivalRow
+                          festival={festival}
+                          today={today}
+                          active={data.activeFestivalId === festival.id}
+                          tag={archived.has(festival.id) ? t.manage.custom : undefined}
+                          trailing={
+                            mine.has(festival.id) ? (
+                              <span className={`fest-row__state is-added${justAdded === festival.id ? ' is-just-added' : ''}`} aria-label={t.manage.added}>
+                                <CheckIcon />
+                              </span>
+                            ) : (
+                              <span className="fest-row__state" aria-hidden="true">
+                                <PlusIcon />
+                              </span>
+                            )
+                          }
+                          updated={hasNewContent(data, festival.id)}
+                          note={sets.length > 0 ? undefined : artistHit(festival, query, lineupOf(festival.id)) ?? undefined}
+                          onPick={() => pick(festival)}
+                        />
+                        {/* the + looks as before, inside the row; only a tap on it adds (the row itself just opens it) */}
+                        {!mine.has(festival.id) && (
+                          <button type="button" className="fest-row-hit" aria-label={t.manage.add(festival.name)} onClick={() => {
+                              setJustAdded(festival.id)
+                              addFestival(festival)
+                            }}
+                          />
+                        )}
+                      </div>
+                      {sets.length > 0 && (
+                        <FoundSets
+                          sets={sets}
+                          onOpen={(performance) => {
+                            pick(festival)
+                            onOpenSet(performance)
+                          }}
+                        />
+                      )}
+                    </li>
+                  )
+                })}
               </ul>
             </section>
           ))

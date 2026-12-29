@@ -1,8 +1,9 @@
 import { namesOfArtist } from '../../data/catalog/artists'
 import { localizeArtist } from '../../data/localize'
 import { catalogFestival } from '../../data/resolve'
-import type { Festival } from '../../data/schema'
+import type { Festival, Performance } from '../../data/schema'
 import { t } from '../../i18n'
+import { sortByStart } from '../../lib/schedule'
 
 const normalize = (text: string) => text.replace(/\s+/g, '').toLowerCase()
 
@@ -60,6 +61,28 @@ export function artistHit(festival: Festival, query: string, lineup: readonly st
   const shown = found.slice(0, 2).map(({ artist, alias }) => (alias ? `${artist} (${alias})` : artist))
   const more = found.length - 2
   return t.manage.playing(shown.join('·'), more)
+}
+
+export interface FoundSet {
+  performance: Performance
+  /** The artist, with the other name it was found by ("THORNAPPLE (쏜애플)"). */
+  name: string
+  stage: string
+}
+
+/** The sets of the artists a search found, earliest first; none for an empty search or before the timetable is out. */
+export function foundSets(festival: Festival, query: string): FoundSet[] {
+  const q = normalize(query)
+  if (q === '') return []
+  return sortByStart(festival.performances).flatMap((performance) => {
+    const match = matchArtist(performance.artist, q)
+    if (!match) return []
+    return {
+      performance,
+      name: match.alias ? `${match.artist} (${match.alias})` : match.artist,
+      stage: festival.stages.find((s) => s.id === performance.stageId)?.name ?? '',
+    }
+  })
 }
 
 export interface MonthGroup {

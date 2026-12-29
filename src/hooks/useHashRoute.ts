@@ -12,8 +12,8 @@ export function useHashRoute(home: Tab) {
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
 
-  const go = useCallback((tab: Tab) => {
-    window.location.hash = buildHash(tab)
+  const go = useCallback((tab: Tab, params?: Record<string, string | undefined>) => {
+    window.location.hash = buildHash(tab, params)
   }, [])
 
   /** Param tweaks (selected day, filters) replace history so Back still leaves the tab. */

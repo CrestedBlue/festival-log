@@ -59,6 +59,7 @@ export const zh: Messages = {
     noMatch: (query) => `没有与“${query}”匹配的音乐节。`,
     noneInYear: '这一年没有已登记的音乐节。',
     playing: (artists, more) => `${artists}${more > 0 ? ` 等另外${more}组` : ''} 出演`,
+    moreSets: (count) => `另有${count}场演出`,
   },
 
   timetable: {

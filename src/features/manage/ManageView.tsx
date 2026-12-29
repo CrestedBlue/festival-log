@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import offlineArt from '../../assets/notice/offline.webp'
-import type { UserData } from '../../data/schema'
+import type { Performance, UserData } from '../../data/schema'
 import { BrowseFestivals } from './BrowseFestivals'
 import { MyFestivals } from './MyFestivals'
 import { openingSection, type Section } from './section'
@@ -16,10 +16,12 @@ interface Props {
   today: string
   /** Offline the catalog is closed: only my festivals are saved on the phone. */
   online: boolean
+  /** Shows a set a search found, in its festival's timetable. */
+  onOpenSet: (performance: Performance) => void
 }
 
 /** The tabs and, under them, the search and year chips stay put; only the festival list below scrolls. */
-export function ManageView({ data, params, setParams, today, online }: Props) {
+export function ManageView({ data, params, setParams, today, online, onOpenSet }: Props) {
   const requested = params.get('view')
   // Decided once, on opening the tab: adding the festival being looked at must not switch the list under the finger.
   const [opening] = useState(() => openingSection(data, online))
@@ -50,6 +52,7 @@ export function ManageView({ data, params, setParams, today, online }: Props) {
           query={params.get('q') ?? ''}
           onYear={(year) => update({ year })}
           onQuery={(q) => update({ q })}
+          onOpenSet={onOpenSet}
         />
       )}
     </div>

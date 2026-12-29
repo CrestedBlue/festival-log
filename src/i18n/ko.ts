@@ -63,6 +63,8 @@ export const ko = {
     noneInYear: '이 해에 등록된 페스티벌이 없어요.',
     /** The artists a search found in a line-up, and how many more. */
     playing: (artists: string, more: number) => `${artists}${more > 0 ? ` 외 ${more}팀` : ''} 출연`,
+    /** Sets a search found beyond the ones listed. */
+    moreSets: (count: number) => `외 ${count}개 공연`,
   },
 
   timetable: {

@@ -62,6 +62,7 @@ export const en: Messages = {
     noMatch: (query) => `No festival matches '${query}'.`,
     noneInYear: 'No festivals listed for this year.',
     playing: (artists, more) => `With ${artists}${more > 0 ? ` and ${more} more` : ''}`,
+    moreSets: (count) => `and ${count} more`,
   },
 
   timetable: {

@@ -540,6 +540,35 @@
   height: 11px;
 }
 
+/* The set an artist search opened: a ring blinks around it, beside the card (whose mask would cut it off). */
+.tt-found {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  border-radius: 7px;
+  /* inwards: the last stage's column ends at the screen's edge */
+  box-shadow: inset 0 0 0 3px var(--color-ink);
+  pointer-events: none;
+  opacity: 0;
+  animation: found-blink 900ms ease-in-out 3;
+}
+
+@keyframes found-blink {
+  30%,
+  60% {
+    opacity: 1;
+  }
+}
+
+/* without motion it just stays */
+@media (prefers-reduced-motion: reduce) {
+  .tt-found {
+    opacity: 1;
+    animation: none;
+  }
+}
+
 /* Now: a line across the stages with a dot at each end, the time in the hours gutter. */
 .tt-now {
   position: absolute;
