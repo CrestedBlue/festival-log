@@ -7,13 +7,13 @@ import { LANGUAGES, type Language } from '../../i18n/language'
 
 const FLAGS: Record<Language, string> = { ko, zh, ja, en }
 
-/** A round flag for each language, over its name in its own words; at the end of my festivals. */
+/** A small round flag for each language, over its name in its own words; at the end of my festivals. */
 export function LanguagePicker() {
   return (
     <div className="languages" role="group" aria-label={t.manage.language}>
       {(Object.keys(LANGUAGES) as Language[]).map((id) => (
         <button key={id} type="button" aria-pressed={id === language} onClick={() => id !== language && changeLanguage(id)}>
-          <img src={FLAGS[id]} alt="" width={30} height={30} />
+          <img src={FLAGS[id]} alt="" width={18} height={18} />
           {LANGUAGES[id]}
         </button>
       ))}

@@ -29,24 +29,24 @@
   padding-bottom: var(--space-4);
 }
 
-/* The languages, after the last festival */
+/* The languages, after the last festival: small and close together, but a finger's height to press */
 .languages {
   display: flex;
-  padding-top: var(--space-2);
+  justify-content: center;
 }
 
 .languages button {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 7px;
-  flex: 1;
-  min-height: 60px;
-  padding: 0;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
   border: 0;
   background: none;
   color: var(--color-ink-soft);
-  font: 600 11px / 1.2 var(--font-body);
+  font: 600 9px / 1.2 var(--font-body);
 }
 
 /* the hairline keeps the white flags round on a white page */
@@ -61,8 +61,8 @@
 }
 
 .languages [aria-pressed='true'] img {
-  outline: 2px solid var(--accent-fill, var(--color-ink));
-  outline-offset: 2px;
+  outline: 1.5px solid var(--accent-fill, var(--color-ink));
+  outline-offset: 1.5px;
 }
 
 .languages button:active {
