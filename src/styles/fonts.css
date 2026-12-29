@@ -17,9 +17,20 @@
 @font-face { font-family: 'PyeongChang'; font-weight: 600 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChang-Bold.woff2') format('woff2'); }
 
 /*
- * The picked fonts have no Chinese or Japanese of their own (some hold empty glyphs for it), so those use the phone's
- * font throughout; it also draws a character the way that language writes it (`lang` on <html>).
+ * The picked fonts have no Chinese characters (PyeongChang has kana, but then one Japanese word would mix two fonts), so
+ * Chinese and Japanese use the phone's font, which also draws a character the way that language writes it (`lang` on
+ * <html>). Latin letters and digits (festivals, artists, times) keep the picked fonts: the same files, for those only.
  */
+@font-face { font-family: 'Paperlogy Latin'; font-weight: 100 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2010-2015; }
+@font-face { font-family: 'Paperlogy Latin'; font-weight: 500; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2010-2015; }
+@font-face { font-family: 'Paperlogy Latin'; font-weight: 600; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2010-2015; }
+@font-face { font-family: 'Paperlogy Latin'; font-weight: 700; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2010-2015; }
+@font-face { font-family: 'Paperlogy Latin'; font-weight: 800; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2010-2015; }
+@font-face { font-family: 'Paperlogy Latin'; font-weight: 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2010-2015; }
+@font-face { font-family: 'DaLock Wide Latin'; font-weight: 100 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2612032051@dalockwide-regular/dalockwide-regular/DaLockWide-Regular.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2010-2015; }
+@font-face { font-family: 'PyeongChang Latin'; font-weight: 100 500; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChang-Regular.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2010-2015; }
+@font-face { font-family: 'PyeongChang Latin'; font-weight: 600 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChang-Bold.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+2010-2015; }
+
 :root {
   --font-list: 'PyeongChang', var(--font-body);
   --font-ticket: 'DaLock Wide', var(--font-body);
@@ -27,18 +38,18 @@
 }
 
 :root:lang(zh) {
-  --font-body: system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Pretendard Variable', sans-serif;
+  --font-body: 'Paperlogy Latin', system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Pretendard Variable', sans-serif;
 }
 
 :root:lang(ja) {
-  --font-body: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', 'Pretendard Variable', sans-serif;
+  --font-body: 'Paperlogy Latin', system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', 'Pretendard Variable', sans-serif;
 }
 
 :root:lang(zh),
 :root:lang(ja) {
   --font-display: var(--font-body);
-  --font-list: var(--font-body);
-  --font-ticket: var(--font-body);
+  --font-list: 'PyeongChang Latin', var(--font-body);
+  --font-ticket: 'DaLock Wide Latin', var(--font-body);
   --font-nav: var(--font-body);
 }
 
@@ -60,6 +71,14 @@
 :root .fest-row__name,
 :root .fest-row__meta {
   font-family: var(--font-list);
+}
+
+/* in a sentence PyeongChang's bold digits look thin beside Chinese characters */
+:root:lang(zh) .notice-block__lines,
+:root:lang(zh) .notice-list,
+:root:lang(ja) .notice-block__lines,
+:root:lang(ja) .notice-list {
+  font-family: var(--font-body);
 }
 
 :root .day-ticket {
