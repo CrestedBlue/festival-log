@@ -76,12 +76,11 @@ export const en: Messages = {
   },
 
   share: {
-    button: (day) => `Share the ${day} timetable as an image`,
-    tooltip: 'Share as an image',
-    title: (day) => `Share ${day} timetable`,
+    button: 'Share the timetable as images',
+    title: 'Share timetable',
+    days: 'Days to share',
     making: 'Making the image…',
     failed: 'Could not make the image. Please try again shortly.',
-    imageAlt: (day) => `Timetable image for ${day}`,
     send: 'Share',
     save: 'Save image',
     sendFailed: 'Could not share. Use Save image instead.',

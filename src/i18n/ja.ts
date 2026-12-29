@@ -73,12 +73,11 @@ export const ja: Messages = {
   },
 
   share: {
-    button: (day) => `${day}のタイムテーブルを画像で共有`,
-    tooltip: '画像で共有',
-    title: (day) => `${day}のタイムテーブルを共有`,
+    button: 'タイムテーブルを画像で共有',
+    title: 'タイムテーブルを共有',
+    days: '共有する日',
     making: '画像を作成中…',
     failed: '画像を作成できませんでした。しばらくしてからもう一度お試しください。',
-    imageAlt: (day) => `${day}のタイムテーブル画像`,
     send: '共有する',
     save: '画像を保存',
     sendFailed: '共有できませんでした。「画像を保存」をご利用ください。',

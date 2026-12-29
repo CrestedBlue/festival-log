@@ -98,7 +98,7 @@
 }
 
 
-/* Share sheet: the picture to look over, then share or save it. The dialog itself is the backdrop's tap
+/* Share sheet: pick the days, then share or save their pictures. The dialog itself is the backdrop's tap
    target, so the padding sits on the body. */
 .share-sheet {
   width: min(100% - 2 * var(--space-4), 480px);
@@ -164,29 +164,46 @@
   height: 22px;
 }
 
-/* The picture is long: it scrolls inside the sheet, leaving room (about 280px) for the title, buttons and hint. */
-.share-sheet__preview {
+.share-sheet__days {
   display: grid;
-  align-content: start;
-  min-height: 180px;
-  max-height: max(180px, calc(100dvh - 280px));
-  overflow: auto;
-  overscroll-behavior: contain;
+  gap: var(--space-2);
+}
+
+.share-day {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: var(--color-paper-deep);
+  font-weight: 800;
+  cursor: pointer;
 }
 
-.share-sheet__preview img {
-  display: block;
-  width: 100%;
-  height: auto;
+.share-day:has(:checked) {
+  border-color: var(--accent-fill, var(--color-ink));
+  background: color-mix(in oklab, var(--accent-fill, var(--color-ink)) 10%, transparent);
 }
 
+.share-day:has(:focus-visible) {
+  outline: 3px solid var(--color-info);
+  outline-offset: 2px;
+}
+
+.share-day input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  outline: none;
+  accent-color: var(--accent-fill, var(--color-ink));
+}
+
+/* Beside the title, so the sheet does not jump once the pictures are ready. */
 .share-sheet__status {
-  align-self: center;
-  margin: var(--space-6) var(--space-4);
+  margin-right: auto;
   color: var(--color-ink-soft);
-  text-align: center;
+  font-size: var(--text-sm);
 }
 
 .share-sheet__actions {
@@ -196,6 +213,11 @@
 
 .share-sheet__actions .btn {
   flex: 1;
+}
+
+.share-sheet__actions .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .share-sheet__error {

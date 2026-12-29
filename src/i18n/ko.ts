@@ -79,12 +79,11 @@ export const ko = {
   },
 
   share: {
-    button: (day: string) => `${day} 타임테이블을 이미지로 공유`,
-    tooltip: '이미지로 공유',
-    title: (day: string) => `${day} 타임테이블 공유`,
+    button: '타임테이블을 이미지로 공유',
+    title: '타임테이블 공유',
+    days: '공유할 날짜',
     making: '이미지 만드는 중…',
     failed: '이미지를 만들지 못했어요. 잠시 뒤 다시 해 주세요.',
-    imageAlt: (day: string) => `${day} 타임테이블 이미지`,
     send: '공유하기',
     save: '이미지 저장',
     sendFailed: '공유하지 못했어요. 이미지 저장으로 받아 주세요.',

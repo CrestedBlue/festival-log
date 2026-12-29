@@ -68,6 +68,7 @@
 :root .tt-hours,
 :root .tt-set__artist,
 :root .tt-set__time,
+:root .share-day,
 :root .fest-row__name,
 :root .fest-row__meta {
   font-family: var(--font-list);

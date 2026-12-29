@@ -73,12 +73,11 @@ export const zh: Messages = {
   },
 
   share: {
-    button: (day) => `以图片分享${day}的时间表`,
-    tooltip: '以图片分享',
-    title: (day) => `分享${day}的时间表`,
+    button: '以图片分享时间表',
+    title: '分享时间表',
+    days: '要分享的日期',
     making: '正在生成图片…',
     failed: '图片生成失败，请稍后再试。',
-    imageAlt: (day) => `${day}的时间表图片`,
     send: '分享',
     save: '保存图片',
     sendFailed: '分享失败，请改用“保存图片”。',
