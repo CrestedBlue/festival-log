@@ -991,3 +991,8 @@
 - 확인하지 못해 한국어로 남긴 아티스트 11팀: 리브아워티어스, 구구, 신지훈, 이석원, 바닐라유니티, 소소욘, 노야, 맥거핀, 노이, 김광진, 취향상점(`translations.test.ts` 의 `KOREAN_ONLY`). 이벤트 칸 속 방수미·김혜선도 한국어.
 - 사인회·토크·이벤트처럼 아티스트가 아닌 타임테이블 칸은 번역함. 무대·공연장·정류장 이름은 한국어 그대로.
 - `main` 에서 들어온 CDF D-3 안내 17줄을 세 언어로 번역함.
+
+### 2026-12-29 (남은 아티스트 영문 이름)
+
+- (사용자 제안) 한국어로 남겼던 11팀을 구글에서 검색해 모두 채움: Leaveourtears, GuGu, shinjihoon, Vanilla Unity, SOSOYON, THE NOYA, MGFF, neu, Tasty Shop, Kim Kwang Jin 은 공식 계정이나 페스티벌 공식 글 표기, Lee Seok Won 은 영문 기사·가사 사이트 표기.
+- 이벤트 칸 속 방수미(Bang Su-mi)·김혜선(Kim Hye-seon)도 영문 영상 제목 표기로 바꿈.

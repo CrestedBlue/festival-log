@@ -436,7 +436,7 @@ export const ja: Texts = {
   '십란 (십센치 X 소란)': '10CM X SORAN',
   '개막 행사': '開幕イベント',
   '개막식': '開幕式',
-  '스탠리와 함께하는 펜타로빅 with 김혜선': 'ペンタロビック with 김혜선',
+  '스탠리와 함께하는 펜타로빅 with 김혜선': 'ペンタロビック with Kim Hye-seon',
   '1부': '第1部',
   '새·복·받': '新年のあいさつ（새·복·받）',
   '밴드판 컬링 선수권 대회': 'バンドファンのカーリング選手権',
@@ -445,5 +445,5 @@ export const ja: Texts = {
   '양말의 온도': '靴下の温度（양말의 온도）',
   '부락 대운동회 (BU-ROCK SPORTS DAY)': 'BU-ROCK 運動会',
   '부락 노래자랑 (BU-ROCK SINGING CONTEST)': 'BU-ROCK のど自慢',
-  '블랙홀 X 방수미': 'BLACKHOLE X 방수미',
+  '블랙홀 X 방수미': 'BLACKHOLE X Bang Su-mi',
 }

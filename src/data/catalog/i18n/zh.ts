@@ -436,7 +436,7 @@ export const zh: Texts = {
   '십란 (십센치 X 소란)': '10CM X SORAN',
   '개막 행사': '开幕活动',
   '개막식': '开幕式',
-  '스탠리와 함께하는 펜타로빅 with 김혜선': 'Pentarobic有氧操 with 김혜선',
+  '스탠리와 함께하는 펜타로빅 with 김혜선': 'Pentarobics有氧操 with Kim Hye-seon',
   '1부': '第1部分',
   '새·복·받': '新年祝福（새·복·받）',
   '밴드판 컬링 선수권 대회': '乐迷冰壶锦标赛',
@@ -445,5 +445,5 @@ export const zh: Texts = {
   '양말의 온도': '袜子的温度（양말의 온도）',
   '부락 대운동회 (BU-ROCK SPORTS DAY)': 'BU-ROCK 运动会',
   '부락 노래자랑 (BU-ROCK SINGING CONTEST)': 'BU-ROCK 歌唱大赛',
-  '블랙홀 X 방수미': 'BLACKHOLE X 방수미',
+  '블랙홀 X 방수미': 'BLACKHOLE X Bang Su-mi',
 }

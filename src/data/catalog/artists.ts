@@ -351,6 +351,19 @@ export const ARTIST_NAMES: readonly (readonly string[])[] = [
   ['양정훈', 'Yang Jeong Hoon'],
   // MusicBrainz (2026-12-29)
   ['윤지영', 'Yoon Jiyoung'],
+  // 구글 검색으로 찾은 공식 계정·페스티벌 공식 글의 표기 (2026-12-29)
+  ['리브아워티어스', 'Leaveourtears'],
+  ['구구', 'GuGu'],
+  ['신지훈', 'shinjihoon'],
+  ['바닐라유니티', 'Vanilla Unity'],
+  ['소소욘', 'SOSOYON'],
+  ['노야', 'THE NOYA'],
+  ['맥거핀', 'MGFF'],
+  ['노이', 'neu'],
+  ['취향상점', 'Tasty Shop'],
+  ['김광진', 'Kim Kwang Jin'],
+  // 공식 계정을 못 찾음: 영문 기사·가사 사이트 표기
+  ['이석원', 'Lee Seok Won'],
 ]
 
 const normalize = (name: string) => name.replace(/\s+/g, '').toLowerCase()

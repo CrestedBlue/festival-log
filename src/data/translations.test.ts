@@ -24,7 +24,7 @@ const NOT_COUNTED = /10CM|1人用?(?!\*\*\D)|1つの|（[가-힣][^）]*）|\([�
 const strongParts = (text: string): number => text.split('**').length
 
 /** Artists with no Latin name we could confirm: they stay Korean. One found goes into catalog/artists.ts and off this list. */
-const KOREAN_ONLY = ['리브아워티어스', '구구', '신지훈', '이석원', '바닐라유니티', '소소욘', '노야', '맥거핀', '노이', '김광진', '취향상점']
+const KOREAN_ONLY: readonly string[] = []
 
 /** What the app shows of the catalog: everything of a festival still to come, only the names of one that has ended. */
 const today = new Date().toLocaleDateString('sv')
