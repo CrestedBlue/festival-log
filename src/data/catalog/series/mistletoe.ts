@@ -26,6 +26,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const MISTLETOE: FestivalSeries = {
   code: CODE,
   name: 'mistletoe',
+  latinName: 'mistletoe',
   venue: VENUE,
   pins: () => bigMapPins(CODE, CLUB, STATIONS),
   // The ticket page (201p.me/39/?idx=399, read 2026-11-27) is the only source. No Instagram: the @201punks that

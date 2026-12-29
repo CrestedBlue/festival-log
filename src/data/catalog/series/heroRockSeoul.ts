@@ -21,6 +21,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const HERO_ROCK_SEOUL: FestivalSeries = {
   code: CODE,
   name: '히어로 락 페스티벌 - 서울',
+  latinName: 'Hero Rock Festival - Seoul',
   venue: VENUE,
   pins: () => bigMapPins(CODE, PARK, STATIONS),
   // Shared with Incheon; the April 2026 timetable post (2026-04-12) was read on 2026-12-21.

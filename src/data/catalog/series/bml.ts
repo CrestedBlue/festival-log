@@ -63,6 +63,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const BML: FestivalSeries = {
   code: CODE,
   name: '뷰티풀 민트 라이프',
+  latinName: 'Beautiful Mint Life',
   venue: { name: '문화비축기지', lat: 37.5708, lng: 126.8942 },
   pins: () => [...PINS, ...stationPins(CODE, STATIONS)],
   // 2026 data came from the Mint Paper site (mintpaper.co.kr/festivals/170: the notices of 2026-02-12 to 06-04). The

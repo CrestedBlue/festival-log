@@ -71,6 +71,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const CDF: FestivalSeries = {
   code: CODE,
   name: '카운트다운 판타지',
+  latinName: 'Countdown Fantasy',
   venue: { name: '킨텍스 제2전시장 6·7·8·9·10홀', lat: 37.664738, lng: 126.74187 },
   pins: () => [...PINS, ...stationPins(CODE, STATIONS)],
   // Every 2026-2027 post up to the show-times post of 2026-10-21 was read (2026-10-28); the ones before 9/22 are the

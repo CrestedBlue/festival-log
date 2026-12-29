@@ -55,7 +55,7 @@ export const zh: Messages = {
     added: '已添加',
     addHint: '添加音乐节后，即可查看时间表、地图和信息。',
     search: '搜索音乐节',
-    searchPlaceholder: '按韩文名称、场地或艺人搜索',
+    searchPlaceholder: '音乐节、场地、艺人',
     noMatch: (query) => `没有与“${query}”匹配的音乐节。`,
     noneInYear: '这一年没有已登记的音乐节。',
     playing: (artists, more) => `${artists}${more > 0 ? ` 等另外${more}组` : ''} 出演`,

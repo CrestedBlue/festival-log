@@ -21,6 +21,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const THE_GLOW: FestivalSeries = {
   code: CODE,
   name: '더 글로우',
+  latinName: 'THE GLOW',
   venue: { name: '킨텍스 제2전시장 7·8·9·10A홀', lat: 37.664738, lng: 126.74187 },
   pins: () => bigMapPins(CODE, VENUE, STATIONS),
   sources: [

@@ -25,6 +25,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const OUF: FestivalSeries = {
   code: CODE,
   name: '원유니버스페스티벌',
+  latinName: 'One Universe Festival',
   venue: VENUE,
   pins: () => bigMapPins(CODE, RESORT, STATIONS),
   // The official Instagram (read 2026-12-17: the 7/18 timetable post; the profile says "See you Next year!", no 2027 date yet).

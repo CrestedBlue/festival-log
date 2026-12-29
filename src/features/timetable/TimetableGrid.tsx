@@ -21,6 +21,7 @@ const NAME_BREAKS = [
   ['kanekoayano', 'kaneko\u200bayano'],
   ['Hitsujibungaku', 'Hitsuji\u200bbungaku'],
   ['FuturePeerClub', 'FuturePeer\u200bClub'],
+  ['TheyNeverChange', 'TheyNever\u200bChange'],
   ['ROLLERCOASTER', 'ROLLER\u200bCOASTER'],
 ] as const
 const breakable = (artist: string) => NAME_BREAKS.reduce((name, [word, broken]) => name.replace(word, broken), artist)

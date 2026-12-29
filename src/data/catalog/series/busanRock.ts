@@ -30,6 +30,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const BUSAN_ROCK: FestivalSeries = {
   code: CODE,
   name: '부산국제록페스티벌',
+  latinName: 'Busan International Rock Festival',
   venue: { name: '삼락생태공원', lat: 35.165725, lng: 128.97382 },
   pins: () => [...PINS, ...stationPins(CODE, STATIONS)],
   sources: [

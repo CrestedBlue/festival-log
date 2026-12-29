@@ -19,9 +19,12 @@ const numbers = (text: string): string[] =>
       .replace(new RegExp(`\\b(${MONTHS.join('|')})[a-z]* (?=\\d)`, 'g'), (_, month: string) => `${MONTHS.indexOf(month) + 1} `)
       .match(/\d+(?:[.,:]\d+)*/g) ?? []
   ).sort()
-/** In a translation: "per person" in Japanese, and a Korean name kept in brackets to find on a sign. */
-const NOT_COUNTED = /1人用?(?!\*\*\D)|1つの|（[가-힣][^）]*）|\([가-힣][^)]*\)/g
+/** In a translation: "per person" in Japanese, a Korean name kept in brackets to find on a sign, and the artist 10CM. */
+const NOT_COUNTED = /10CM|1人用?(?!\*\*\D)|1つの|（[가-힣][^）]*）|\([가-힣][^)]*\)/g
 const strongParts = (text: string): number => text.split('**').length
+
+/** Artists with no Latin name we could confirm: they stay Korean. One found goes into catalog/artists.ts and off this list. */
+const KOREAN_ONLY = ['리브아워티어스', '구구', '신지훈', '이석원', '바닐라유니티', '소소욘', '노야', '맥거핀', '노이', '김광진', '취향상점']
 
 /** What the app shows of the catalog: everything of a festival still to come, only the names of one that has ended. */
 const today = new Date().toLocaleDateString('sv')
@@ -34,7 +37,7 @@ const needed = new Set(
 
 describe.each(Object.entries(LANGUAGES))('catalog in %s', (_, texts) => {
   test('has every text of the festivals still to come, and every name', () => {
-    expect([...needed].filter((korean) => !Object.hasOwn(texts, korean))).toEqual([])
+    expect([...needed].filter((korean) => !Object.hasOwn(texts, korean) && !KOREAN_ONLY.includes(korean))).toEqual([])
   })
 
   test('translates only what the catalog still says (delete or redo a line whose Korean changed)', () => {

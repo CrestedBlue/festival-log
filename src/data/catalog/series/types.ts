@@ -45,6 +45,8 @@ export interface FestivalSeries {
   /** Festival code, the same every year (e.g. "gmf"). */
   code: string
   name: string
+  /** Its own spelling in Latin letters (logo, website), shown instead of the Korean name in the other languages. */
+  latinName: string
   venue: Venue
   pins: () => Pin[]
   sources: readonly CollectionSource[]

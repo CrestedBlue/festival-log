@@ -14,6 +14,7 @@ import type { FestivalSeries } from './types'
 export const LETS_ROCK: FestivalSeries = {
   code: CODE,
   name: '렛츠락 페스티벌',
+  latinName: 'Lets Rock Festival',
   venue: { name: '난지한강공원', lat: 37.5661, lng: 126.8774 },
   // its map (scripts/map/layers/letsrock/) draws 젊음의광장 and names the stage on it; nothing else is placed
   pins: () => [],

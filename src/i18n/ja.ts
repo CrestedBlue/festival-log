@@ -55,7 +55,7 @@ export const ja: Messages = {
     added: '追加済み',
     addHint: 'フェスを追加すると、タイムテーブル・マップ・情報が開きます。',
     search: 'フェスを検索',
-    searchPlaceholder: '韓国語のフェス名・会場・出演者',
+    searchPlaceholder: 'フェス名・会場・出演者',
     noMatch: (query) => `「${query}」に一致するフェスがありません。`,
     noneInYear: 'この年に登録されたフェスはありません。',
     playing: (artists, more) => `${artists}${more > 0 ? ` ほか${more}組` : ''} 出演`,

@@ -57,6 +57,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const HERO_ROCK: FestivalSeries = {
   code: CODE,
   name: '히어로 락 페스티벌 - 인천',
+  latinName: 'Hero Rock Festival - Incheon',
   venue: { name: '송도컨벤시아', lat: 37.388776, lng: 126.646738 },
   pins: () => [...PINS, ...stationPins(CODE, STATIONS)],
   // 2026 data came from Melon Ticket and a poster the user sent. The newest 12 posts were read on 2026-10-27: the 2nd line-up (10/26) and the ticket posts; the rest are artist clips (10/27's too, read 2026-10-29).

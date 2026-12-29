@@ -100,6 +100,7 @@ function markPins(): Pin[] {
 export const PENTAPORT: FestivalSeries = {
   code: CODE,
   name: '인천펜타포트 락 페스티벌',
+  latinName: 'Incheon Pentaport Rock Festival',
   venue: { name: '송도달빛축제공원', lat: 37.406261, lng: 126.63584 },
   pins: () => [...markPins(), ...ENTRANCE_PINS, ...EXIT_PINS],
   sources: [

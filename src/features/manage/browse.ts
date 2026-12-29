@@ -1,4 +1,6 @@
-import { ARTIST_NAMES } from '../../data/catalog/artists'
+import { namesOfArtist } from '../../data/catalog/artists'
+import { localizeArtist } from '../../data/localize'
+import { catalogFestival } from '../../data/resolve'
 import type { Festival } from '../../data/schema'
 import { t } from '../../i18n'
 
@@ -15,10 +17,6 @@ function lineupNames(lineup: readonly string[]): string[] {
   })
 }
 
-// every name of an artist (data/catalog/artists.ts), by any of its names
-const NAMES_OF = new Map(ARTIST_NAMES.flatMap((names) => names.map((name) => [normalize(name), names] as const)))
-const namesOf = (artist: string): readonly string[] => NAMES_OF.get(normalize(artist)) ?? [artist]
-
 interface ArtistMatch {
   artist: string
   /** The other name it was found by, when not its own. */
@@ -28,7 +26,7 @@ interface ArtistMatch {
 /** An artist the query finds, by its own name or by another one it goes by. */
 function matchArtist(artist: string, q: string): ArtistMatch | null {
   if (normalize(artist).includes(q)) return { artist, alias: null }
-  const alias = namesOf(artist).find((name) => normalize(name).includes(q))
+  const alias = namesOfArtist(artist).find((name) => normalize(name).includes(q))
   return alias ? { artist, alias } : null
 }
 
@@ -36,16 +34,16 @@ function matchArtist(artist: string, q: string): ArtistMatch | null {
 function matchingArtists(festival: Festival, q: string, lineup: readonly string[]): ArtistMatch[] {
   const find = (artists: readonly string[]) => [...new Set(artists)].flatMap((artist) => matchArtist(artist, q) ?? [])
   const fromSets = find(festival.performances.map((p) => p.artist))
-  return fromSets.length > 0 ? fromSets : find(lineupNames(lineup))
+  return fromSets.length > 0 ? fromSets : find(lineupNames(lineup).map(localizeArtist))
 }
 
 /**
- * Name, venue or an artist (in its timetable, or on its line-up posters: their alt texts in `lineup`) contains the
+ * Name (also the Korean one, in another language), venue or an artist (in its timetable, or on its line-up posters: their alt texts in `lineup`) contains the
  * query, ignoring spaces and letter case.
  */
 export function matchesQuery(festival: Festival, query: string, lineup: readonly string[] = []): boolean {
   const q = normalize(query)
-  return q === '' || normalize(festival.name).includes(q) || normalize(festival.venue.name).includes(q) || matchingArtists(festival, q, lineup).length > 0
+  return q === '' || [festival.name, catalogFestival(festival.id)?.name ?? ''].some((name) => normalize(name).includes(q)) || normalize(festival.venue.name).includes(q) || matchingArtists(festival, q, lineup).length > 0
 }
 
 /**

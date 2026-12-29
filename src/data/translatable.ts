@@ -1,5 +1,6 @@
 import { seriesMapFor } from '../features/map/festivalMaps'
 import type { CatalogEntry } from './catalog'
+import { latinArtist } from './catalog/artists'
 import { bodyLines } from './catalog/noticeBlock'
 import { isTranslatedLabel } from './localize'
 import type { Festival } from './schema'
@@ -7,10 +8,11 @@ import { translationKey } from '../i18n'
 
 const inKorean = (texts: readonly (string | undefined)[]): string[] => [...new Set(texts.flatMap((text) => (text && /[가-힣]/.test(translationKey(text)) ? [translationKey(text)] : [])))]
 
-/** The names an edition shows: its notices' topics, pins, places on the map and ticket sellers. */
+/** The names an edition shows: its notices' topics, timetable entries without a Latin name, pins, places on the map and ticket sellers. */
 export const namesOf = (entry: CatalogEntry, festival: Festival): string[] =>
   inKorean([
     ...(entry.noticeBlocks ?? []).map((block) => block.title),
+    ...festival.performances.map((p) => p.artist).filter((artist) => !latinArtist(artist)),
     ...festival.pins.flatMap((pin) => [pin.name, pin.group, pin.caption]),
     ...(seriesMapFor(entry.series)?.labels ?? []).filter(isTranslatedLabel).flatMap((label) => [label.text, ...(label.badges ?? []).map((b) => b.text)]),
     ...entry.tickets.map((seller) => seller.name),

@@ -1,6 +1,7 @@
 /**
- * Other names artists go by, for the search only: the app always shows the name the timetable or poster uses. One
- * entry per artist. What goes in (the user's call, 2026-10-27):
+ * Other names artists go by, for the search, and for the app's other languages, which show the first one without
+ * Korean letters (the user, 2026-12-29); in Korean the app shows the name the timetable or poster uses. One entry per
+ * artist. What goes in (the user's call, 2026-10-27):
  * - the official name in the other script (Korean ↔ Latin), as the artist, its agency or Korean ticket sites write it;
  *   and the spellings different festivals use for the same artist (쏜애플 / THORNAPPLE);
  * - short names fans widely use, only with something to show for it: a wiki article listing it, the festival's own
@@ -278,4 +279,86 @@ export const ARTIST_NAMES: readonly (readonly string[])[] = [
   ['제미나이', 'GEMINI'],
   ['HOME', '홈'],
   ['Cafuné', '카푸네'],
+  // 부산국제록페스티벌 (공식 사이트 라인업 사진 이름의 한글·영문 표기)
+  ['브로콜리너마저', 'Broccoli, you too?'],
+  ['송골매', 'Songolmae'],
+  ['잔나비', 'JANNABI'],
+  ['강산에', 'Kang San Eh'],
+  ['다다다', 'DADADA'],
+  ['한요한', 'Han Yo Han'],
+  ['나타샤', 'NATASHA'],
+  ['노아코스트', 'Noa Coast'],
+  ['블낫블', 'blue is not blue'],
+  ['아스라이', 'asraii'],
+  ['단감자', 'dangamjah'],
+  ['스카웨이커스', 'SKAWAKERs'],
+  ['야자수', 'Yajasu'],
+  ['프랭클리', 'FRankly'],
+  ['베이루트택시', 'BEIRUT TAXI'],
+  ['천둥오리', 'CheondungOri'],
+  ['최춘목밴드', 'BandCMC'],
+  ['김성규', 'KIM SUNG KYU'],
+  ['정수민', 'JUNGSOOMIN'],
+  ['타이거디스코', 'Tiger Disco'],
+  ['희규', 'heegyu'],
+  ['김푸름', 'KIM PUREUM'],
+  ['시인을 위하여', 'for the poet'],
+  ['아사달', 'Asadal'],
+  // 전주얼티밋뮤직페스티벌 (공식 사이트 라인업의 로고 표기)
+  ['하츠웨이브', 'hrtz.wav'],
+  ['고니', 'GONY'],
+  ['신빠람 이박사', 'E-PAK-SA'],
+  ['소닉스톤즈', 'SonicStones'],
+  ['스키조', 'SCHIZO'],
+  ['타카피', 'T.A-COPY'],
+  ['우무해', 'UMUHAE'],
+  ['드링킹소년소녀합창단', 'Drinking Boys & Girls Choir'],
+  ['블랙홀', 'BLACKHOLE'],
+  ['신스네이크', 'SYNSNAKE'],
+  // 히어로 락 페스티벌 서울 (공식 인스타 라인업 글의 아티스트 계정)
+  ['체리필터', 'Cherry Filter'],
+  ['이브', 'EVE'],
+  ['트랜스픽션', 'Transfixion'],
+  ['네미시스', 'Nemesis'],
+  ['닥터코어911', 'Dr. Core 911'],
+  ['뷰렛', 'Biuret'],
+  ['다운헬', 'Downhell'],
+  ['스킵잭', 'SKIPJACK'],
+  // 애플 뮤직의 아티스트 이름 (2026-12-29)
+  ['블루화', 'BLUHWA'],
+  ['딕펑스', 'DPNS'],
+  ['안녕바다', 'byebyesea'],
+  ['스트레이터스', 'Straighters'],
+  ['러브이즈사이클', 'love is cycle'],
+  ['과카몰리', 'kwacamolee'],
+  ['닙아카이브', 'nib.archive'],
+  ['송은채', 'Song EunChae'],
+  ['천진우', '1000 Jinwoo'],
+  ['바비핀스', 'Bobby Pins'],
+  ['앨리스 신드롬', 'Alice Syndrome'],
+  ['남우현', 'Nam Woo Hyun'],
+  ['키라라', 'KIRARA'],
+  ['향우회', 'Socialclub Hyangwu'],
+  ['장필순', 'Jang Pill Soon'],
+  ['릴리 잇 머신', 'Lilly Eat Machine'],
+  ['청요일', 'CHUNGYOILE'],
+  ['우륵과 풍각쟁이들', 'UREUK AND THE GYPSIES'],
+  ['감귤서리단', 'We Steal Oranges'],
+  ['아시안 스파이스 하우스', 'Asian Spice House'],
+  ['팻햄스터 & 캉뉴', 'Fat Hamster & KANG New'],
+  // 펜타포트 2026 영문 라인업
+  ['피치트럭하이재커스', 'Peach Truck Hijackers'],
+  ['양정훈', 'Yang Jeong Hoon'],
+  // MusicBrainz (2026-12-29)
+  ['윤지영', 'Yoon Jiyoung'],
 ]
+
+const normalize = (name: string) => name.replace(/\s+/g, '').toLowerCase()
+const BY_NAME = new Map(ARTIST_NAMES.flatMap((names) => names.map((name) => [normalize(name), names] as const)))
+
+/** Every name of an artist, by any of its names; only the given one if it is not in the table. */
+export const namesOfArtist = (artist: string): readonly string[] => BY_NAME.get(normalize(artist)) ?? [artist]
+
+/** The artist's first name without Korean letters, for the app's other languages; null when none is known. */
+export const latinArtist = (artist: string): string | null =>
+  /[가-힣]/.test(artist) ? (namesOfArtist(artist).find((name) => !/[가-힣]/.test(name)) ?? null) : artist

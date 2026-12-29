@@ -61,6 +61,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const WONDERLIVET: FestivalSeries = {
   code: CODE,
   name: '원더리벳',
+  latinName: 'WONDERLIVET',
   venue: { name: '킨텍스 제2전시장 7–10홀', lat: 37.664738, lng: 126.74187 },
   pins: () => [...PINS, ...stationPins(CODE, STATIONS)],
   sources: [

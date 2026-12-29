@@ -66,6 +66,7 @@ function markPins(): Pin[] {
 export const GRAND_MINT: FestivalSeries = {
   code: CODE,
   name: '그랜드 민트 페스티벌',
+  latinName: 'Grand Mint Festival',
   venue: { name: '올림픽공원', lat: 37.5195, lng: 127.1265 },
   pins: () => [...markPins(), ...olympicParkExitPins(CODE)],
   // 2026 data came from the NOL ticket page. The account's newest 12 posts were read on 2026-10-27 (after the festival:

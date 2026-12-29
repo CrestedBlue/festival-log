@@ -41,6 +41,7 @@ const PINS: readonly Pin[] = [
 export const JUMF: FestivalSeries = {
   code: CODE,
   name: '전주얼티밋뮤직페스티벌',
+  latinName: 'Jeonju Ultimate Music Festival',
   venue: { name: '전주대학교 인조잔디구장', lat: 35.81149, lng: 127.08738 },
   pins: () => [...PINS],
   sources: [

@@ -18,6 +18,7 @@ const STATIONS: Record<string, StationPlace> = {
 export const FMS: FestivalSeries = {
   code: CODE,
   name: '퍼스트 뮤직 스테이션',
+  latinName: 'First Music Station',
   venue: { name: '킨텍스 제2전시장', lat: 37.664738, lng: 126.74187 },
   pins: () => bigMapPins(CODE, VENUE, STATIONS),
   // The official account's 1st and 2nd line-up posts and the NOL ticket page were read on 2026-12-22.

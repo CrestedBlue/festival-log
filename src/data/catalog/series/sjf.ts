@@ -59,6 +59,7 @@ const PINS: readonly Pin[] = [
 export const SJF: FestivalSeries = {
   code: CODE,
   name: '서울재즈페스티벌',
+  latinName: 'Seoul Jazz Festival',
   venue: { name: '올림픽공원', lat: 37.5195, lng: 127.1265 },
   pins: () => [...PINS, ...olympicParkExitPins(CODE)],
   sources: [

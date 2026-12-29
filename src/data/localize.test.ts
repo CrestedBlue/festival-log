@@ -34,6 +34,23 @@ describe('the catalog in Chinese', () => {
     expect(localize.localizeBlock(block)).toMatchObject({ title: '入场', lines: ['번역 안 된 줄', '두 번째 줄'] })
   })
 
+  test('names festivals and artists in Latin letters, and finds them by their Korean names too', async () => {
+    const { localize } = await inChinese()
+    const { CATALOG } = await import('./catalog')
+    const { catalogFestival } = await import('./resolve')
+    const { artistHit, matchesQuery } = await import('../features/manage/browse')
+    const named = (key: string) => localize.localizeFestival(catalogFestival(CATALOG.find((e) => e.key === key)!.id)!)
+    expect(named('sjf2027').name).toBe('Seoul Jazz Festival 2027')
+    expect(named('cdf2026').name).toBe('Countdown Fantasy 2026-2027')
+    expect(named('mistletoe2026').name).toBe('mistletoe LIVE GIG')
+    const busan = named('busanrock2026')
+    expect(busan.performances.map((p) => p.artist)).toEqual(expect.arrayContaining(['JANNABI', 'Broccoli, you too?']))
+    expect(matchesQuery(busan, '부산국제록')).toBe(true)
+    expect(artistHit(busan, '잔나비')).toContain('JANNABI (잔나비)')
+    expect(artistHit(named('fms2027'), '페퍼톤스', ['포스터: 페퍼톤스, KARDI 외. 1월'])).toContain('Peppertones (페퍼톤스)')
+    expect(localize.localizeArtist('사인회: 수민')).toBe('签名会: SUMIN')
+  })
+
   test('keeps bus stops and stages as their signs say', async () => {
     const { localize } = await inChinese()
     const { festivalMapFor, CATALOG } = await import('./catalog')

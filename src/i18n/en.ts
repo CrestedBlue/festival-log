@@ -58,7 +58,7 @@ export const en: Messages = {
     added: 'Added',
     addHint: 'Add a festival to open its timetable, map and info.',
     search: 'Find a festival',
-    searchPlaceholder: 'Korean name, venue or artist',
+    searchPlaceholder: 'Festival, venue or artist',
     noMatch: (query) => `No festival matches '${query}'.`,
     noneInYear: 'No festivals listed for this year.',
     playing: (artists, more) => `With ${artists}${more > 0 ? ` and ${more} more` : ''}`,
