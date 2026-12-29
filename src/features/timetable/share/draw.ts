@@ -25,8 +25,18 @@ const INK_SOFT = '#5d5d63'
 const LINE = '#e3e3e7'
 const ON_ACCENT = '#ffffff'
 
-const BODY_FONT = "'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif"
-const DISPLAY_FONT = "'Black Han Sans', 'Pretendard Variable', sans-serif"
+/** The app's own fonts (styles/fonts.css), read when drawing so the picture follows the page and its language. */
+interface Fonts {
+  body: string
+  /** The date chip, stage names, hours, sets. */
+  list: string
+}
+
+function pageFonts(): Fonts {
+  const style = getComputedStyle(document.documentElement)
+  const read = (name: string) => style.getPropertyValue(name).trim() || 'sans-serif'
+  return { body: read('--font-body'), list: read('--font-list') }
+}
 
 /** Sets you did not star fade back so your own route stands out; with nothing starred nothing fades. */
 const FADED_ALPHA = 0.4
@@ -60,12 +70,12 @@ const measureWith =
   }
 
 /** The fonts come in per-glyph pieces: fetch the ones this picture uses. Offline, the fallbacks draw instead. */
-async function loadFonts(text: string): Promise<void> {
+async function loadFonts(fonts: Fonts, text: string): Promise<void> {
   await Promise.allSettled([
-    document.fonts.load(`64px ${DISPLAY_FONT}`, text),
-    document.fonts.load(`800 26px ${BODY_FONT}`, text),
-    document.fonts.load(`600 22px ${BODY_FONT}`, text),
-    document.fonts.load(`400 21px ${BODY_FONT}`, text),
+    document.fonts.load(`800 64px ${fonts.body}`, text),
+    document.fonts.load(`700 24px ${fonts.body}`, text),
+    document.fonts.load(`800 26px ${fonts.list}`, text),
+    document.fonts.load(`400 21px ${fonts.list}`, text),
   ])
 }
 
@@ -108,27 +118,27 @@ function drawStar(ctx: CanvasRenderingContext2D, x: number, y: number, color: st
   ctx.restore()
 }
 
-function drawHeader(ctx: CanvasRenderingContext2D, input: ShareImageInput, width: number, art: HTMLImageElement | null) {
+function drawHeader(ctx: CanvasRenderingContext2D, fonts: Fonts, input: ShareImageInput, width: number, art: HTMLImageElement | null) {
   const textWidth = width - PAD_X * 2 - (art ? ART_BOX.w + 24 : 0)
   ctx.textBaseline = 'top'
   ctx.fillStyle = INK
 
   const title = input.festival.name
-  const titleFit = fitLabel(title, { firstLineWidth: textWidth, lineWidth: textWidth, height: 80 }, measureWith(ctx, 400, DISPLAY_FONT), {
+  const titleFit = fitLabel(title, { firstLineWidth: textWidth, lineWidth: textWidth, height: 80 }, measureWith(ctx, 800, fonts.body), {
     sizes: TITLE_SIZES,
     reserve: 0,
   })
-  ctx.font = `400 ${titleFit.size}px ${DISPLAY_FONT}`
+  ctx.font = `800 ${titleFit.size}px ${fonts.body}`
   ctx.fillText(titleFit.lines[0] ?? title, PAD_X, 90 + (64 - titleFit.size) / 2)
 
   const venue = input.festival.venue.name.trim()
   const chipText = venue ? `${formatDayLabel(input.day)} · ${venue}` : formatDayLabel(input.day)
-  const chipFit = fitLabel(chipText, { firstLineWidth: textWidth - 60, lineWidth: textWidth - 60, height: 40 }, measureWith(ctx, 800, BODY_FONT), {
+  const chipFit = fitLabel(chipText, { firstLineWidth: textWidth - 60, lineWidth: textWidth - 60, height: 40 }, measureWith(ctx, 800, fonts.list), {
     sizes: CHIP_SIZES,
     reserve: 0,
   })
   const chipLabel = chipFit.lines[0] ?? chipText
-  ctx.font = `800 ${chipFit.size}px ${BODY_FONT}`
+  ctx.font = `800 ${chipFit.size}px ${fonts.list}`
   const chipW = ctx.measureText(chipLabel).width + 60
   ctx.fillStyle = input.accent ?? INK
   ctx.beginPath()
@@ -148,7 +158,7 @@ function drawHeader(ctx: CanvasRenderingContext2D, input: ShareImageInput, width
   }
 }
 
-function drawStageHead(ctx: CanvasRenderingContext2D, stage: StageColumn) {
+function drawStageHead(ctx: CanvasRenderingContext2D, fonts: Fonts, stage: StageColumn) {
   const x = stage.x + 4
   const y = HEADER_HEIGHT + 4
   const w = stage.w - 8
@@ -166,19 +176,19 @@ function drawStageHead(ctx: CanvasRenderingContext2D, stage: StageColumn) {
 
   const textX = x + 36
   const textW = w - 36 - 10
-  const fit = fitLabel(stage.name, { firstLineWidth: textW, lineWidth: textW, height: h - 12 }, measureWith(ctx, 700, BODY_FONT), {
+  const fit = fitLabel(stage.name, { firstLineWidth: textW, lineWidth: textW, height: h - 12 }, measureWith(ctx, 700, fonts.list), {
     sizes: STAGE_NAME_SIZES,
     reserve: 0,
   })
   const lineH = lineHeightOf(fit.size)
-  ctx.font = `700 ${fit.size}px ${BODY_FONT}`
+  ctx.font = `700 ${fit.size}px ${fonts.list}`
   ctx.fillStyle = INK
   ctx.textBaseline = 'top'
   const top = y + (h - fit.lines.length * lineH) / 2 + 2
   fit.lines.forEach((line, i) => ctx.fillText(line, textX, top + i * lineH))
 }
 
-function drawGrid(ctx: CanvasRenderingContext2D, layout: ShareLayout) {
+function drawGrid(ctx: CanvasRenderingContext2D, fonts: Fonts, layout: ShareLayout) {
   const right = layout.width - PAD_X
   ctx.strokeStyle = LINE
   for (const mark of layout.marks) {
@@ -199,7 +209,7 @@ function drawGrid(ctx: CanvasRenderingContext2D, layout: ShareLayout) {
   }
   ctx.setLineDash([])
 
-  ctx.font = `600 22px ${BODY_FONT}`
+  ctx.font = `600 22px ${fonts.list}`
   ctx.fillStyle = INK_SOFT
   ctx.textAlign = 'right'
   ctx.textBaseline = 'middle'
@@ -209,7 +219,7 @@ function drawGrid(ctx: CanvasRenderingContext2D, layout: ShareLayout) {
   ctx.textAlign = 'left'
 }
 
-function drawSet(ctx: CanvasRenderingContext2D, set: SetBox, faded: boolean) {
+function drawSet(ctx: CanvasRenderingContext2D, fonts: Fonts, set: SetBox, faded: boolean) {
   const edge = set.isFavorite ? 4 : 2
   const compact = set.h < COMPACT_BELOW_PX
   const [x, y, w, h] = [set.x + edge / 2, set.y + edge / 2, set.w - edge, set.h - edge]
@@ -238,32 +248,32 @@ function drawSet(ctx: CanvasRenderingContext2D, set: SetBox, faded: boolean) {
     height: compact ? set.h : set.h - padTop - 9,
   }
   const fit = compact
-    ? fitLabel(set.artist, box, measureWith(ctx, 800, BODY_FONT), PILL_LABEL)
-    : fitLabel(set.artist, box, measureWith(ctx, 800, BODY_FONT))
+    ? fitLabel(set.artist, box, measureWith(ctx, 800, fonts.list), PILL_LABEL)
+    : fitLabel(set.artist, box, measureWith(ctx, 800, fonts.list))
   const lineH = lineHeightOf(fit.size)
   // A pill holds its name on one line, centered top to bottom.
   const textTop = compact ? set.y + (set.h - fit.lines.length * lineH) / 2 + 2 : set.y + padTop
-  ctx.font = `800 ${fit.size}px ${BODY_FONT}`
+  ctx.font = `800 ${fit.size}px ${fonts.list}`
   ctx.fillStyle = INK
   ctx.textBaseline = 'top'
   fit.lines.forEach((line, i) => ctx.fillText(line, set.x + padLeft, textTop + i * lineH))
   if (fit.showTime) {
-    ctx.font = `400 21px ${BODY_FONT}`
+    ctx.font = `400 21px ${fonts.list}`
     ctx.fillStyle = set.isFavorite ? mixOklab(INK_SOFT, INK, 0.45) : INK_SOFT
     ctx.fillText(set.time, set.x + padLeft, textTop + fit.lines.length * lineH + 2)
   }
   ctx.restore()
 }
 
-function drawFooter(ctx: CanvasRenderingContext2D, layout: ShareLayout) {
+function drawFooter(ctx: CanvasRenderingContext2D, fonts: Fonts, layout: ShareLayout) {
   const y = layout.gridBottom + 50
   ctx.textBaseline = 'middle'
   ctx.fillStyle = INK_SOFT
   if (layout.favoriteCount > 0) {
-    ctx.font = `700 24px ${BODY_FONT}`
+    ctx.font = `700 24px ${fonts.body}`
     ctx.fillText(`★ ${t.share.favorites(layout.favoriteCount)}`, PAD_X, y)
   }
-  ctx.font = `800 24px ${BODY_FONT}`
+  ctx.font = `800 24px ${fonts.body}`
   ctx.textAlign = 'right'
   ctx.fillText(APP_NAME, layout.width - PAD_X, y)
   ctx.textAlign = 'left'
@@ -283,7 +293,8 @@ export async function renderShareImage(input: ShareImageInput): Promise<Blob> {
     favorites: input.favorites,
   })
   const allText = [input.festival.name, input.festival.venue.name, ...layout.stages.map((s) => s.name), ...layout.sets.map((s) => s.artist)].join('')
-  await loadFonts(`${allText}0123456789:·-★…${APP_NAME}${t.share.favorites(0)}${t.weekdays.join('')}() `)
+  const fonts = pageFonts()
+  await loadFonts(fonts, `${allText}0123456789:·-★…${APP_NAME}${t.share.favorites(0)}${t.weekdays.join('')}() `)
   // Without its picture the image still works, so a picture that fails to load is left out.
   const art = input.art ? await dayArtSource(input.art).then(loadImage).catch(() => null) : null
 
@@ -295,11 +306,11 @@ export async function renderShareImage(input: ShareImageInput): Promise<Blob> {
 
   ctx.fillStyle = PAPER
   ctx.fillRect(0, 0, layout.width, layout.height)
-  drawHeader(ctx, input, layout.width, art)
-  layout.stages.forEach((stage) => drawStageHead(ctx, stage))
-  drawGrid(ctx, layout)
+  drawHeader(ctx, fonts, input, layout.width, art)
+  layout.stages.forEach((stage) => drawStageHead(ctx, fonts, stage))
+  drawGrid(ctx, fonts, layout)
   const fades = layout.favoriteCount > 0
-  layout.sets.forEach((set) => drawSet(ctx, set, fades && !set.isFavorite))
-  drawFooter(ctx, layout)
+  layout.sets.forEach((set) => drawSet(ctx, fonts, set, fades && !set.isFavorite))
+  drawFooter(ctx, fonts, layout)
   return toBlob(canvas)
 }
