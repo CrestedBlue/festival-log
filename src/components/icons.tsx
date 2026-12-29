@@ -98,13 +98,6 @@ export const CheckIcon = () => (
   </svg>
 )
 
-export const GlobeIcon = () => (
-  <svg {...base}>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18" />
-  </svg>
-)
-
 export const SearchIcon = () => (
   <svg {...base}>
     <circle cx="11" cy="11" r="6.5" />

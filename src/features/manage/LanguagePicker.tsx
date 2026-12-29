@@ -1,19 +1,22 @@
-import { GlobeIcon } from '../../components/icons'
+import en from '../../assets/flags/en.svg'
+import ja from '../../assets/flags/ja.svg'
+import ko from '../../assets/flags/ko.svg'
+import zh from '../../assets/flags/zh.svg'
 import { changeLanguage, language, t } from '../../i18n'
 import { LANGUAGES, type Language } from '../../i18n/language'
 
-/** A globe that opens the phone's own list (a select laid invisibly over it); each language is in its own words. */
+const FLAGS: Record<Language, string> = { ko, zh, ja, en }
+
+/** A round flag for each language, over its name in its own words; at the end of my festivals. */
 export function LanguagePicker() {
   return (
-    <label className="language" title={t.manage.language}>
-      <GlobeIcon />
-      <select aria-label={t.manage.language} value={language} onChange={(e) => changeLanguage(e.target.value as Language)}>
-        {Object.entries(LANGUAGES).map(([id, name]) => (
-          <option key={id} value={id}>
-            {name}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="languages" role="group" aria-label={t.manage.language}>
+      {(Object.keys(LANGUAGES) as Language[]).map((id) => (
+        <button key={id} type="button" aria-pressed={id === language} onClick={() => id !== language && changeLanguage(id)}>
+          <img src={FLAGS[id]} alt="" width={30} height={30} />
+          {LANGUAGES[id]}
+        </button>
+      ))}
+    </div>
   )
 }

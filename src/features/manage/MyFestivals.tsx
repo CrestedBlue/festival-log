@@ -6,6 +6,7 @@ import { hasNewContent, markSeen } from '../../data/updates'
 import { removeMyFestival, restoreMyFestival, setActiveFestival } from '../../data/userData'
 import { groupByMonth } from './browse'
 import { FestivalRow } from './FestivalRow'
+import { LanguagePicker } from './LanguagePicker'
 import { YearChips } from './YearChips'
 import { ALL_YEARS, inShownYear } from './years'
 import { t } from '../../i18n'
@@ -21,7 +22,8 @@ interface Props {
 
 /**
  * The festivals the user added, by year (chips as in browse, "전체" first) and month, latest first: tap to switch (and
- * to see what is new: the red dot goes), the bin inside its row to take one off the list.
+ * to see what is new: the red dot goes), the bin inside its row to take one off the list. The language
+ * is at the very end: the app starts in the phone's, so it is seldom changed.
  */
 export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
   const mine = data.myFestivalIds.flatMap((id) => resolveFestival(data, id)?.festival ?? [])
@@ -36,6 +38,7 @@ export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
             {t.manage.browse}
           </button>
         </div>
+        <LanguagePicker />
       </div>
     )
   }
@@ -89,6 +92,7 @@ export function MyFestivals({ data, today, year, onYear, onBrowse }: Props) {
             </ul>
           </section>
         ))}
+        <LanguagePicker />
       </div>
     </>
   )

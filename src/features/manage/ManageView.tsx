@@ -2,7 +2,6 @@ import { useState } from 'react'
 import offlineArt from '../../assets/notice/offline.webp'
 import type { UserData } from '../../data/schema'
 import { BrowseFestivals } from './BrowseFestivals'
-import { LanguagePicker } from './LanguagePicker'
 import { MyFestivals } from './MyFestivals'
 import { openingSection, type Section } from './section'
 import { SectionSwitch } from './SectionSwitch'
@@ -34,10 +33,7 @@ export function ManageView({ data, params, setParams, today, online }: Props) {
 
   return (
     <div className="manage">
-      <div className="manage__top">
-        <SectionSwitch section={section} onSection={(view) => update({ view })} />
-        <LanguagePicker />
-      </div>
+      <SectionSwitch section={section} onSection={(view) => update({ view })} />
 
       {section === 'mine' ? (
         <MyFestivals data={data} today={today} year={params.get('year')} onYear={(year) => update({ year })} onBrowse={() => update({ view: 'browse' })} />
