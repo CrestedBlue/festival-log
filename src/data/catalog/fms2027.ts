@@ -11,12 +11,13 @@ import { SELLERS, type TicketSeller } from './tickets'
  * 2027 퍼스트 뮤직 스테이션 (FIRST MUSIC STATION, 2027-01-30/31, KINTEX second exhibition centre, Goyang).
  * Source: the NOL ticket page (nol.yanolja.com/ticket/products/26016908, its notice images and the 2nd line-up poster)
  * and the official Instagram (@firstmusicstation: 2nd line-up 2026-12-09, instagram.com/p/DgtZdWyBoTi; the artist post
- * of 2026-12-18, instagram.com/p/DhEpgKoxe2Z, gives the final line-up and timetable dates).
+ * of 2026-12-18, instagram.com/p/DhEpgKoxe2Z; the post of 2026-12-29, instagram.com/p/DhhmnawhzYz, moves the final
+ * line-up and timetable to 1/7).
  * The venue and its map pins belong to the festival, not the year: see series/fms.ts.
  */
 export { FMS_2027_ID }
 
-export const FMS_2027_NOTICES: readonly string[] = ['최종 라인업 **12/30(수) 18:00** 공개\n타임테이블 **1/4(월) 18:00** 공개']
+export const FMS_2027_NOTICES: readonly string[] = ['최종 라인업·타임테이블 **1/7(목) 18:00** 공개']
 
 export const FMS_2027_NOTICE_BLOCKS: readonly NoticeBlock[] = [
   noticeBlock('entry', '입장', [

@@ -22,7 +22,7 @@ export const FMS: FestivalSeries = {
   venue: { name: '킨텍스 제2전시장', lat: 37.664738, lng: 126.74187 },
   pins: () => bigMapPins(CODE, VENUE, STATIONS),
   // The official account's 1st and 2nd line-up posts and the NOL ticket page were read on 2026-12-22.
-  sources: [{ method: '인스타', value: '@firstmusicstation', lastScrapedPostDate: '2026-12-18' }],
+  sources: [{ method: '인스타', value: '@firstmusicstation', lastScrapedPostDate: '2026-12-29' }],
   // The 2027 poster's red for the main color; the title picture is its white lettering on that red
   // (scripts/art/build-fms.mjs). No stages until the timetable is out (2027-01-04).
   theme: { accent: '#a80a35', art: fmsArt, mark: fmsMark, stages: {} },

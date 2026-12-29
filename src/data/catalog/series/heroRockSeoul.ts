@@ -25,7 +25,7 @@ export const HERO_ROCK_SEOUL: FestivalSeries = {
   venue: VENUE,
   pins: () => bigMapPins(CODE, PARK, STATIONS),
   // Shared with Incheon; the April 2026 timetable post (2026-04-12) was read on 2026-12-21.
-  sources: [{ method: '인스타', value: '@herorockfestival', lastScrapedPostDate: '2026-12-28' }],
+  sources: [{ method: '인스타', value: '@herorockfestival', lastScrapedPostDate: '2026-12-29' }],
   // Incheon's bronze and logo. Stage colors are the April timetable's headings (blue, blue, green, pink), the two blue
   // ones told apart.
   theme: {

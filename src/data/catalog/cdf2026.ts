@@ -17,7 +17,8 @@ import type { NoticeBlock } from './noticeBlock'
  * the festival map (2026-12-08: instagram.com/p/DgrqPmbEq0Y, redone with each space's hours 12-22:
  * …/p/DhPrq0Qn0M5/) and timetable (12-08: instagram.com/p/DgrqyAEErxP) posts; the MD (12-24: …/p/DhU1Ndvgb_j/, 12-25:
  * …/p/DhXaCVYH6U8/), D-5 (12-26: …/p/DhZ-xdfn1rR/, mintpaper.co.kr/posts/4895) and D-4 (12-27: …/p/DhcjnOgnwP6/,
- * mintpaper.co.kr/posts/4894) posts; the D-3 guide (12-28: …/p/DhfPTSmn5gh/, mintpaper.co.kr/posts/4896); the
+ * mintpaper.co.kr/posts/4894) posts; the D-3 guide (12-28: …/p/DhfPTSmn5gh/, mintpaper.co.kr/posts/4896); the D-2
+ * ticket and carry-in guide (12-29: …/p/DhhtMo4n6Cn/, mintpaper.co.kr/posts/4899); the
  * notices on the NOL ticket page (nol.yanolja.com/ticket/products/26014568).
  * One day on the official posts ("12월 31일 단 하루") though it runs past midnight, so it starts and ends on 12-31 and the
  * times after midnight are as the timetable prints them.
@@ -38,11 +39,11 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '**VIVID PLANET 27** 13:20 · 우선 2층 8A, 일반 1층 7B 게이트',
     '**STATION STARDUST** 14:50 · 우선 2층 9B, 일반 1층 10A 통과',
     '**WHITEMOON LOUNGE** 17:00 · 1층 7B 게이트',
-    '모바일 티켓 관람 전날 예매처 앱에서 · **캡처·사본 불가**',
+    '모바일 티켓 관람 전날 예매처 앱에서 · **캡처·사본 불가** · 티켓·신분증 미지참 시 **입장·환불 불가**',
     '**신분증** 주민등록증·면허증·유효 여권·모바일 신분증(정부24·PASS)',
     '주민등록증 미발급자 청소년증·유효 여권·**사진·생년월일** 있는 학생증',
     '외국인 유효 여권·외국인등록증 · **사원증·건강보험증·등본 인정 불가**',
-    '우선입장은 **별도 티켓부스** · **일행 동반입장 불가**',
+    '우선입장은 **전용 부스** 지류티켓 수령 → 게이트 앞 번호순 · **일행 동반입장 불가**',
     '손목밴드 **재발급·양도·대여 불가** · 재판매 **불법**, 적발 시 **즉시 퇴장**',
     '**미성년자 특전** 2008–2016년생 · **S.NATURE** 수분 천재 꾸러미',
     '특전 수령 7B홀 **콘텐츠존** · 본인·보호자 **연락처 수집 동의** 필요',
@@ -107,15 +108,17 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
   ]),
   noticeBlock('rules', '반입·금지', [
     '**반입·금지** 짐 최소화 · **500ml 이하 PET** 물·음료만 가능',
+    '돗자리·피크닉 매트·의자·테이블·에어베드·에어소파 **반입 금지**',
+    '장우산·장양산·화약류·위험물, 외부 음식·주류, 병·캔 **반입 금지**',
+    '캐리어·자전거·킥보드 등 **바퀴 달린 물품** 반입 금지 · 휠체어·유모차 가능',
+    '망원렌즈·드론·삼각대·모노포드·**전문 녹음 장비** 반입 금지',
     '입장 시 **소지품 검사** · 큰 가방·짐이 많으면 **입장 제한**',
     '**짐 방치·자리 맡기 금지** · 이동 조치, 분실·훼손 책임 없음',
     '손목밴드 **분철 금지** · 자르거나 나누면 **즉시 퇴장**·법적 조치 가능',
-    '**깃발** 반입·사용 가능 · 길이 **5m 이하** · 시야를 막지 않는 위치',
-    '불쾌감·혐오감을 주는 깃발은 **반입·사용 제한**',
+    '**깃발** **5m 이하** · 시야를 막지 않는 위치 · 불쾌감·혐오감 주는 깃발 **제한**',
     '공연 **촬영·녹화·생중계 금지** · 기념 촬영만 가능',
     '**슬램**은 지정된 **슬램존**에서만 가능 · 과도한 행위 자제',
-    '슬램존 STATION STARDUST·VIVID PLANET 27 **콘솔 뒤편**',
-    '슬램존 WHITEMOON LOUNGE **콘솔 좌측** · 모두 게이트에서 먼 쪽',
+    '슬램존 STATION·VIVID **콘솔 뒤편** · WHITEMOON **콘솔 좌측** · 게이트에서 먼 쪽',
   ]),
 ]
 

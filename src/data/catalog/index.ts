@@ -248,7 +248,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     noticeBlocks: CDF_2026_NOTICE_BLOCKS,
     lineup: CDF_2026_LINEUP,
     tickets: CDF_2026_TICKETS,
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
   },
   {
     id: BML_2026_ID,
@@ -333,7 +333,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     noticeBlocks: FMS_2027_NOTICE_BLOCKS,
     lineup: FMS_2027_LINEUP,
     tickets: FMS_2027_TICKETS,
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-30',
   },
 ]
 
