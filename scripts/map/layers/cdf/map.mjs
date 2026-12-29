@@ -48,6 +48,8 @@ await buildVenueMap({ root: ROOT, code: 'cdf', out: OUT, cache: CACHE, frame, bi
     const mid = (p, q, f) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]
     return { text, colour: WALL, at: frame.toLL(mid(mid(a, b, 0.5), mid(d, c, 0.5), down)) }
   }),
+  // the venue map moved a little west: STATION STARDUST, near its west edge, had its name cut off on a phone
+  openOn: [[37.662582, 126.73852], [37.666894, 126.745328]],
   stations: STATIONS,
   landmarks: LANDMARKS,
   attribution: '지도: 카운트다운 판타지 2026-2027 페스티벌 맵을 킨텍스 제2전시장에 맞춰 다시 그림 · 지형: © OpenStreetMap 기여자',
