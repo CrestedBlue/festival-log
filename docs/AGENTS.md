@@ -12,6 +12,7 @@
 - **festival-log 폴더 안의 작업은 사용자에게 확인받지 않고 알아서 진행하고, 작업 끝에는 반드시 push 한다**(사용자 지시, 2026-10-16; 2026-12-29 부터 기능·화면 작업은 아래 `dev` 규칙을 따른다). 스스로 내린 판단은 HISTORY.md 에 남긴다.
 - **기능·화면 작업은 `dev` 브랜치에 커밋하고, 사용자가 배포하자고 할 때 `main` 에 합쳐 push 한다**(사용자 지시, 2026-12-29). 매일 도는 공식 정보 수집은 지금처럼 `main` 에 바로 올린다([COLLECT.md](COLLECT.md)).
   - `dev` 작업 폴더는 `git worktree list` 로 찾는다(저장소 폴더는 수집이 쓰니 `main` 으로 둔다). 작업을 시작할 때와 배포하기 전에 `git fetch` 후 `origin/main` 을 `dev` 에 합쳐 수집이 올린 내용을 받는다.
+  - 작업 하나가 끝날 때마다 `dev` 에 커밋한다(사용자 지시, 2026-12-29). 확인이나 배포를 기다리며 모아 두지 않는다.
   - 배포: `dev` 에서 test·build → `main` 에 `merge --ff-only dev` → push → `check-deploy.sh`. `dev` 는 지우지 않고 계속 쓴다.
 - **`main` push = 즉시 운영 배포**(GitHub Actions → Pages). 그래서 push 전 `npm test && npm run build` 를 통과시킨다. 깨지면 고쳐서 통과시킨 뒤 push 하고, 끝내 안 되는 부분은 그 부분만 되돌려서라도 push 한다.
 - **push 뒤에는 배포됐는지 확인한다**(사용자 지시, 2026-11-27): `bash scripts/check-deploy.sh` — 운영과 같은 설정으로 빌드해 운영 사이트가 같은 JS 파일(내용 해시 이름)을 내보낼 때까지 최대 6분 기다린다. 실패하면 GitHub Actions 를 보고 고친다. 보고에는 "배포 확인됨"을 적는다.
