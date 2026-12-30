@@ -31,7 +31,7 @@ const PINS: readonly Pin[] = [
   at('gate-8a', { ...GATE, name: '8A 게이트', detail: 'VIVID PLANET 27 · 우선입장 2층 · 첫 무대 뒤 1층도 열림' }, 37.663885, 126.742333),
   at('gate-10a', { ...GATE, name: '10A 게이트', detail: '1층 · 푸드존 · STATION STARDUST 일반 입장은 이 홀을 통과' }, 37.665498, 126.741501),
   at('gate-9b', { ...GATE, name: '9B 게이트', detail: 'STATION STARDUST · 우선입장 2층 · 첫 무대 뒤 1층도 열림' }, 37.66449, 126.74077),
-  at('info', { name: '인포메이션', kind: 'info', detail: '6홀 앞 로비 · 13:00부터 · 분실물 접수' }, 37.665386, 126.743655),
+  at('info', { name: '인포메이션', kind: 'info', detail: '6홀 앞 로비 · 13:00부터 · 현장 판매, 분실물 접수' }, 37.665386, 126.743655),
   at('lockers', { name: '물품보관소', kind: 'luggage', detail: '6홀 · 12:30–05:30 · 보관료 5,000원, 재보관 1,000원' }, 37.66529, 126.743873),
   at('medical-7b', { ...MEDICAL, detail: '7B홀' }, 37.664475, 126.742974),
   at('medical-9', { ...MEDICAL, detail: '9홀 · STATION STARDUST 쪽' }, 37.665255, 126.740206),
@@ -77,7 +77,7 @@ export const CDF: FestivalSeries = {
   // Every 2026-2027 post up to the show-times post of 2026-10-21 was read (2026-10-28); the ones before 9/22 are the
   // last edition's. The 10/29 posts (group tickets, sponsor and MD calls; read 2026-10-30) add nothing for visitors.
   // The 11/26 post (priority-entry tickets: VIVID PLANET 27 in hall 8, STATION STARDUST in hall 9) was read 2026-11-27.
-  sources: [{ method: '인스타', value: '@countdownfantasy', lastScrapedPostDate: '2026-12-29' }],
+  sources: [{ method: '인스타', value: '@countdownfantasy', lastScrapedPostDate: '2026-12-30' }],
   // From the 2026-2027 line-up poster (2026-10-28): its logo on the night sky, lifted onto a night-blue circle
   // (scripts/art/build-cdf.mjs), and the poster's neon green darkened for the main color (cream text on it).
   // Stage colors are the 2026-2027 timetable's (cyan, orange, white, neon green), darkened so light text reads on them;

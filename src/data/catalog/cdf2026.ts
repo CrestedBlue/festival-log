@@ -18,7 +18,9 @@ import type { NoticeBlock } from './noticeBlock'
  * …/p/DhPrq0Qn0M5/) and timetable (12-08: instagram.com/p/DgrqyAEErxP) posts; the MD (12-24: …/p/DhU1Ndvgb_j/, 12-25:
  * …/p/DhXaCVYH6U8/), D-5 (12-26: …/p/DhZ-xdfn1rR/, mintpaper.co.kr/posts/4895) and D-4 (12-27: …/p/DhcjnOgnwP6/,
  * mintpaper.co.kr/posts/4894) posts; the D-3 guide (12-28: …/p/DhfPTSmn5gh/, mintpaper.co.kr/posts/4896); the D-2
- * ticket and carry-in guide (12-29: …/p/DhhtMo4n6Cn/, mintpaper.co.kr/posts/4899); the
+ * ticket and carry-in guide (12-29: …/p/DhhtMo4n6Cn/, mintpaper.co.kr/posts/4899); the door-sales post (12-30:
+ * …/p/DhkM8fVyxD-/), the D-1 post (12-30: …/p/DhkbF27H22X/) and the photo booth post with PHOTOGRAY (12-30:
+ * instagram.com/photogray_official/p/Dhj4tgEGDJU/); the
  * notices on the NOL ticket page (nol.yanolja.com/ticket/products/26014568).
  * One day on the official posts ("12월 31일 단 하루") though it runs past midnight, so it starts and ends on 12-31 and the
  * times after midnight are as the timetable prints them.
@@ -30,6 +32,7 @@ export { CDF_2026_ID }
 export const CDF_2026_NOTICES: readonly string[] = [
   '12월 31일(목) 13:20 – 1월 1일 새벽 5:00\n무대 3개',
   '**VIVID PLANET 27** 카운트다운 이벤트\n**CNBLUE** 공연 뒤 **LUCY** 무대 세팅 중 진행\n두 팀 멤버가 **돌출무대**에서 함께',
+  '공연 날 외부 추위 · 1월 1일 최저 **-13°C** 예보\n실내 행사장은 다소 더울 수 있음 · **옷차림** 참고',
 ]
 
 /** The notices as topic blocks on the info tab (the user, 2026-11-26: every festival in this format). The pictures are the shared set. */
@@ -39,21 +42,20 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '**VIVID PLANET 27** 13:20 · 우선 2층 8A, 일반 1층 7B 게이트',
     '**STATION STARDUST** 14:50 · 우선 2층 9B, 일반 1층 10A 통과',
     '**WHITEMOON LOUNGE** 17:00 · 1층 7B 게이트',
-    '모바일 티켓 관람 전날 예매처 앱에서 · **캡처·사본 불가** · 티켓·신분증 미지참 시 **입장·환불 불가**',
-    '**신분증** 주민등록증·면허증·유효 여권·모바일 신분증(정부24·PASS)',
+    '모바일 티켓 QR 전날 **20:00**부터 예매처 앱 · **캡처·사본 불가** · 티켓·신분증 없으면 **입장·환불 불가**',
+    '**신분증** 주민등록증·면허증·유효 여권(신여권은 여권정보증명서)·모바일 신분증(정부24·PASS)',
     '주민등록증 미발급자 청소년증·유효 여권·**사진·생년월일** 있는 학생증',
-    '외국인 유효 여권·외국인등록증 · **사원증·건강보험증·등본 인정 불가**',
+    '외국인 유효 여권·외국인등록증 · **사원증·공무원증·건강보험증·등본 인정 불가**',
     '우선입장은 **전용 부스** 지류티켓 수령 → 게이트 앞 번호순 · **일행 동반입장 불가**',
     '손목밴드 **재발급·양도·대여 불가** · 재판매 **불법**, 적발 시 **즉시 퇴장**',
-    '**미성년자 특전** 2008–2016년생 · **S.NATURE** 수분 천재 꾸러미',
-    '특전 수령 7B홀 **콘텐츠존** · 본인·보호자 **연락처 수집 동의** 필요',
+    '**직계가족** 계정 예매만 대리 수령 가능 · 두 사람 **실물 신분증**·가족관계 증명 지참',
+    '2매 예매 시 동행인 대신 수령 불가 · **예매자**와 함께 티켓부스 방문',
   ]),
   noticeBlock('booking', '예매', [
     '**예매** 1일권 **121,000원** · 1인 **2매**까지',
     '예매 마감 **12/30(수) 17:00**',
-    '예매 현황(12/26) NOL **매진 임박** · YES24·네이버 **매진** · 2TM **소량**',
-    '**현장 판매** 남은 수량만 13:00부터 예정 · 여부 **추후 공지**',
-    '매진 시 추가 오픈·현장 판매 **없음** · 취소표는 공식 예매처 확인',
+    '**현장 판매** 잔여 티켓 한정 **13:00**부터 · 인포메이션 부스 · **130,000원**',
+    '현장 판매 티켓 **현금·카드** 결제 가능 · **취소·변경·환불 불가**',
     '개인 거래·암표로 산 티켓은 **입장 불가**',
     '우선입장권은 **NOL**에서만 판매 · 1인 **1매**',
     'NOL 공연 티켓 구매자만 구매 가능',
@@ -87,7 +89,9 @@ export const CDF_2026_NOTICE_BLOCKS: readonly NoticeBlock[] = [
     '팬사인회 지소쿠리클럽 **19:30–20:00** · IDIOTAPE **00:30–01:00**',
     'Tokai의 레모네이드 **17:30–19:30**',
     '팬사인회·Tokai 부스는 **사전 신청** 필요 · 방법은 아티스트 공식 SNS',
+    '**미성년자 특전** 2008–2016년생 · 7B홀 **콘텐츠존** · 본인·보호자 연락처 수집 동의',
   ]),
+  noticeBlock('photo', '포토부스', ['**포토부스** 포토그레이 · **7홀·10홀** · **11:00–05:30**', '카운트다운 판타지 **전용 프레임** 촬영']),
   noticeBlock('food', '푸드존', [
     '**푸드존** 10A홀 · **12:30–03:00**',
     '음식은 **지정 구역**에서만 취식 · **스테이지 반입 불가**',
