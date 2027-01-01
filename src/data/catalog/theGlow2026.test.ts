@@ -15,7 +15,7 @@ describe('createTheGlow2026', () => {
     expect(festival.id).toBe(THE_GLOW_2026_ID)
     expect(festival.name).toBe('더 글로우 2026')
     expect([festival.startDate, festival.endDate]).toEqual(['2026-03-21', '2026-03-22'])
-    expect(festival.venue.name).toBe('킨텍스 제2전시장 7·8·9·10A홀')
+    expect(festival.venue.name).toBe('킨텍스 제2전시장 7·8·9·10홀')
   })
 
   test('has the three stages of the timetable, each with the festival\'s color and icon', () => {
@@ -55,7 +55,7 @@ describe('createTheGlow2026', () => {
 
   test('pins the venue and the stations on the KINTEX area map, naming THE GLOW', () => {
     expect(festival.pins.filter((p) => !p.group?.endsWith(' 출구')).map((p) => p.name)).toEqual([
-      '킨텍스 제2전시장 7·8·9·10A홀 · 공연장',
+      '킨텍스 제2전시장 7·8·9·10홀 · 공연장',
       '킨텍스역 (GTX-A)',
       '대화역 (3호선)',
     ])

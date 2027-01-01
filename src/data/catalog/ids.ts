@@ -60,6 +60,8 @@ export const BUSAN_ROCK_2026_KEY = `${BUSAN_ROCK_SERIES}2026`
 export const THE_GLOW_SERIES = 'theglow'
 export const THE_GLOW_2026_ID = '47d2fe6d-83af-41df-bfaf-0aee302c0f85'
 export const THE_GLOW_2026_KEY = `${THE_GLOW_SERIES}2026`
+export const THE_GLOW_2027_ID = '7b9deb4d-a29c-4612-ad82-b81d81815b06'
+export const THE_GLOW_2027_KEY = `${THE_GLOW_SERIES}2027`
 
 /** mistletoe: a Christmas live gig at 201P, a club in Sinchon (not a festival; the user asked for it, 2026-11-27). */
 export const MISTLETOE_SERIES = 'mistletoe'

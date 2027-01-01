@@ -22,6 +22,7 @@ import { PENTAPORT_2027_NOTICES, createPentaport2027 } from './pentaport2027'
 import { SJF_2027_NOTICES, SJF_2027_TICKETS, createSjf2027 } from './sjf2027'
 import { SJF_2026_NOTICE_BLOCKS, SJF_2026_NOTICES, SJF_2026_TICKETS, createSjf2026 } from './sjf2026'
 import { THE_GLOW_2026_NOTICE_BLOCKS, THE_GLOW_2026_NOTICES, THE_GLOW_2026_TICKETS, createTheGlow2026 } from './theGlow2026'
+import { THE_GLOW_2027_NOTICES, createTheGlow2027 } from './theGlow2027'
 import {
   WONDERLIVET_2026_NOTICE_BLOCKS,
   WONDERLIVET_2026_NOTICES,
@@ -76,6 +77,8 @@ import {
   SJF_SERIES,
   THE_GLOW_2026_ID,
   THE_GLOW_2026_KEY,
+  THE_GLOW_2027_ID,
+  THE_GLOW_2027_KEY,
   THE_GLOW_SERIES,
   WONDERLIVET_2026_ID,
   WONDERLIVET_2026_KEY,
@@ -310,6 +313,20 @@ export const CATALOG: readonly CatalogEntry[] = [
     lineup: [],
     tickets: BUSAN_ROCK_2026_TICKETS,
     updatedAt: '2026-11-04',
+  },
+  {
+    id: THE_GLOW_2027_ID,
+    legacyIds: [],
+    series: THE_GLOW_SERIES,
+    key: THE_GLOW_2027_KEY,
+    create: createTheGlow2027,
+    notices: THE_GLOW_2027_NOTICES,
+    lineup: [],
+    // Melon Ticket is named as the seller, but its page is not out yet
+    tickets: [],
+    // only the dates and venue are out (COLLECT.md: a new edition opens these when the line-up / this year's map come in)
+    closedTabs: ['timetable', 'map'],
+    updatedAt: '2027-01-01',
   },
   {
     id: THE_GLOW_2026_ID,
